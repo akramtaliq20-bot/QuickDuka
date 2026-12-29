@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="description" content="QuickDuka — Fast, lightweight retail and shop-management app by Taliq-tech." />
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="apple-touch-icon" href="./logo.png" />
+
+  <title>QuickDuka — Taliq-tech</title>
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #0b1220;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --accent-dark: #052e16;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --mtn: #facc15;
+      --airtel: #fb7185;
+      --dev: #38bdf8;
+      --fb-blue: #1877f2;
+    }
+
+    body.light-mode {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #e2e8f0;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 84px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    /* Splash Intro */
+    #intro-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      color: #f8fafc;
+      background:
+        linear-gradient(rgba(15, 23, 42, 0.58), rgba(15, 23, 42, 0.9)),
+        url("./intro-bg.png") center/cover no-repeat;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+    #intro-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .intro-logo { width: 108px; height: 108px; border-radius: 24px; object-fit: cover; margin-bottom: 16px; box-shadow: 0 12px 30px rgba(0,0,0,0.5); }
+    .intro-title { font-size: 2.1rem; font-weight: 800; margin-bottom: 6px; }
+    .intro-subtitle { color: #cbd5e1; margin-bottom: 24px; font-size: 0.95rem; }
+
+    /* Buttons */
+    button { border: none; cursor: pointer; font-weight: 700; border-radius: 10px; transition: transform 0.08s ease; }
+    button:active { transform: scale(0.97); }
+    .btn-primary { background: var(--accent); color: var(--accent-dark); padding: 11px 16px; font-size: 0.92rem; }
+    .btn-primary.pill { border-radius: 999px; padding: 14px 34px; font-size: 1rem; box-shadow: 0 8px 24px rgba(34,197,94,0.35); }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); padding: 8px 12px; font-size: 0.82rem; }
+    .btn-whatsapp { background: #16a34a; color: #fff; padding: 8px 12px; font-size: 0.82rem; }
+    .btn-danger { background: var(--danger); color: #fff; padding: 7px 10px; font-size: 0.8rem; }
+    .btn-warn { background: var(--warn); color: #1c1917; padding: 7px 10px; font-size: 0.8rem; }
+    .btn-mtn { background: var(--mtn); color: #1c1917; padding: 10px 12px; font-size: 0.86rem; }
+    .btn-airtel { background: var(--airtel); color: #fff; padding: 10px 12px; font-size: 0.86rem; }
+    .btn-fb { background: var(--fb-blue); color: #fff; padding: 9px 14px; font-size: 0.86rem; }
+
+    /* Main Container */
+    #app { max-width: 720px; margin: 0 auto; padding: 14px; }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .menu-btn {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-size: 1.25rem;
+      display: grid;
+      place-items: center;
+    }
+    .brand img { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; }
+    .header-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    #install-btn { display: none; background: var(--dev); color: #082f49; padding: 8px 12px; font-size: 0.82rem; }
+
+    /* Slide-out Menu Drawer */
+    #drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.6); z-index: 9500;
+      opacity: 0; visibility: hidden; transition: opacity 0.2s ease;
+    }
+    #drawer-backdrop.open { opacity: 1; visibility: visible; }
+    #menu-drawer {
+      position: fixed; top: 0; left: 0; bottom: 0; width: 280px; max-width: 82vw;
+      background: var(--surface); border-right: 1px solid var(--border);
+      z-index: 9600; padding: 16px; display: flex; flex-direction: column; gap: 10px;
+      transform: translateX(-100%); transition: transform 0.25s ease;
+    }
+    #menu-drawer.open { transform: translateX(0); }
+    .drawer-item {
+      width: 100%; text-align: left; padding: 11px 12px;
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; font-size: 0.88rem; display: flex; justify-content: space-between; align-items: center;
+    }
+
+    /* Avatars */
+    .avatar {
+      width: 42px; height: 42px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--accent); background: var(--surface-2); flex-shrink: 0;
+    }
+    .avatar.lg { width: 64px; height: 64px; }
+
+    /* Profile Banner */
+    .profile-bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 12px; margin-bottom: 12px; font-size: 0.82rem;
+    }
+
+    /* Stats */
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+    .stat-card { background: var(--surface); border-radius: 12px; padding: 12px 14px; border: 1px solid var(--border); }
+    .stat-label { font-size: 0.76rem; color: var(--muted); }
+    .stat-value { font-size: 1.15rem; font-weight: 800; margin-top: 2px; color: var(--accent); }
+    .stat-value.warn { color: var(--warn); }
+    .stat-value.neutral { color: var(--text); }
+
+    /* Tabs */
+    .tabs {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px;
+      background: var(--surface); padding: 4px; border-radius: 12px;
+      border: 1px solid var(--border); margin-bottom: 14px; overflow-x: auto;
+    }
+    .tab-btn { background: transparent; color: var(--muted); padding: 9px 5px; font-size: 0.78rem; white-space: nowrap; }
+    .tab-btn.active { background: var(--bg); color: var(--text); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Cards & Forms */
+    .card { background: var(--surface); border-radius: 14px; padding: 15px; margin-bottom: 12px; border: 1px solid var(--border); }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .card h3 { font-size: 0.98rem; }
+    .form-grid { display: grid; gap: 10px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.94rem;
+    }
+
+    /* Fast Chips */
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
+    .chip { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 7px 11px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+    .chip.active { background: var(--accent); color: var(--accent-dark); border-color: var(--accent); }
+    .chip.mtn.active { background: var(--mtn); color: #1c1917; border-color: var(--mtn); }
+    .chip.airtel.active { background: var(--airtel); color: #fff; border-color: var(--airtel); }
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; background: var(--bg); border: 1px solid var(--border); padding: 10px 12px; border-radius: 10px; font-size: 0.88rem; }
+    .toggle-row input[type="checkbox"] { width: auto; transform: scale(1.25); accent-color: var(--warn); }
+
+    /* Lists & Badges */
+    .list { display: grid; gap: 9px; }
+    .list-item {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 11px;
+      padding: 11px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .meta { font-size: 0.78rem; color: var(--muted); display: block; margin-top: 2px; }
+    .badge { display: inline-block; font-size: 0.7rem; padding: 2px 7px; border-radius: 999px; font-weight: 700; margin-left: 4px; }
+    .badge.low { background: rgba(245,158,11,0.2); color: var(--warn); }
+    .badge.credit { background: rgba(239,68,68,0.2); color: #fca5a5; }
+    .badge.paid { background: rgba(34,197,94,0.2); color: var(--accent); }
+    .badge.dev { background: rgba(56,189,248,0.2); color: var(--dev); }
+    .actions { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+    .empty { text-align: center; color: var(--muted); padding: 16px 0; font-size: 0.88rem; }
+
+    /* Facebook-style Live Hub Feed */
+    .fb-composer { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 12px; }
+    .fb-composer-input { flex: 1; display: grid; gap: 8px; }
+    .fb-feed { display: grid; gap: 12px; }
+    .fb-post { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
+    .fb-post-head { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
+    .fb-post-body { font-size: 0.92rem; line-height: 1.45; margin-bottom: 10px; white-space: pre-wrap; }
+    .fb-stats { display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--muted); padding-bottom: 6px; border-bottom: 1px solid var(--border); margin-bottom: 6px; }
+    .fb-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .fb-action-btn { background: transparent; color: var(--muted); padding: 7px 4px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; }
+    .fb-action-btn:hover, .fb-action-btn.liked { background: var(--surface); color: var(--fb-blue); }
+    .fb-comments { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); display: grid; gap: 6px; }
+    .fb-comment { background: var(--surface); border-radius: 10px; padding: 6px 10px; font-size: 0.8rem; }
+
+    /* Undo Bar & Toast */
+    #undo-bar {
+      position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%) translateY(140%);
+      background: var(--surface); border: 1px solid var(--warn); color: var(--text);
+      padding: 10px 14px; border-radius: 12px; display: flex; align-items: center; gap: 10px;
+      z-index: 9000; box-shadow: 0 10px 25px rgba(0,0,0,0.45); transition: transform 0.25s ease;
+    }
+    #undo-bar.show { transform: translateX(-50%) translateY(0); }
+    #toast {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      background: var(--accent); color: var(--accent-dark); padding: 9px 18px; border-radius: 999px;
+      font-weight: 800; font-size: 0.86rem; opacity: 0; pointer-events: none;
+      transition: opacity 0.22s ease; z-index: 10000; white-space: nowrap;
+    }
+    #toast.show { opacity: 1; }
+
+    /* Taliq-tech Footer */
+    .taliq-footer {
+      margin: 26px auto 10px; max-width: 720px; padding: 16px; border-radius: 14px;
+      background: linear-gradient(135deg, #0b1220, #172554);
+      border: 1px solid rgba(56,189,248,0.28); text-align: center; color: #f8fafc;
+    }
+    .taliq-badge { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; color: var(--dev); font-size: 0.92rem; }
+    .taliq-footer p { color: #cbd5e1; font-size: 0.78rem; margin-top: 5px; }
+    .taliq-footer small { color: #94a3b8; font-size: 0.72rem; display: block; margin-top: 4px; }
+
+    /* Dialog Modals */
+    dialog {
+      margin: auto; background: var(--surface); color: var(--text);
+      border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+      max-width: 460px; width: 92%;
+    }
+    dialog::backdrop { background: rgba(2, 6, 23, 0.75); }
+    video { width: 100%; border-radius: 10px; background: #000; margin: 10px 0; }
+  </style>
+</head>
+<body>
+  <!-- Splash Intro -->
+  <div id="intro-screen">
+    <img src="./logo.png" alt="QuickDuka Logo" class="intro-logo" />
+    <h1 class="intro-title">QuickDuka</h1>
+    <p class="intro-subtitle">Fast retail, MoMo, Madeni & Live Hub by Taliq-tech</p>
+    <button class="btn-primary pill" id="enter-app-btn">Open Counter</button>
+  </div>
+
+  <!-- Slide-out Menu Drawer -->
+  <div id="drawer-backdrop"></div>
+  <aside id="menu-drawer" aria-label="App Menu">
+    <div class="card-head" style="border-bottom:1px solid var(--border);padding-bottom:10px;">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <img src="./logo.png" style="width:32px;height:32px;border-radius:8px;" alt="QuickDuka" />
+        <strong>QuickDuka Menu</strong>
+      </div>
+      <button class="btn-secondary" id="close-menu-btn" type="button">✕</button>
+    </div>
+
+    <button class="drawer-item" id="theme-toggle-btn" type="button">
+      <span>Theme Mode</span>
+      <strong id="theme-label">Dark</strong>
+    </button>
+    <button class="drawer-item" id="drawer-sound-btn" type="button">
+      <span>Sound & Haptics</span>
+      <strong id="drawer-sound-label">ON</strong>
+    </button>
+    <button class="drawer-item" id="drawer-profile-btn" type="button">
+      <span>Edit Profile & Photo</span>
+      <span>›</span>
+    </button>
+    <button class="drawer-item" id="open-about-btn" type="button">
+      <span>About Developer</span>
+      <span>›</span>
+    </button>
+    <button class="drawer-item" id="open-readme-btn" type="button">
+      <span>README / App Guide</span>
+      <span>›</span>
+    </button>
+    <button class="drawer-item" id="drawer-reset-btn" type="button" style="color:var(--warn);">
+      <span>Reset Sales Log</span>
+      <span>↺</span>
+    </button>
+    <button class="drawer-item" id="drawer-clear-cache-btn" type="button">
+      <span>Refresh App Cache</span>
+      <span>⟳</span>
+    </button>
+
+    <div style="margin-top:auto;font-size:0.75rem;color:var(--muted);text-align:center;">
+      Designed by <strong>Taliq-tech</strong><br />akramtaliq20@gmail.com
+    </div>
+  </aside>
+
+  <main id="app">
+    <header>
+      <div class="brand">
+        <button class="menu-btn" id="open-menu-btn" type="button" aria-label="Open menu">☰</button>
+        <img src="./logo.png" alt="QuickDuka" />
+        <div>
+          <h2>QuickDuka</h2>
+          <small style="color: var(--muted);">Offline POS + Live Hub · UGX</small>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="install-btn">Install App</button>
+        <button class="btn-secondary" id="sound-toggle-btn" title="Toggle sound & vibration">Sound: ON</button>
+        <button class="btn-whatsapp" id="share-report-btn">WhatsApp Report</button>
+      </div>
+    </header>
+
+    <!-- Sub-Account & Profile Gate -->
+    <section id="auth-card" class="card">
+      <div class="card-head">
+        <h3>Create Sub-Account & Profile</h3>
+        <span class="badge dev" id="user-id-badge">ID: Pending</span>
+      </div>
+      <p class="meta" style="margin-bottom:10px;">
+        Add your profile photo, ID & sub-account. Alerts <strong>akramtaliq20@gmail.com</strong> when saved.
+      </p>
+      <form id="profile-form" class="form-grid">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <img id="p-avatar-preview" class="avatar lg" src="./logo.png" alt="Avatar preview" />
+          <div style="flex:1;">
+            <label for="p-avatar-file">Profile Picture (auto-compressed)</label>
+            <input id="p-avatar-file" type="file" accept="image/*" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label for="p-name">Full Name / Shop Name</label>
+            <input id="p-name" placeholder="e.g. QuickDuka Kyazanga" required />
+          </div>
+          <div>
+            <label for="p-role">Role</label>
+            <select id="p-role">
+              <option value="seller">Seller (Duka)</option>
+              <option value="buyer">Buyer</option>
+              <option value="viewer">Viewer</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label for="p-phone">Phone (256...)</label>
+            <input id="p-phone" type="tel" placeholder="25677..." required />
+          </div>
+          <div>
+            <label for="p-subaccount">Sub-Account / Settlement Ref</label>
+            <input id="p-subaccount" placeholder="e.g. SUB-MOMO-01" required />
+          </div>
+        </div>
+        <button class="btn-primary" type="submit">Save Profile & Notify Developer</button>
+      </form>
+    </section>
+
+    <!-- Main App -->
+    <div id="main-app" style="display:none;">
+      <div class="profile-bar">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <img id="active-user-avatar" class="avatar" src="./logo.png" alt="User avatar" />
+          <div>
+            <strong id="active-user-title">User</strong>
+            <span class="meta" id="active-user-meta"></span>
+          </div>
+        </div>
+        <button class="btn-secondary" id="edit-profile-btn" type="button">Edit Profile</button>
+      </div>
+
+      <!-- Summary Cards -->
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Today's Paid Sales</div>
+          <div class="stat-value" id="stat-paid">UGX 0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Unpaid Credit (Madeni)</div>
+          <div class="stat-value warn" id="stat-credit">UGX 0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">MoMo (MTN + Airtel)</div>
+          <div class="stat-value neutral" id="stat-momo">UGX 0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label" id="profit-label">Est. Profit (Locked)</div>
+          <div class="stat-value neutral" id="stat-profit">••••</div>
+        </div>
+      </section>
+
+      <!-- Tabs -->
+      <nav class="tabs">
+        <button class="tab-btn active" data-tab="sell-tab">Sale</button>
+        <button class="tab-btn" data-tab="products-tab">Stock</button>
+        <button class="tab-btn" data-tab="madeni-tab">Madeni</button>
+        <button class="tab-btn" data-tab="hub-tab">Live Hub</button>
+        <button class="tab-btn" data-tab="users-tab">Users</button>
+        <button class="tab-btn" data-tab="tools-tab">Backup</button>
+      </nav>
+
+      <!-- TAB 1: QUICK SALE -->
+      <section id="sell-tab" class="tab-panel active">
+        <div class="card">
+          <div class="card-head">
+            <h3>Top-Selling Fast Tap</h3>
+            <button class="btn-secondary" id="scan-btn" type="button">Scan Code</button>
+          </div>
+          <div id="top-chips" class="chips"></div>
+
+          <form id="sale-form" class="form-grid">
+            <div>
+              <label for="sale-product">Product</label>
+              <select id="sale-product" required></select>
+            </div>
+            <div>
+              <label>Payment Method</label>
+              <div class="chips" id="pay-chips" style="margin-bottom:0;">
+                <button type="button" class="chip active" data-pay="Cash">Cash</button>
+                <button type="button" class="chip mtn" data-pay="MTN_MOMO">MTN MoMo</button>
+                <button type="button" class="chip airtel" data-pay="AIRTEL_MONEY">Airtel Money</button>
+              </div>
+            </div>
+            <div class="form-row">
+              <div>
+                <label for="sale-qty">Quantity</label>
+                <input type="number" id="sale-qty" min="1" value="1" required />
+              </div>
+              <div>
+                <label for="sale-total">Total (UGX)</label>
+                <input type="text" id="sale-total" readonly value="UGX 0" />
+              </div>
+            </div>
+
+            <div id="momo-checkout-box" style="display:none;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:10px;" class="form-grid">
+              <label for="momo-phone">Payer Mobile Money Number (256...)</label>
+              <input id="momo-phone" type="tel" placeholder="25677... or 25670..." />
+              <div class="form-row">
+                <button type="button" class="btn-mtn" id="trigger-mtn-btn">Prompt MTN MoMo</button>
+                <button type="button" class="btn-airtel" id="trigger-airtel-btn">Prompt Airtel Money</button>
+              </div>
+              <span class="meta" id="momo-status">Select a provider to send a real USSD/API prompt.</span>
+            </div>
+
+            <label class="toggle-row">
+              <span>Record as Credit / Madeni (Unpaid)</span>
+              <input type="checkbox" id="sale-credit" />
+            </label>
+            <div id="credit-fields" style="display:none;" class="form-grid">
+              <div>
+                <label for="customer-name">Customer Name / Phone</label>
+                <input type="text" id="customer-name" placeholder="e.g. Musa - 077..." />
+              </div>
+            </div>
+            <button type="submit" class="btn-primary">Complete Sale</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Recent Sales Log</h3>
+            <button class="btn-secondary" id="clear-sales-btn" type="button">Reset Log</button>
+          </div>
+          <div id="sales-list" class="list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: PRODUCTS & STOCK -->
+      <section id="products-tab" class="tab-panel">
+        <div class="card">
+          <h3>Add Product</h3>
+          <form id="product-form" class="form-grid">
+            <div class="form-row">
+              <div>
+                <label for="prod-name">Product Name</label>
+                <input type="text" id="prod-name" placeholder="e.g. Sugar 1kg" required />
+              </div>
+              <div>
+                <label for="prod-code">Barcode / SKU (Optional)</label>
+                <input type="text" id="prod-code" placeholder="e.g. 600123..." />
+              </div>
+            </div>
+            <div class="form-row">
+              <div>
+                <label for="prod-cost">Cost Price (UGX)</label>
+                <input type="number" id="prod-cost" min="0" step="50" value="0" />
+              </div>
+              <div>
+                <label for="prod-price">Selling Price (UGX)</label>
+                <input type="number" id="prod-price" min="0" step="50" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div>
+                <label for="prod-stock">Stock Qty</label>
+                <input type="number" id="prod-stock" min="0" required />
+              </div>
+              <div>
+                <label for="prod-alert">Low-Stock Alert At</label>
+                <input type="number" id="prod-alert" min="1" value="5" />
+              </div>
+            </div>
+            <button type="submit" class="btn-primary">Save Product</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Inventory</h3>
+            <div class="chips" style="margin-bottom:0;">
+              <button class="chip active" id="filter-all" type="button">All</button>
+              <button class="chip" id="filter-low" type="button">Low Stock</button>
+            </div>
+          </div>
+          <div id="product-list" class="list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: MADENI -->
+      <section id="madeni-tab" class="tab-panel">
+        <div class="card">
+          <h3>Unpaid Customer Balances (Madeni)</h3>
+          <div id="madeni-list" class="list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: FACEBOOK-STYLE LIVE HUB -->
+      <section id="hub-tab" class="tab-panel">
+        <div class="card">
+          <div class="card-head">
+            <h3>QuickDuka Live Hub</h3>
+            <span class="badge dev" id="online-count">Online: 1 · Dev: Taliq-tech</span>
+          </div>
+          <form id="chat-form" class="fb-composer">
+            <img id="composer-avatar" class="avatar" src="./logo.png" alt="Me" />
+            <div class="fb-composer-input">
+              <textarea id="chat-input" rows="2" placeholder="What's on your mind? Post an update, offer, or question..." required></textarea>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="meta">Visible to Sellers, Buyers, Viewers & Taliq-tech</span>
+                <button class="btn-fb" type="submit">Post Update</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div id="chat-box" class="fb-feed"></div>
+      </section>
+
+      <!-- TAB 5: USERS DIRECTORY -->
+      <section id="users-tab" class="tab-panel">
+        <div class="card">
+          <div class="card-head">
+            <h3>Registered Users & Sub-Accounts</h3>
+            <button class="btn-secondary" id="refresh-users-btn" type="button">Sync Users</button>
+          </div>
+          <div id="users-list" class="list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 6: BACKUP & OWNER LOCK -->
+      <section id="tools-tab" class="tab-panel">
+        <div class="card">
+          <h3>Owner Profit Lock</h3>
+          <p class="meta" style="margin-bottom:10px;">Set or unlock a 4-digit PIN to view estimated daily profit.</p>
+          <div class="form-row">
+            <input type="password" id="pin-input" maxlength="4" placeholder="4-digit PIN" />
+            <button class="btn-primary" id="pin-toggle-btn" type="button">Unlock / Set PIN</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Backup & Restore (JSON)</h3>
+          <p class="meta" style="margin-bottom:10px;">Export your products, sales, and Madeni before changing or resetting a phone.</p>
+          <div class="actions">
+            <button class="btn-primary" id="export-btn" type="button">Download Backup</button>
+            <label class="btn-secondary" style="margin:0; cursor:pointer;">
+              Restore Backup
+              <input type="file" id="import-file" accept=".json" style="display:none;" />
+            </label>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Taliq-tech Footer -->
+  <footer class="taliq-footer">
+    <div class="taliq-badge">⚡ Taliq-tech</div>
+    <p>Engineered for Ugandan shops, mobile-money counters & offline Android devices.</p>
+    <small>QuickDuka · Built by Taliq-tech · Alerts: akramtaliq20@gmail.com</small>
+  </footer>
+
+  <!-- Undo Bar & Toast -->
+  <div id="undo-bar">
+    <span id="undo-text">Sale recorded</span>
+    <button class="btn-warn" id="undo-btn" type="button">Undo</button>
+  </div>
+  <div id="toast"></div>
+
+  <!-- About Developer Modal -->
+  <dialog id="about-dialog">
+    <div class="card-head">
+      <h3>About Developer</h3>
+      <button class="btn-secondary" onclick="this.closest('dialog').close()" type="button">Close</button>
+    </div>
+    <p style="font-size:0.9rem;line-height:1.5;">
+      <strong>QuickDuka</strong> is designed and built by <strong>AkramTaliq (Taliq-tech)</strong> in Uganda to help retail shops track inventory, cash, MTN MoMo, Airtel Money, and Madeni offline and online.
+    </p>
+    <p class="meta" style="margin-top:10px;">Support & Developer Email: <strong>akramtaliq20@gmail.com</strong></p>
+  </dialog>
+
+  <!-- README Modal -->
+  <dialog id="readme-dialog">
+    <div class="card-head">
+      <h3>README — QuickDuka Guide</h3>
+      <button class="btn-secondary" onclick="this.closest('dialog').close()" type="button">Close</button>
+    </div>
+    <div style="font-size:0.86rem;line-height:1.55;display:grid;gap:8px;">
+      <p><strong>1. Profile & Sub-Account:</strong> Create your profile with a compressed photo and sub-account ID so you can post in Live Hub and track sales.</p>
+      <p><strong>2. Stock & Sales:</strong> Add items under <em>Stock</em>, then record fast sales under <em>Sale</em> with Cash, MTN MoMo, Airtel Money, or Madeni (credit).</p>
+      <p><strong>3. Live Hub:</strong> A Facebook-style feed where Sellers, Buyers, Viewers, and Taliq-tech can post updates, like, and comment when online.</p>
+      <p><strong>4. Backup:</strong> Use <em>Backup &rarr; Download Backup</em> regularly to export your data as JSON.</p>
+    </div>
+  </dialog>
+
+  <!-- Barcode Scanner Modal -->
+  <dialog id="scan-dialog">
+    <div class="card-head">
+      <h3>Scan Barcode</h3>
+      <button class="btn-secondary" id="close-scan-btn" type="button">Close</button>
+    </div>
+    <video id="scan-video" playsinline muted></video>
+    <p class="meta" id="scan-status">Point camera at a barcode, or enter SKU manually.</p>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const API_BASE = "https://YOUR_BACKEND_URL";
+    const DEV_EMAIL = "akramtaliq20@gmail.com";
+    const SUPABASE_URL = "https://YOUR_PROJECT.supabase.co";
+    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+
+    const KEYS = {
+      profile: "qd_profile_v1",
+      users: "qd_users_cache_v1",
+      messages: "qd_messages_cache_v2",
+      products: "qd_products_v3",
+      sales: "qd_sales_v3",
+      pin: "qd_owner_pin_v1",
+      sound: "qd_sound_v1",
+      theme: "qd_theme_v1"
+    };
+
+    let currentUser = JSON.parse(localStorage.getItem(KEYS.profile) || "null");
+    let usersDir = JSON.parse(localStorage.getItem(KEYS.users) || "[]");
+    let messages = JSON.parse(localStorage.getItem(KEYS.messages) || "[]");
+    let products = JSON.parse(localStorage.getItem(KEYS.products) || "[]");
+    let sales = JSON.parse(localStorage.getItem(KEYS.sales) || "[]");
+    let ownerPin = localStorage.getItem(KEYS.pin) || "";
+    let profitUnlocked = !ownerPin;
+    let soundEnabled = localStorage.getItem(KEYS.sound) !== "off";
+    let themeMode = localStorage.getItem(KEYS.theme) || "dark";
+
+    let pendingAvatarData = currentUser?.avatar || "./logo.png";
+    let selectedPayment = "Cash";
+    let verifiedPaymentRef = null;
+    let stockFilter = "all";
+    let lastSaleSnapshot = null;
+    let undoTimer = null;
+    let deferredInstallPrompt = null;
+    let hubChannel = null;
+
+    const fmt = (n) => "UGX " + Number(n || 0).toLocaleString();
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    const makeId = () => "QD-" + Math.random().toString(36).slice(2, 6).toUpperCase() + "-" + Date.now().toString().slice(-4);
+
+    function saveAll() {
+      try {
+        localStorage.setItem(KEYS.products, JSON.stringify(products));
+        localStorage.setItem(KEYS.sales, JSON.stringify(sales));
+        localStorage.setItem(KEYS.users, JSON.stringify(usersDir));
+        localStorage.setItem(KEYS.messages, JSON.stringify(messages));
+      } catch (_) {
+        toast("Storage full — export JSON backup & trim old photos");
+      }
+    }
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2100);
+    }
+
+    function feedback() {
+      if (!soundEnabled) return;
+      if (navigator.vibrate) navigator.vibrate(18);
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine"; osc.frequency.value = 740; gain.gain.value = 0.06;
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + 0.09);
+      } catch (_) {}
+    }
+
+    // Theme Mode (Dark / Light)
+    function applyTheme() {
+      document.body.classList.toggle("light-mode", themeMode === "light");
+      document.getElementById("theme-label").textContent = themeMode === "light" ? "Light" : "Dark";
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute("content", themeMode === "light" ? "#f1f5f9" : "#0f172a");
+    }
+    applyTheme();
+
+    document.getElementById("theme-toggle-btn").addEventListener("click", () => {
+      themeMode = themeMode === "light" ? "dark" : "light";
+      localStorage.setItem(KEYS.theme, themeMode);
+      applyTheme();
+      toast(`Switched to ${themeMode} mode`);
+    });
+
+    // Slide-out Menu Drawer
+    const drawer = document.getElementById("menu-drawer");
+    const backdrop = document.getElementById("drawer-backdrop");
+    const toggleDrawer = (open) => {
+      drawer.classList.toggle("open", open);
+      backdrop.classList.toggle("open", open);
+    };
+    document.getElementById("open-menu-btn").addEventListener("click", () => toggleDrawer(true));
+    document.getElementById("close-menu-btn").addEventListener("click", () => toggleDrawer(false));
+    backdrop.addEventListener("click", () => toggleDrawer(false));
+
+    document.getElementById("open-about-btn").addEventListener("click", () => {
+      toggleDrawer(false);
+      document.getElementById("about-dialog").showModal();
+    });
+    document.getElementById("open-readme-btn").addEventListener("click", () => {
+      toggleDrawer(false);
+      document.getElementById("readme-dialog").showModal();
+    });
+    document.getElementById("drawer-profile-btn").addEventListener("click", () => {
+      toggleDrawer(false);
+      if (currentUser) openEditProfile();
+    });
+    document.getElementById("drawer-reset-btn").addEventListener("click", () => {
+      toggleDrawer(false);
+      document.getElementById("clear-sales-btn").click();
+    });
+    document.getElementById("drawer-clear-cache-btn").addEventListener("click", async () => {
+      toggleDrawer(false);
+      if ("caches" in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map((k) => caches.delete(k)));
+      }
+      toast("Cache cleared — reloading");
+      setTimeout(() => location.reload(), 600);
+    });
+
+    // Sound Toggle (Header + Drawer)
+    const syncSoundUI = () => {
+      const txt = soundEnabled ? "ON" : "OFF";
+      document.getElementById("sound-toggle-btn").textContent = `Sound: ${txt}`;
+      document.getElementById("drawer-sound-label").textContent = txt;
+    };
+    syncSoundUI();
+    const flipSound = () => {
+      soundEnabled = !soundEnabled;
+      localStorage.setItem(KEYS.sound, soundEnabled ? "on" : "off");
+      syncSoundUI();
+      toast(soundEnabled ? "Sound & haptics ON" : "Sound OFF");
+    };
+    document.getElementById("sound-toggle-btn").addEventListener("click", flipSound);
+    document.getElementById("drawer-sound-btn").addEventListener("click", flipSound);
+
+    // Intro & Install
+    document.getElementById("enter-app-btn").addEventListener("click", () => {
+      document.getElementById("intro-screen").classList.add("hidden");
+    });
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      document.getElementById("install-btn").style.display = "inline-block";
+    });
+    document.getElementById("install-btn").addEventListener("click", async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      document.getElementById("install-btn").style.display = "none";
+    });
+
+    // Client-side Profile Picture Compression
+    async function compressAvatarFile(file, maxSize = 256, quality = 0.72) {
+      const bitmap = await createImageBitmap(file);
+      const scale = Math.min(1, maxSize / Math.max(bitmap.width, bitmap.height));
+      const width = Math.max(1, Math.round(bitmap.width * scale));
+      const height = Math.max(1, Math.round(bitmap.height * scale));
+
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(bitmap, 0, 0, width, height);
+      bitmap.close?.();
+
+      return canvas.toDataURL("image/jpeg", quality);
+    }
+
+    document.getElementById("p-avatar-file").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const compressed = await compressAvatarFile(file, 256, 0.72);
+        if (compressed.length > 350_000) {
+          toast("Photo is still large; try a closer crop");
+        }
+        pendingAvatarData = compressed;
+        document.getElementById("p-avatar-preview").src = pendingAvatarData;
+        const kb = Math.round((compressed.length * 0.75) / 1024);
+        toast(`Avatar compressed (~${kb} KB)`);
+      } catch (_) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          pendingAvatarData = reader.result;
+          document.getElementById("p-avatar-preview").src = pendingAvatarData;
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    function openEditProfile() {
+      document.getElementById("p-name").value = currentUser.name;
+      document.getElementById("p-role").value = currentUser.role;
+      document.getElementById("p-phone").value = currentUser.phone;
+      document.getElementById("p-subaccount").value = currentUser.subaccount;
+      pendingAvatarData = currentUser.avatar || "./logo.png";
+      document.getElementById("p-avatar-preview").src = pendingAvatarData;
+      document.getElementById("user-id-badge").textContent = "ID: " + currentUser.id;
+      document.getElementById("auth-card").style.display = "block";
+      document.getElementById("main-app").style.display = "none";
+    }
+    document.getElementById("edit-profile-btn").addEventListener("click", openEditProfile);
+
+    function syncAuthView() {
+      const authCard = document.getElementById("auth-card");
+      const mainApp = document.getElementById("main-app");
+      if (!currentUser) {
+        authCard.style.display = "block";
+        mainApp.style.display = "none";
+        return;
+      }
+      authCard.style.display = "none";
+      mainApp.style.display = "block";
+      const avatar = currentUser.avatar || "./logo.png";
+      document.getElementById("active-user-avatar").src = avatar;
+      document.getElementById("composer-avatar").src = avatar;
+      document.getElementById("active-user-title").textContent = `${currentUser.name} (${currentUser.role.toUpperCase()})`;
+      document.getElementById("active-user-meta").textContent = `ID: ${currentUser.id} · Sub-Acct: ${currentUser.subaccount} · ${currentUser.phone}`;
+      if (!document.getElementById("momo-phone").value) document.getElementById("momo-phone").value = currentUser.phone;
+      connectRealtimeHub();
+      render();
+    }
+
+    document.getElementById("profile-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      currentUser = {
+        id: currentUser?.id || makeId(),
+        name: document.getElementById("p-name").value.trim(),
+        role: document.getElementById("p-role").value,
+        phone: document.getElementById("p-phone").value.trim(),
+        subaccount: document.getElementById("p-subaccount").value.trim(),
+        avatar: pendingAvatarData || "./logo.png",
+        updatedAt: new Date().toISOString()
+      };
+      try {
+        localStorage.setItem(KEYS.profile, JSON.stringify(currentUser));
+      } catch (_) {
+        toast("Could not save photo to localStorage");
+      }
+      usersDir = [currentUser, ...usersDir.filter((u) => u.id !== currentUser.id)];
+      saveAll();
+
+      try {
+        await fetch(`${API_BASE}/api/users/register`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ user: currentUser, notifyEmail: DEV_EMAIL })
+        });
+        toast("Profile saved & developer notified");
+      } catch (_) {
+        toast("Profile saved locally");
+      }
+      syncAuthView();
+    });
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Payment pills & MoMo checkout
+    document.querySelectorAll("#pay-chips .chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#pay-chips .chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        selectedPayment = chip.dataset.pay;
+        verifiedPaymentRef = null;
+        document.getElementById("momo-checkout-box").style.display = selectedPayment === "Cash" ? "none" : "grid";
+      });
+    });
+
+    async function initiateMobileMoney(provider) {
+      const p = products.find((x) => x.id === document.getElementById("sale-product").value);
+      const qty = parseInt(document.getElementById("sale-qty").value, 10) || 1;
+      const amount = p ? p.price * qty : 0;
+      const phone = document.getElementById("momo-phone").value.trim();
+      const statusEl = document.getElementById("momo-status");
+
+      if (!p || amount <= 0) return toast("Select a product first");
+      if (!phone) return toast("Enter payer mobile money number");
+
+      verifiedPaymentRef = null;
+      statusEl.textContent = `Sending ${provider.replace("_", " ")} prompt...`;
+      try {
+        const res = await fetch(`${API_BASE}/api/payments/initiate`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ provider, amount, currency: "UGX", phone, userId: currentUser.id, subaccount: currentUser.subaccount, notifyEmail: DEV_EMAIL })
+        });
+        const data = await res.json();
+        if (!data.reference) throw new Error("Missing reference");
+        statusEl.textContent = `Approve PIN on phone. Ref: ${data.reference}`;
+        for (let i = 0; i < 18; i++) {
+          await new Promise((r) => setTimeout(r, 4000));
+          const stRes = await fetch(`${API_BASE}/api/payments/status/${encodeURIComponent(data.reference)}`);
+          const st = await stRes.json();
+          if (st.status === "SUCCESSFUL") {
+            verifiedPaymentRef = data.reference;
+            statusEl.textContent = `Verified PAID (${data.reference}). Tap Complete Sale.`;
+            toast("Payment verified!");
+            return;
+          }
+          if (st.status === "FAILED") {
+            statusEl.textContent = `Payment failed (${data.reference}).`;
+            return;
+          }
+        }
+        statusEl.textContent = `Still pending (${data.reference}).`;
+      } catch (_) {
+        statusEl.textContent = "Backend required for live MoMo/Airtel verification.";
+      }
+    }
+    document.getElementById("trigger-mtn-btn").addEventListener("click", () => initiateMobileMoney("MTN_MOMO"));
+    document.getElementById("trigger-airtel-btn").addEventListener("click", () => initiateMobileMoney("AIRTEL_MONEY"));
+
+    document.getElementById("sale-credit").addEventListener("change", (e) => {
+      document.getElementById("credit-fields").style.display = e.target.checked ? "block" : "none";
+    });
+    document.getElementById("filter-all").addEventListener("click", () => {
+      stockFilter = "all";
+      document.getElementById("filter-all").classList.add("active");
+      document.getElementById("filter-low").classList.remove("active");
+      render();
+    });
+    document.getElementById("filter-low").addEventListener("click", () => {
+      stockFilter = "low";
+      document.getElementById("filter-low").classList.add("active");
+      document.getElementById("filter-all").classList.remove("active");
+      render();
+    });
+
+    function updatePreview() {
+      const p = products.find((x) => x.id === document.getElementById("sale-product").value);
+      const q = parseInt(document.getElementById("sale-qty").value, 10) || 0;
+      document.getElementById("sale-total").value = fmt(p ? p.price * q : 0);
+    }
+    document.getElementById("sale-product").addEventListener("change", updatePreview);
+    document.getElementById("sale-qty").addEventListener("input", updatePreview);
+
+    function render() {
+      const today = new Date().toLocaleDateString();
+      const todaySales = sales.filter((s) => new Date(s.timestamp).toLocaleDateString() === today);
+      const paidTotal = todaySales.filter((s) => !s.isCredit).reduce((a, b) => a + b.total, 0);
+      const creditTotal = sales.filter((s) => s.isCredit && !s.settled).reduce((a, b) => a + b.total, 0);
+      const momoTotal = todaySales.filter((s) => !s.isCredit && (s.payment === "MTN_MOMO" || s.payment === "AIRTEL_MONEY")).reduce((a, b) => a + b.total, 0);
+      const profitTotal = todaySales.filter((s) => !s.isCredit).reduce((a, b) => a + (b.profit || 0), 0);
+
+      document.getElementById("stat-paid").textContent = fmt(paidTotal);
+      document.getElementById("stat-credit").textContent = fmt(creditTotal);
+      document.getElementById("stat-momo").textContent = fmt(momoTotal);
+      document.getElementById("profit-label").textContent = profitUnlocked ? "Est. Profit (Today)" : "Est. Profit (Locked)";
+      document.getElementById("stat-profit").textContent = profitUnlocked ? fmt(profitTotal) : "••••";
+
+      // Top-selling chips
+      const counts = {};
+      sales.forEach((s) => { counts[s.productId] = (counts[s.productId] || 0) + s.qty; });
+      const topProducts = products.filter((p) => p.stock > 0).sort((a, b) => (counts[b.id] || 0) - (counts[a.id] || 0)).slice(0, 5);
+      document.getElementById("top-chips").innerHTML = topProducts.length
+        ? topProducts.map((p) => `<button type="button" class="chip" onclick="quickSelect('${p.id}')">${esc(p.name)} · ${fmt(p.price)}</button>`).join("")
+        : `<span class="meta">Add products to see fast-tap shortcuts here.</span>`;
+
+      // Dropdown
+      const sel = document.getElementById("sale-product");
+      const prev = sel.value;
+      sel.innerHTML = `<option value="">-- Choose product --</option>` + products.map((p) =>
+        `<option value="${p.id}" ${p.stock <= 0 ? "disabled" : ""}>${esc(p.name)} — ${fmt(p.price)} (${p.stock} left)</option>`
+      ).join("");
+      if (products.some((p) => p.id === prev)) sel.value = prev;
+      updatePreview();
+
+      // Products
+      const filtered = stockFilter === "low" ? products.filter((p) => p.stock <= p.alertAt) : products;
+      document.getElementById("product-list").innerHTML = filtered.length
+        ? filtered.map((p) => `
+            <div class="list-item">
+              <div>
+                <strong>${esc(p.name)}</strong>
+                <span class="meta">Sell: ${fmt(p.price)} · Cost: ${fmt(p.cost)} · Stock: ${p.stock} ${p.stock <= p.alertAt ? `<span class="badge low">LOW</span>` : ""}</span>
+              </div>
+              <div class="actions">
+                <button class="btn-secondary" onclick="stockDelta('${p.id}', 1)">+1</button>
+                <button class="btn-danger" onclick="delProduct('${p.id}')">Del</button>
+              </div>
+            </div>`).join("")
+        : `<p class="empty">No matching products.</p>`;
+
+      // Sales log
+      document.getElementById("sales-list").innerHTML = sales.length
+        ? sales.slice().reverse().slice(0, 25).map((s) => `
+            <div class="list-item">
+              <div>
+                <strong>${esc(s.productName)} × ${s.qty}</strong>
+                <span class="meta">${s.payment} · ${new Date(s.timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })} ${s.isCredit ? `<span class="badge ${s.settled ? "paid" : "credit"}">${s.settled ? "PAID" : "MADENI: " + esc(s.customer || "Customer")}</span>` : ""}</span>
+              </div>
+              <strong style="color:${s.isCredit && !s.settled ? "var(--warn)" : "var(--accent)"};">${fmt(s.total)}</strong>
+            </div>`).join("")
+        : `<p class="empty">No sales recorded yet.</p>`;
+
+      // Madeni
+      const unpaid = sales.filter((s) => s.isCredit && !s.settled);
+      document.getElementById("madeni-list").innerHTML = unpaid.length
+        ? unpaid.map((s) => `
+            <div class="list-item">
+              <div>
+                <strong>${esc(s.customer || "Customer")}</strong>
+                <span class="meta">${esc(s.productName)} × ${s.qty} · ${new Date(s.timestamp).toLocaleDateString()}</span>
+              </div>
+              <div class="actions">
+                <strong style="color:var(--warn);">${fmt(s.total)}</strong>
+                <button class="btn-primary" onclick="settleCredit('${s.id}')">Mark Paid</button>
+              </div>
+            </div>`).join("")
+        : `<p class="empty">No unpaid Madeni balances.</p>`;
+
+      // Users directory with profile photos
+      document.getElementById("users-list").innerHTML = usersDir.length
+        ? usersDir.map((u) => `
+            <div class="list-item">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <img class="avatar" src="${esc(u.avatar || "./logo.png")}" alt="${esc(u.name)}" />
+                <div>
+                  <strong>${esc(u.name)}</strong> <span class="badge dev">${esc(u.role)}</span>
+                  <span class="meta">ID: ${esc(u.id)} · Sub-Acct: ${esc(u.subaccount)} · ${esc(u.phone)}</span>
+                </div>
+              </div>
+            </div>`).join("")
+        : `<p class="empty">No users synced yet.</p>`;
+
+      // Facebook-style Live Hub feed
+      document.getElementById("chat-box").innerHTML = messages.length
+        ? messages.slice().reverse().map((m, idx) => {
+            const postIndex = messages.length - 1 - idx;
+            const likes = m.likes || 0;
+            const comments = Array.isArray(m.comments) ? m.comments : [];
+            return `
+              <article class="fb-post">
+                <div class="fb-post-head">
+                  <img class="avatar" src="${esc(m.avatar || "./logo.png")}" alt="${esc(m.sender_name || m.name)}" />
+                  <div>
+                    <strong>${esc(m.sender_name || m.name)}</strong>
+                    <span class="badge dev">${esc(m.sender_role || m.role)}</span>
+                    <span class="meta">${esc(m.sender_id || m.id)} · ${new Date(m.created_at || Date.now()).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}</span>
+                  </div>
+                </div>
+                <div class="fb-post-body">${esc(m.text)}</div>
+                <div class="fb-stats">
+                  <span>👍 ${likes} Likes</span>
+                  <span>💬 ${comments.length} Comments</span>
+                </div>
+                <div class="fb-actions">
+                  <button type="button" class="fb-action-btn ${m.likedByMe ? "liked" : ""}" onclick="likePost(${postIndex})">👍 Like</button>
+                  <button type="button" class="fb-action-btn" onclick="commentPost(${postIndex})">💬 Comment</button>
+                  <button type="button" class="fb-action-btn" onclick="sharePost(${postIndex})">↗ Share</button>
+                </div>
+                ${comments.length ? `
+                  <div class="fb-comments">
+                    ${comments.map((c) => `<div class="fb-comment"><strong>${esc(c.name)}:</strong> ${esc(c.text)}</div>`).join("")}
+                  </div>` : ""}
+              </article>`;
+          }).join("")
+        : `<p class="empty">No posts yet. Be the first to post in the Live Hub!</p>`;
+    }
+
+    window.quickSelect = (id) => { document.getElementById("sale-product").value = id; updatePreview(); toast("Selected for quick sale"); };
+    window.stockDelta = (id, d) => { const p = products.find((x) => x.id === id); if (!p) return; p.stock = Math.max(0, p.stock + d); saveAll(); render(); };
+    window.delProduct = (id) => { products = products.filter((x) => x.id !== id); saveAll(); render(); toast("Product removed"); };
+    window.settleCredit = (saleId) => { const s = sales.find((x) => x.id === saleId); if (!s) return; s.settled = true; saveAll(); feedback(); render(); toast("Madeni marked as paid"); };
+
+    window.likePost = (i) => {
+      const m = messages[i];
+      if (!m) return;
+      m.likedByMe = !m.likedByMe;
+      m.likes = Math.max(0, (m.likes || 0) + (m.likedByMe ? 1 : -1));
+      saveAll(); render();
+    };
+    window.commentPost = (i) => {
+      const m = messages[i];
+      if (!m) return;
+      const text = prompt("Write a comment:");
+      if (!text || !text.trim()) return;
+      m.comments = Array.isArray(m.comments) ? m.comments : [];
+      m.comments.push({ name: currentUser.name, text: text.trim() });
+      saveAll(); render();
+    };
+    window.sharePost = (i) => {
+      const m = messages[i];
+      if (!m) return;
+      const shareText = `*QuickDuka Live Hub — ${m.sender_name || m.name}*\n${m.text}\n_Powered by Taliq-tech_`;
+      window.open("https://wa.me/?text=" + encodeURIComponent(shareText), "_blank");
+    };
+
+    // Add product
+    document.getElementById("product-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      products.push({
+        id: Date.now().toString(36),
+        name: document.getElementById("prod-name").value.trim(),
+        code: document.getElementById("prod-code").value.trim(),
+        cost: parseInt(document.getElementById("prod-cost").value, 10) || 0,
+        price: parseInt(document.getElementById("prod-price").value, 10) || 0,
+        stock: parseInt(document.getElementById("prod-stock").value, 10) || 0,
+        alertAt: parseInt(document.getElementById("prod-alert").value, 10) || 5
+      });
+      saveAll(); render(); e.target.reset(); document.getElementById("prod-alert").value = 5; toast("Product saved");
+    });
+
+    // Complete sale + Undo
+    document.getElementById("sale-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const prodId = document.getElementById("sale-product").value;
+      const qty = parseInt(document.getElementById("sale-qty").value, 10) || 1;
+      const isCredit = document.getElementById("sale-credit").checked;
+      const customer = document.getElementById("customer-name").value.trim();
+      const p = products.find((x) => x.id === prodId);
+      if (!p) return toast("Select a product");
+      if (qty > p.stock) return toast(`Only ${p.stock} left in stock`);
+      if (!isCredit && (selectedPayment === "MTN_MOMO" || selectedPayment === "AIRTEL_MONEY") && !verifiedPaymentRef) {
+        return toast("Prompt & verify MoMo/Airtel payment first");
+      }
+
+      lastSaleSnapshot = { products: JSON.parse(JSON.stringify(products)), sales: JSON.parse(JSON.stringify(sales)) };
+      p.stock -= qty;
+      const total = p.price * qty;
+      sales.push({
+        id: Date.now().toString(36), productId: p.id, productName: p.name, qty, total,
+        profit: (p.price - p.cost) * qty, payment: isCredit ? "Credit" : selectedPayment,
+        paymentRef: verifiedPaymentRef, isCredit, customer, settled: !isCredit, timestamp: new Date().toISOString()
+      });
+      verifiedPaymentRef = null;
+      saveAll(); feedback(); render();
+      document.getElementById("sale-qty").value = 1;
+      document.getElementById("customer-name").value = "";
+      updatePreview();
+
+      const bar = document.getElementById("undo-bar");
+      document.getElementById("undo-text").textContent = `Sold ${qty}× ${p.name} (${fmt(total)})`;
+      bar.classList.add("show");
+      clearTimeout(undoTimer);
+      undoTimer = setTimeout(() => bar.classList.remove("show"), 6000);
+    });
+
+    document.getElementById("undo-btn").addEventListener("click", () => {
+      if (!lastSaleSnapshot) return;
+      products = lastSaleSnapshot.products; sales = lastSaleSnapshot.sales; lastSaleSnapshot = null;
+      saveAll(); render(); document.getElementById("undo-bar").classList.remove("show"); toast("Last sale undone");
+    });
+
+    document.getElementById("clear-sales-btn").addEventListener("click", () => {
+      if (!sales.length) return;
+      if (confirm("Clear sales log? Products stay saved.")) {
+        sales = []; saveAll(); render(); toast("Sales log cleared");
+      }
+    });
+
+    // WhatsApp Report
+    document.getElementById("share-report-btn").addEventListener("click", () => {
+      const today = new Date().toLocaleDateString();
+      const todaySales = sales.filter((s) => new Date(s.timestamp).toLocaleDateString() === today);
+      const paid = todaySales.filter((s) => !s.isCredit).reduce((a, b) => a + b.total, 0);
+      const momo = todaySales.filter((s) => !s.isCredit && s.payment !== "Cash").reduce((a, b) => a + b.total, 0);
+      const credit = sales.filter((s) => s.isCredit && !s.settled).reduce((a, b) => a + b.total, 0);
+      const text = `*QuickDuka Summary (${today})*\nPaid Sales: ${fmt(paid)}\nMoMo Total: ${fmt(momo)}\nUnpaid Madeni: ${fmt(credit)}\nTransactions: ${todaySales.length}\n_Powered by Taliq-tech_`;
+      window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+    });
+
+    // Owner PIN & Backup
+    document.getElementById("pin-toggle-btn").addEventListener("click", () => {
+      const pin = document.getElementById("pin-input").value.trim();
+      if (!ownerPin) {
+        if (pin.length < 4) return toast("Enter a 4-digit PIN");
+        ownerPin = pin; localStorage.setItem(KEYS.pin, pin); profitUnlocked = true; toast("Owner PIN set");
+      } else if (pin === ownerPin) {
+        profitUnlocked = !profitUnlocked; toast(profitUnlocked ? "Profit unlocked" : "Profit locked");
+      } else { return toast("Wrong PIN"); }
+      document.getElementById("pin-input").value = ""; render();
+    });
+
+    document.getElementById("export-btn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify({ products, sales, usersDir, messages, exportedAt: new Date().toISOString() }, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob); a.download = `quickduka-backup-${Date.now()}.json`; a.click(); toast("Backup downloaded");
+    });
+
+    document.getElementById("import-file").addEventListener("change", (e) => {
+      const file = e.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (Array.isArray(data.products)) products = data.products;
+          if (Array.isArray(data.sales)) sales = data.sales;
+          if (Array.isArray(data.usersDir)) usersDir = data.usersDir;
+          if (Array.isArray(data.messages)) messages = data.messages;
+          saveAll(); render(); toast("Backup restored");
+        } catch (_) { toast("Invalid backup file"); }
+      };
+      reader.readAsText(file);
+    });
+
+    // Live Hub Posting
+    document.getElementById("chat-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const input = document.getElementById("chat-input");
+      const msg = {
+        sender_id: currentUser.id,
+        sender_name: currentUser.name,
+        sender_role: currentUser.role,
+        avatar: currentUser.avatar || "./logo.png",
+        text: input.value.trim(),
+        likes: 0,
+        comments: [],
+        created_at: new Date().toISOString()
+      };
+      messages.push(msg);
+      saveAll(); render(); input.value = "";
+      try {
+        await fetch(`${API_BASE}/api/hub/messages`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id: msg.sender_id, name: msg.sender_name, role: msg.sender_role, text: msg.text })
+        });
+      } catch (_) {}
+    });
+
+    async function connectRealtimeHub() {
+      if (!currentUser || hubChannel || !window.supabase || SUPABASE_URL.includes("YOUR_PROJECT")) return;
+      const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      const { data } = await sb.from("qd_messages").select("*").order("created_at", { ascending: true }).limit(50);
+      if (Array.isArray(data) && data.length) {
+        messages = data; saveAll(); render();
+      }
+      hubChannel = sb.channel("quickduka-live-hub", { config: { presence: { key: currentUser.id } } });
+      hubChannel
+        .on("postgres_changes", { event: "INSERT", schema: "public", table: "qd_messages" }, (payload) => {
+          messages.push(payload.new); saveAll(); render();
+        })
+        .on("presence", { event: "sync" }, () => {
+          const count = Object.keys(hubChannel.presenceState()).length || 1;
+          document.getElementById("online-count").textContent = `Online: ${count} · Dev: Taliq-tech`;
+        })
+        .subscribe(async (status) => {
+          if (status === "SUBSCRIBED") {
+            await hubChannel.track({ id: currentUser.id, name: currentUser.name, role: currentUser.role });
+          }
+        });
+    }
+
+    document.getElementById("refresh-users-btn").addEventListener("click", async () => {
+      try {
+        const res = await fetch(`${API_BASE}/api/users`);
+        const rows = await res.json();
+        if (Array.isArray(rows)) { usersDir = rows; saveAll(); render(); toast("Users synced"); }
+      } catch (_) { toast("Showing cached users"); }
+    });
+
+    // Barcode Scanner
+    let stream = null;
+    const dialog = document.getElementById("scan-dialog");
+    document.getElementById("scan-btn").addEventListener("click", async () => {
+      dialog.showModal();
+      const status = document.getElementById("scan-status");
+      if (!("BarcodeDetector" in window) || !navigator.mediaDevices?.getUserMedia) {
+        status.textContent = "Camera barcode API isn't supported on this browser—select from the dropdown or SKU.";
+        return;
+      }
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+        const video = document.getElementById("scan-video");
+        video.srcObject = stream; await video.play();
+        const detector = new BarcodeDetector({ formats: ["ean_13", "ean_8", "code_128", "qr_code"] });
+        const tick = async () => {
+          if (!dialog.open) return;
+          try {
+            const codes = await detector.detect(video);
+            if (codes.length) {
+              const match = products.find((p) => p.code && p.code === codes[0].rawValue);
+              if (match) { document.getElementById("sale-product").value = match.id; updatePreview(); toast(`Matched ${match.name}`); dialog.close(); return; }
+              status.textContent = `Scanned ${codes[0].rawValue} — no product matches.`;
+            }
+          } catch (_) {}
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      } catch (_) { status.textContent = "Camera permission denied or unavailable."; }
+    });
+    document.getElementById("close-scan-btn").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("close", () => { if (stream) { stream.getTracks().forEach((t) => t.stop()); stream = null; } });
+
+    syncAuthView();
+    render();
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+    }
+  </script>
+</body>
+</html>
