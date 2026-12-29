@@ -1,10 +1,11 @@
- const CACHE_VERSION = "quickduka-v4-2026-12-29";
+ const CACHE_VERSION = "quickduka-v6-2026-12-29";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
   "./logo.png",
-  "./intro-bg.png"
+  "./intro-bg.png",
+  "./developer.png"
 ];
 
 self.addEventListener("install", (event) => {
@@ -27,12 +28,6 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
-self.addEventListener("message", (event) => {
-  if (event.data && event.data.type === "SKIP_WAITING") {
-    self.skipWaiting();
-  }
-});
-
 self.addEventListener("fetch", (event) => {
   const { request } = event;
   if (request.method !== "GET") return;
@@ -40,7 +35,7 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Navigation requests: network-first with offline fallback to cached index.html
+  // Network-first for HTML navigations so UI & inbox updates ship fast, with offline fallback
   if (request.mode === "navigate") {
     event.respondWith(
       fetch(request)
@@ -54,20 +49,17 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Static assets: stale-while-revalidate for fast loads + background updates
+  // Cache-first for static assets (logo, intro-bg, developer, manifest)
   event.respondWith(
     caches.match(request).then((cached) => {
-      const networkFetch = fetch(request)
-        .then((response) => {
-          if (response && response.status === 200 && response.type === "basic") {
-            const copy = response.clone();
-            caches.open(CACHE_VERSION).then((cache) => cache.put(request, copy));
-          }
-          return response;
-        })
-        .catch(() => cached);
-
-      return cached || networkFetch;
+      if (cached) return cached;
+      return fetch(request).then((response) => {
+        if (response && response.status === 200 && response.type === "basic") {
+          const copy = response.clone();
+          caches.open(CACHE_VERSION).then((cache) => cache.put(request, copy));
+        }
+        return response;
+      });
     })
   );
 });
