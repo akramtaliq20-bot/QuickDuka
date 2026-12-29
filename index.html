@@ -1,10 +1,10 @@
- <!DOCTYPE html>
+    <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0b1120" />
-  <meta name="description" content="QuickDuka — POS, orders, receipts, MoMo, Madeni, printer, Live Tube stories & status generator by Taliq-tech." />
+  <meta name="description" content="QuickDuka — Modern POS, orders, receipts, MoMo, Cash on Door, Madeni, Live Tube, group rooms & notifications by Taliq-tech." />
 
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./logo.png" />
@@ -14,10 +14,10 @@
 
   <style>
     :root {
-      --bg: #0b1120;
-      --surface: #131c31;
-      --surface-2: #1b2742;
-      --border: rgba(148, 163, 184, 0.2);
+      --bg: #090f1d;
+      --surface: #111a2e;
+      --surface-2: #18243f;
+      --border: rgba(148, 163, 184, 0.16);
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #22c55e;
@@ -28,215 +28,201 @@
       --airtel: #fb7185;
       --dev: #38bdf8;
       --fb-blue: #1877f2;
-      --gold: #e2b857;
       --role-accent: #22c55e;
       --role-ring: #22c55e;
-      --shadow: 0 12px 30px rgba(2, 6, 23, 0.35);
+      --shadow: 0 10px 24px rgba(2, 6, 23, 0.28);
     }
 
-    body.role-seller { --role-accent: #22c55e; --role-ring: #22c55e; --surface-2: #162938; }
-    body.role-buyer  { --role-accent: #f59e0b; --role-ring: #f59e0b; --surface-2: #2b2116; }
-    body.role-viewer { --role-accent: #a855f7; --role-ring: #c084fc; --surface-2: #231838; }
+    body.role-seller { --role-accent: #22c55e; --role-ring: #22c55e; --surface-2: #142836; }
+    body.role-buyer  { --role-accent: #f59e0b; --role-ring: #f59e0b; --surface-2: #292015; }
+    body.role-viewer { --role-accent: #a855f7; --role-ring: #c084fc; --surface-2: #211636; }
 
     body.light-mode {
-      --bg: #f4f6fa; --surface: #ffffff; --surface-2: #eef2f7;
-      --border: rgba(15, 23, 42, 0.12); --text: #0f172a; --muted: #475569;
-      --shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+      --bg: #f5f7fb; --surface: #ffffff; --surface-2: #eef2f7;
+      --border: rgba(15, 23, 42, 0.11); --text: #0f172a; --muted: #475569;
+      --shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
     }
-    body.light-mode.role-seller { --surface-2: #e6f6ec; }
+    body.light-mode.role-seller { --surface-2: #e7f6ed; }
     body.light-mode.role-buyer  { --surface-2: #fef3c7; }
     body.light-mode.role-viewer { --surface-2: #f3e8ff; }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
 
     body {
-      background:
-        radial-gradient(circle at top right, rgba(56, 189, 248, 0.09), transparent 42%),
-        radial-gradient(circle at top left, rgba(34, 197, 94, 0.08), transparent 38%),
-        var(--bg);
-      color: var(--text); min-height: 100vh; overflow-x: hidden; padding-bottom: 88px;
-      transition: background 0.25s ease, color 0.25s ease;
+      background: var(--bg);
+      color: var(--text); min-height: 100vh; overflow-x: hidden; padding-bottom: 84px;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
     #intro-screen {
       position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column;
       align-items: center; justify-content: center; text-align: center; padding: 24px; color: #f8fafc;
-      background: linear-gradient(rgba(11, 17, 32, 0.62), rgba(11, 17, 32, 0.92)), url("./intro-bg.png") center/cover no-repeat;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
+      background: linear-gradient(rgba(9, 15, 29, 0.68), rgba(9, 15, 29, 0.94)), url("./intro-bg.png") center/cover no-repeat;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
     }
     #intro-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-    .intro-logo { width: 108px; height: 108px; border-radius: 26px; object-fit: cover; margin-bottom: 16px; box-shadow: 0 16px 36px rgba(0,0,0,0.55); border: 1px solid rgba(255,255,255,0.18); }
-    .intro-title { font-size: 2.15rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
-    .intro-subtitle { color: #cbd5e1; margin-bottom: 24px; font-size: 0.96rem; max-width: 360px; }
+    .intro-logo { width: 96px; height: 96px; border-radius: 24px; object-fit: cover; margin-bottom: 14px; border: 1px solid rgba(255,255,255,0.2); }
+    .intro-title { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .intro-subtitle { color: #cbd5e1; margin-bottom: 22px; font-size: 0.94rem; max-width: 360px; }
 
-    button, a.btn-link { border: 1px solid transparent; cursor: pointer; font-weight: 700; border-radius: 12px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: transform 0.1s ease, filter 0.18s ease, background 0.2s ease; }
+    button, a.btn-link { border: 1px solid transparent; cursor: pointer; font-weight: 700; border-radius: 12px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: transform 0.1s ease, filter 0.15s ease; }
     button:active, a.btn-link:active { transform: scale(0.97); }
     button:hover, a.btn-link:hover { filter: brightness(1.05); }
 
-    .btn-primary { background: var(--accent); color: var(--accent-dark); padding: 11px 16px; font-size: 0.92rem; }
-    .btn-primary.pill { border-radius: 999px; padding: 14px 34px; font-size: 1rem; box-shadow: 0 10px 26px rgba(34,197,94,0.34); }
+    .btn-primary { background: var(--accent); color: var(--accent-dark); padding: 10px 15px; font-size: 0.9rem; }
+    .btn-primary.pill { border-radius: 999px; padding: 13px 32px; font-size: 0.98rem; }
     .btn-secondary { background: var(--surface-2); color: var(--text); border-color: var(--border); padding: 8px 12px; font-size: 0.82rem; }
     .btn-whatsapp { background: #16a34a; color: #fff; padding: 8px 12px; font-size: 0.82rem; }
     .btn-danger { background: var(--danger); color: #fff; padding: 7px 10px; font-size: 0.8rem; }
     .btn-warn { background: var(--warn); color: #1c1917; padding: 7px 10px; font-size: 0.8rem; }
-    .btn-mtn { background: var(--mtn); color: #1c1917; padding: 10px 12px; font-size: 0.86rem; }
-    .btn-airtel { background: var(--airtel); color: #fff; padding: 10px 12px; font-size: 0.86rem; }
-    .btn-fb { background: var(--fb-blue); color: #fff; padding: 9px 14px; font-size: 0.86rem; }
-    .btn-dev { background: rgba(56, 189, 248, 0.16); color: var(--dev); border-color: rgba(56, 189, 248, 0.35); padding: 8px 12px; font-size: 0.82rem; }
+    .btn-mtn { background: var(--mtn); color: #1c1917; padding: 9px 12px; font-size: 0.84rem; }
+    .btn-airtel { background: var(--airtel); color: #fff; padding: 9px 12px; font-size: 0.84rem; }
+    .btn-fb { background: var(--fb-blue); color: #fff; padding: 9px 14px; font-size: 0.85rem; }
+    .btn-dev { background: rgba(56, 189, 248, 0.15); color: var(--dev); border-color: rgba(56, 189, 248, 0.32); padding: 8px 12px; font-size: 0.82rem; }
 
-    #app { max-width: 780px; margin: 0 auto; padding: 14px; }
+    #app { max-width: 760px; margin: 0 auto; padding: 14px; }
 
-    header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); margin-bottom: 14px; flex-wrap: wrap; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); margin-bottom: 12px; flex-wrap: wrap; }
     .brand { display: flex; align-items: center; gap: 10px; }
     .menu-btn { width: 40px; height: 40px; border-radius: 12px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); font-size: 1.2rem; }
-    .brand img { width: 38px; height: 38px; border-radius: 11px; object-fit: cover; }
+    .brand img { width: 36px; height: 36px; border-radius: 10px; object-fit: cover; }
     .header-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     #install-btn { display: none; background: var(--dev); color: #082f49; padding: 8px 12px; font-size: 0.82rem; }
 
-    #drawer-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.62); backdrop-filter: blur(2px); z-index: 9500; opacity: 0; visibility: hidden; transition: opacity 0.2s ease; }
-    #drawer-backdrop.open { opacity: 1; visibility: visible; }
-    #menu-drawer { position: fixed; top: 0; left: 0; bottom: 0; width: 300px; max-width: 84vw; background: var(--surface); border-right: 1px solid var(--border); z-index: 9600; padding: 16px; display: flex; flex-direction: column; gap: 9px; transform: translateX(-100%); transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); overflow-y: auto; }
-    #menu-drawer.open { transform: translateX(0); }
-    .drawer-item { width: 100%; justify-content: space-between; padding: 11px 12px; background: var(--bg); color: var(--text); border: 1px solid var(--border); font-size: 0.87rem; }
+    .notif-count { background: var(--danger); color: #fff; border-radius: 999px; font-size: 0.7rem; padding: 1px 6px; font-weight: 800; }
 
-    .avatar { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid var(--role-ring); background: var(--surface-2); flex-shrink: 0; }
+    .live-links-bar { display: flex; gap: 6px; overflow-x: auto; padding: 8px 10px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); margin-bottom: 12px; }
+    .live-link-chip { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 6px 11px; border-radius: 999px; font-size: 0.78rem; white-space: nowrap; }
+    .live-link-chip.active { background: var(--role-accent); color: #06140c; border-color: var(--role-accent); }
+
+    #drawer-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.62); z-index: 9500; opacity: 0; visibility: hidden; transition: opacity 0.2s ease; }
+    #drawer-backdrop.open { opacity: 1; visibility: visible; }
+    #menu-drawer { position: fixed; top: 0; left: 0; bottom: 0; width: 300px; max-width: 86vw; background: var(--surface); border-right: 1px solid var(--border); z-index: 9600; padding: 16px; display: flex; flex-direction: column; gap: 7px; transform: translateX(-100%); transition: transform 0.24s ease; overflow-y: auto; }
+    #menu-drawer.open { transform: translateX(0); }
+    .drawer-section-title { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-top: 6px; font-weight: 800; }
+    .drawer-item { width: 100%; justify-content: space-between; padding: 9px 12px; background: var(--bg); color: var(--text); border: 1px solid var(--border); font-size: 0.85rem; }
+
+    .avatar { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid var(--role-ring); background: var(--surface-2); flex-shrink: 0; cursor: pointer; }
     .avatar.role-seller { border-radius: 14px; border-color: #22c55e; }
     .avatar.role-buyer  { border-radius: 50%; border-color: #f59e0b; border-style: dashed; }
     .avatar.role-viewer { border-radius: 10px; border-color: #c084fc; }
-    .avatar.dev-ring { border-radius: 50%; border-color: var(--dev); border-style: solid; }
-    .avatar.lg { width: 66px; height: 66px; }
+    .avatar.dev-ring { border-radius: 50%; border-color: var(--danger); border-style: solid; }
+    .avatar.lg { width: 62px; height: 62px; }
+
+    .prod-thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      flex-shrink: 0;
+    }
+    .prod-upload-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
 
     .profile-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; background: var(--surface); border: 2px solid var(--role-accent); border-radius: 16px; padding: 12px 14px; margin-bottom: 12px; box-shadow: var(--shadow); }
-    body.role-seller .profile-bar { background: linear-gradient(135deg, var(--surface), rgba(34, 197, 94, 0.10)); }
-    body.role-buyer  .profile-bar { background: linear-gradient(135deg, var(--surface), rgba(245, 158, 11, 0.12)); }
-    body.role-viewer .profile-bar { background: linear-gradient(135deg, var(--surface), rgba(168, 85, 247, 0.12)); }
+    .social-metrics { display: inline-flex; gap: 10px; flex-wrap: wrap; font-size: 0.75rem; color: var(--muted); margin-top: 3px; }
 
-    .dev-strip { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(24, 119, 242, 0.08)); border: 1px solid rgba(56, 189, 248, 0.32); border-radius: 14px; padding: 10px 14px; margin-bottom: 12px; font-size: 0.82rem; }
+    .home-dev-card { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: linear-gradient(135deg, rgba(239, 68, 68, 0.14), rgba(56, 189, 248, 0.08)); border: 1px solid rgba(239, 68, 68, 0.35); border-radius: 16px; padding: 14px; margin-top: 14px; font-size: 0.84rem; }
 
-    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
-    .stat-card { background: var(--surface); border-radius: 15px; padding: 13px 15px; border: 1px solid var(--border); box-shadow: var(--shadow); }
-    .stat-label { font-size: 0.76rem; color: var(--muted); }
-    .stat-value { font-size: 1.16rem; font-weight: 800; margin-top: 3px; color: var(--accent); }
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+    .stat-card { background: var(--surface); border-radius: 14px; padding: 12px 14px; border: 1px solid var(--border); box-shadow: var(--shadow); }
+    .stat-label { font-size: 0.75rem; color: var(--muted); }
+    .stat-value { font-size: 1.12rem; font-weight: 800; margin-top: 2px; color: var(--accent); }
     .stat-value.warn { color: var(--warn); }
     .stat-value.neutral { color: var(--text); }
 
-    .tabs { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; background: var(--surface); padding: 5px; border-radius: 15px; border: 1px solid var(--border); margin-bottom: 14px; overflow-x: auto; box-shadow: var(--shadow); }
-    .tab-btn { background: transparent; color: var(--muted); padding: 9px 5px; font-size: 0.76rem; white-space: nowrap; }
+    .tabs { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; background: var(--surface); padding: 5px; border-radius: 14px; border: 1px solid var(--border); margin-bottom: 12px; overflow-x: auto; }
+    .tab-btn { background: transparent; color: var(--muted); padding: 8px 5px; font-size: 0.76rem; white-space: nowrap; }
     .tab-btn.active { background: var(--surface-2); color: var(--text); border-color: var(--role-accent); }
+    .tab-btn.locked-role { opacity: 0.48; }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
-    .card { background: var(--surface); border-radius: 16px; padding: 16px; margin-bottom: 12px; border: 1px solid var(--border); box-shadow: var(--shadow); }
+    .card { background: var(--surface); border-radius: 16px; padding: 15px; margin-bottom: 12px; border: 1px solid var(--border); box-shadow: var(--shadow); }
     .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
-    .card h3 { font-size: 0.99rem; letter-spacing: -0.01em; }
+    .card h3 { font-size: 0.98rem; }
     .form-grid { display: grid; gap: 10px; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
-    input, select, textarea { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.93rem; }
+    label { display: block; font-size: 0.77rem; color: var(--muted); margin-bottom: 4px; }
+    input, select, textarea { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.92rem; }
 
     .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
     .chip { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 7px 11px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
     .chip.active { background: var(--accent); color: var(--accent-dark); border-color: var(--accent); }
     .chip.mtn.active { background: var(--mtn); color: #1c1917; border-color: var(--mtn); }
     .chip.airtel.active { background: var(--airtel); color: #fff; border-color: var(--airtel); }
-    .toggle-row { display: flex; align-items: center; justify-content: space-between; background: var(--bg); border: 1px solid var(--border); padding: 10px 12px; border-radius: 12px; font-size: 0.88rem; }
-    .toggle-row input[type="checkbox"] { width: auto; transform: scale(1.25); accent-color: var(--warn); }
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; background: var(--bg); border: 1px solid var(--border); padding: 10px 12px; border-radius: 12px; font-size: 0.86rem; }
+    .toggle-row input[type="checkbox"] { width: auto; transform: scale(1.2); accent-color: var(--warn); }
 
-    .list { display: grid; gap: 9px; }
-    .list-item { background: var(--bg); border: 1px solid var(--border); border-radius: 13px; padding: 11px 13px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .meta { font-size: 0.78rem; color: var(--muted); display: block; margin-top: 2px; }
-    .badge { display: inline-flex; align-items: center; font-size: 0.7rem; padding: 2px 8px; border-radius: 999px; font-weight: 700; margin-left: 4px; }
-    .badge.low { background: rgba(245,158,11,0.2); color: var(--warn); }
-    .badge.credit { background: rgba(239,68,68,0.2); color: #fca5a5; }
-    .badge.paid { background: rgba(34,197,94,0.2); color: var(--accent); }
+    .list { display: grid; gap: 8px; }
+    .list-item { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .meta { font-size: 0.77rem; color: var(--muted); display: block; margin-top: 2px; }
+    .badge { display: inline-flex; align-items: center; font-size: 0.69rem; padding: 2px 8px; border-radius: 999px; font-weight: 700; margin-left: 4px; }
     .badge.dev { background: rgba(56,189,248,0.2); color: var(--dev); }
+    .badge.red-tick { background: rgba(239, 68, 68, 0.22); color: #ff6b6b; border: 1px solid rgba(239, 68, 68, 0.45); }
     .badge.role-seller { background: rgba(34,197,94,0.2); color: #4ade80; }
     .badge.role-buyer  { background: rgba(245,158,11,0.22); color: #fbbf24; }
     .badge.role-viewer { background: rgba(168,85,247,0.22); color: #d8b4fe; }
     .actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-    .empty { text-align: center; color: var(--muted); padding: 18px 0; font-size: 0.88rem; }
+    .empty { text-align: center; color: var(--muted); padding: 16px 0; font-size: 0.86rem; }
 
-    .order-banner-footer { margin-top: 12px; padding: 14px 16px; border-radius: 14px; text-align: center; font-weight: 800; font-size: 0.94rem; background: linear-gradient(135deg, rgba(34, 197, 94, 0.18), rgba(56, 189, 248, 0.16)); border: 1px solid rgba(34, 197, 94, 0.45); color: var(--text); }
+    .order-banner-footer { margin-top: 12px; padding: 12px 14px; border-radius: 12px; text-align: center; font-weight: 800; font-size: 0.9rem; background: rgba(34, 197, 94, 0.14); border: 1px solid rgba(34, 197, 94, 0.35); }
 
-    /* Live Tube: Wandering Active Accounts + Stories */
-    .live-tube-stage {
-      position: relative; height: 140px; border-radius: 14px; overflow: hidden;
-      background: radial-gradient(circle at 20% 25%, rgba(24,119,242,0.22), transparent 50%), radial-gradient(circle at 80% 75%, rgba(34,197,94,0.18), transparent 55%), var(--bg);
-      border: 1px solid var(--border); margin-bottom: 10px;
-    }
-    .wandering-account {
-      position: absolute; top: 0; left: 0; display: inline-flex; align-items: center; gap: 6px;
-      padding: 5px 10px 5px 5px; border-radius: 999px; background: rgba(19, 28, 49, 0.92);
-      border: 1.5px solid var(--dev); color: #f8fafc; font-size: 0.75rem; font-weight: 700;
-      box-shadow: 0 8px 18px rgba(0,0,0,0.32); will-change: transform; white-space: nowrap;
-    }
-    .wandering-account img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; }
-    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+    .live-tube-stage { position: relative; height: 128px; border-radius: 14px; overflow: hidden; background: var(--bg); border: 1px solid var(--border); margin-bottom: 10px; }
+    .wandering-account { position: absolute; top: 0; left: 0; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px 5px 5px; border-radius: 999px; background: var(--surface); border: 1.5px solid var(--dev); color: var(--text); font-size: 0.74rem; font-weight: 700; will-change: transform; white-space: nowrap; }
+    .wandering-account img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
 
-    .stories-row { display: flex; gap: 9px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; }
-    .story-card {
-      min-width: 118px; height: 156px; border-radius: 14px; padding: 10px; position: relative;
-      display: flex; flex-direction: column; justify-content: space-between; color: #fff;
-      border: 2px solid var(--fb-blue); cursor: pointer; flex-shrink: 0; overflow: hidden;
-      background: linear-gradient(160deg, #1877f2, #0b1120);
-    }
-    .story-card img.st-bg, .story-card video.st-bg {
-      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;
-    }
-    .story-card::after {
-      content: ""; position: absolute; inset: 0;
-      background: linear-gradient(to bottom, rgba(2,6,23,0.45), rgba(2,6,23,0.78)); z-index: 1;
-    }
-    .story-card > * { position: relative; z-index: 2; }
-    .story-card.add-story { background: var(--surface-2); color: var(--text); border-style: dashed; border-color: var(--border); align-items: center; justify-content: center; text-align: center; }
-    .story-card.add-story::after { display: none; }
-    .story-pill { font-size: 0.64rem; font-weight: 800; padding: 2px 6px; border-radius: 999px; background: rgba(15,23,42,0.72); align-self: flex-start; }
-    .story-card span.st-text { font-size: 0.78rem; font-weight: 700; line-height: 1.25; text-shadow: 0 2px 6px rgba(0,0,0,0.65); }
+    .stories-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 8px; }
+    .story-card { min-width: 112px; height: 144px; border-radius: 14px; padding: 9px; position: relative; display: flex; flex-direction: column; justify-content: space-between; color: #fff; border: 2px solid var(--fb-blue); cursor: pointer; flex-shrink: 0; overflow: hidden; background: linear-gradient(160deg, #1877f2, #0b1120); }
+    .story-card.add-story { background: var(--surface-2); color: var(--text); border-style: dashed; border-color: var(--border); align-items: center; justify-content: center; }
+    .story-pill { font-size: 0.62rem; font-weight: 800; padding: 2px 6px; border-radius: 999px; background: rgba(15,23,42,0.72); align-self: flex-start; }
+    .story-card span.st-text { font-size: 0.76rem; font-weight: 700; }
 
-    /* Live Hub Feed */
-    .fb-composer { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; }
+    .fb-composer { display: flex; gap: 10px; align-items: flex-start; }
     .fb-composer-input { flex: 1; display: grid; gap: 8px; }
-    .attach-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .attach-bar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .attach-preview { border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: var(--bg); padding: 8px; display: none; gap: 8px; align-items: center; }
     .attach-preview.show { display: flex; }
-    .attach-preview img, .attach-preview video { max-height: 130px; max-width: 100%; border-radius: 8px; }
-    .fb-feed { display: grid; gap: 12px; }
+    .fb-feed { display: grid; gap: 10px; }
     .fb-post { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px; box-shadow: var(--shadow); }
     .fb-post-head { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
-    .fb-post-body { font-size: 0.93rem; line-height: 1.5; margin-bottom: 10px; white-space: pre-wrap; }
-    .fb-media-img { width: 100%; max-height: 360px; object-fit: cover; border-radius: 12px; margin-bottom: 10px; border: 1px solid var(--border); }
-    .fb-media-video { width: 100%; max-height: 360px; border-radius: 12px; margin-bottom: 10px; background: #000; border: 1px solid var(--border); }
-    .fb-stats { display: flex; justify-content: space-between; font-size: 0.77rem; color: var(--muted); padding-bottom: 7px; border-bottom: 1px solid var(--border); margin-bottom: 6px; }
-    .fb-actions { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-    .fb-action-btn { background: transparent; color: var(--muted); padding: 8px 4px; font-size: 0.82rem; font-weight: 600; }
-    .fb-action-btn:hover, .fb-action-btn.liked { background: var(--surface-2); color: var(--fb-blue); }
-    .fb-comments { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); display: grid; gap: 6px; }
-    .fb-comment { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 7px 10px; font-size: 0.81rem; }
+    .fb-post-body { font-size: 0.92rem; line-height: 1.48; margin-bottom: 10px; white-space: pre-wrap; }
+    .fb-media-img, .fb-media-video { width: 100%; max-height: 340px; object-fit: cover; border-radius: 12px; margin-bottom: 10px; border: 1px solid var(--border); background: #000; }
+    .fb-stats { display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--muted); padding-bottom: 6px; border-bottom: 1px solid var(--border); margin-bottom: 6px; }
+    .fb-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+    .fb-action-btn { background: transparent; color: var(--muted); padding: 7px 3px; font-size: 0.75rem; }
+    .fb-action-btn.saved { background: var(--surface-2); color: var(--accent); }
+    .fb-comment { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 7px 10px; font-size: 0.8rem; }
 
-    #undo-bar { position: fixed; bottom: 74px; left: 50%; transform: translateX(-50%) translateY(150%); background: var(--surface); border: 1px solid var(--warn); color: var(--text); padding: 10px 14px; border-radius: 14px; display: flex; align-items: center; gap: 10px; z-index: 9000; box-shadow: var(--shadow); transition: transform 0.25s ease; }
+    .group-room-box { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-top: 10px; }
+    .group-msgs { max-height: 200px; overflow-y: auto; display: grid; gap: 6px; margin: 10px 0; }
+    .group-msg { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 0.82rem; }
+    .share-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+
+    #pop-banner { position: fixed; top: 14px; right: 14px; max-width: 340px; z-index: 10050; background: var(--surface); border: 1.5px solid var(--accent); color: var(--text); border-radius: 14px; padding: 11px 14px; box-shadow: var(--shadow); display: none; gap: 8px; align-items: center; cursor: pointer; }
+    #pop-banner.show { display: flex; }
+
+    #undo-bar { position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%) translateY(150%); background: var(--surface); border: 1px solid var(--warn); padding: 10px 14px; border-radius: 14px; display: flex; gap: 10px; z-index: 9000; transition: transform 0.25s ease; }
     #undo-bar.show { transform: translateX(-50%) translateY(0); }
-    #toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--accent); color: var(--accent-dark); padding: 9px 18px; border-radius: 999px; font-weight: 800; font-size: 0.86rem; opacity: 0; pointer-events: none; transition: opacity 0.22s ease; z-index: 10000; white-space: nowrap; }
+    #toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--accent); color: var(--accent-dark); padding: 9px 18px; border-radius: 999px; font-weight: 800; font-size: 0.85rem; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 10000; white-space: nowrap; }
     #toast.show { opacity: 1; }
 
-    .taliq-footer { margin: 26px auto 10px; max-width: 780px; padding: 18px; border-radius: 16px; background: linear-gradient(135deg, #0b1220, #162647); border: 1px solid rgba(56,189,248,0.3); text-align: center; color: #f8fafc; box-shadow: var(--shadow); }
-    .taliq-badge { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; color: var(--dev); font-size: 0.94rem; }
+    .taliq-footer { margin: 22px auto 10px; max-width: 760px; padding: 16px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border); text-align: center; }
     .footer-links { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
-    .taliq-footer p { color: #cbd5e1; font-size: 0.8rem; margin-top: 6px; }
-    .taliq-footer small { color: #94a3b8; font-size: 0.72rem; display: block; margin-top: 8px; }
 
-    dialog { margin: auto; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 16px; padding: 18px; max-width: 480px; width: 92%; box-shadow: var(--shadow); }
-    dialog::backdrop { background: rgba(2, 6, 23, 0.76); backdrop-filter: blur(2px); }
+    dialog { margin: auto; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 16px; padding: 18px; max-width: 520px; width: 93%; box-shadow: var(--shadow); max-height: 90vh; overflow-y: auto; }
+    dialog::backdrop { background: rgba(2, 6, 23, 0.76); }
     video.scanner-video { width: 100%; border-radius: 10px; background: #000; margin: 10px 0; }
 
-    #qd-print-frame { display: none; }
     @media print {
-      body > *:not(#qd-print-frame) { display: none !important; }
-      #qd-print-frame { display: block !important; position: static !important; width: 100% !important; color: #000 !important; background: #fff !important; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-      #qd-print-frame.paper-58mm { max-width: 58mm; font-size: 10px; }
-      #qd-print-frame.paper-80mm { max-width: 80mm; font-size: 11px; }
-      #qd-print-frame.paper-a4 { max-width: 100%; font-size: 12px; }
-      #qd-print-frame table { width: 100%; border-collapse: collapse; margin-top: 8px; }
-      #qd-print-frame th, #qd-print-frame td { border-bottom: 1px dashed #666; padding: 4px 2px; text-align: left; }
+      body > *:not(#print-sales-dialog) { display: none !important; }
+      #print-sales-dialog { display: block !important; position: static; border: none; box-shadow: none; }
     }
   </style>
 </head>
@@ -244,29 +230,43 @@
   <div id="intro-screen">
     <img src="./logo.png" alt="QuickDuka Logo" class="intro-logo" />
     <h1 class="intro-title">QuickDuka</h1>
-    <p class="intro-subtitle">POS, orders, receipts, MoMo, Madeni, Live Tube stories & status generator by Taliq-tech</p>
-    <button class="btn-primary pill" id="enter-app-btn">Open Counter</button>
+    <p class="intro-subtitle">Clean POS, orders, Cash on Door & Online Pay, Live Tube, group rooms & alerts by Taliq-tech</p>
+    <button class="btn-primary pill" id="enter-app-btn">Open QuickDuka</button>
+  </div>
+
+  <div id="pop-banner" role="status" aria-live="polite">
+    <span>🔔</span>
+    <div><strong id="pop-banner-title">New Activity</strong><span class="meta" id="pop-banner-body"></span></div>
   </div>
 
   <div id="drawer-backdrop"></div>
   <aside id="menu-drawer" aria-label="App Menu">
     <div class="card-head" style="border-bottom:1px solid var(--border);padding-bottom:10px;">
-      <div style="display:flex;align-items:center;gap:8px;"><img src="./logo.png" style="width:32px;height:32px;border-radius:8px;object-fit:cover;" alt="QuickDuka" /><strong>QuickDuka Menu</strong></div>
+      <div style="display:flex;align-items:center;gap:8px;"><img src="./logo.png" style="width:30px;height:30px;border-radius:8px;object-fit:cover;" alt="QuickDuka" /><strong>QuickDuka Menu</strong></div>
       <button class="btn-secondary" id="close-menu-btn" type="button">✕</button>
     </div>
-    <button class="drawer-item" id="theme-toggle-btn" type="button"><span>Theme Mode</span><strong id="theme-label">Dark</strong></button>
-    <button class="drawer-item" id="drawer-sound-btn" type="button"><span>Sound & Haptics</span><strong id="drawer-sound-label">ON</strong></button>
-    <button class="drawer-item" id="drawer-print-btn" type="button"><span>Print Sales Status</span><span>🖨️</span></button>
-    <button class="drawer-item" id="drawer-new-account-btn" type="button"><span>+ Create Another Account</span><span>›</span></button>
-    <button class="drawer-item" id="drawer-profile-btn" type="button"><span>Edit Active Profile & Photo</span><span>›</span></button>
-    <button class="drawer-item" id="drawer-dev-hub-btn" type="button"><span>Developer Account (Taliq-tech)</span><span class="badge dev">LIVE</span></button>
-    <button class="drawer-item" id="open-about-btn" type="button"><span>About Developer</span><span>›</span></button>
-    <button class="drawer-item" id="open-readme-btn" type="button"><span>README / App Guide</span><span>›</span></button>
-    <button class="drawer-item" id="drawer-reset-btn" type="button" style="color:var(--warn);"><span>Reset Sales Log</span><span>↺</span></button>
-    <button class="drawer-item" id="drawer-clear-cache-btn" type="button"><span>Refresh App Cache</span><span>⟳</span></button>
-    <div style="margin-top:auto;font-size:0.76rem;color:var(--muted);text-align:center;padding-top:8px;">
-      Designed by <strong>Taliq-tech</strong><br /><a href="mailto:akramtaliq20@gmail.com" style="color:var(--dev);">akramtaliq20@gmail.com</a>
-    </div>
+
+    <div class="drawer-section-title">Pages</div>
+    <button class="drawer-item" data-nav-tab="sell-tab" type="button"><span>Sale Counter</span><span>›</span></button>
+    <button class="drawer-item" data-nav-tab="order-tab" type="button"><span>Order Products</span><span>›</span></button>
+    <button class="drawer-item" data-nav-tab="products-tab" type="button"><span>Stock / Inventory</span><span>›</span></button>
+    <button class="drawer-item" data-nav-tab="madeni-tab" type="button"><span>Madeni (Credit)</span><span>›</span></button>
+    <button class="drawer-item" data-nav-tab="hub-tab" type="button"><span>Live Tube</span><span>›</span></button>
+    <button class="drawer-item" data-nav-tab="users-tab" type="button"><span>Community</span><span>›</span></button>
+    <button class="drawer-item" data-nav-tab="tools-tab" type="button"><span>Backup & PIN</span><span>›</span></button>
+
+    <div class="drawer-section-title">Social & Alerts</div>
+    <button class="drawer-item" id="drawer-notif-btn" type="button"><span>Notifications</span><span class="notif-count" id="drawer-notif-count">0</span></button>
+    <button class="drawer-item" id="drawer-saved-btn" type="button"><span>Saved Posts</span><span id="drawer-saved-count">0</span></button>
+    <button class="drawer-item" id="drawer-groups-btn" type="button"><span>Group Chat Rooms</span><span>👥</span></button>
+
+    <div class="drawer-section-title">Account & Developer</div>
+    <button class="drawer-item" id="drawer-new-account-btn" type="button"><span>+ Create Account</span><span>›</span></button>
+    <button class="drawer-item" id="drawer-profile-btn" type="button"><span>Edit Profile</span><span>›</span></button>
+    <button class="drawer-item" id="drawer-dev-hub-btn" type="button"><span>Developer: Taliq-tech</span><span class="badge red-tick">🔴✓</span></button>
+    <button class="drawer-item" id="theme-toggle-btn" type="button"><span>Theme</span><strong id="theme-label">Dark</strong></button>
+    <button class="drawer-item" id="drawer-sound-btn" type="button"><span>Sound</span><strong id="drawer-sound-label">ON</strong></button>
+    <button class="drawer-item" id="drawer-clear-cache-btn" type="button"><span>Refresh Cache</span><span>⟳</span></button>
   </aside>
 
   <main id="app">
@@ -276,53 +276,52 @@
         <img src="./logo.png" alt="QuickDuka" />
         <div>
           <h2>QuickDuka</h2>
-          <small style="color: var(--muted);">POS + Orders + Receipts + Live Tube · UGX</small>
+          <small style="color:var(--muted);">Taliq-tech · UGX</small>
         </div>
       </div>
       <div class="header-actions">
-        <button id="install-btn">Install App</button>
-        <button class="btn-dev" id="header-dev-btn" type="button">Dev Account</button>
+        <button id="install-btn">Install</button>
+        <button class="btn-secondary" id="header-notif-btn" type="button">🔔 <span class="notif-count" id="header-notif-count">0</span></button>
+        <button class="btn-secondary" id="header-saved-btn" type="button">💾 <span id="header-saved-count">0</span></button>
         <button class="btn-secondary" id="sound-toggle-btn">Sound: ON</button>
-        <button class="btn-whatsapp" id="share-report-btn">WhatsApp Report</button>
+        <button class="btn-whatsapp" id="share-report-btn">WhatsApp</button>
       </div>
     </header>
 
-    <section class="dev-strip">
-      <div style="display:flex;align-items:center;gap:10px;">
-        <img src="./logo.png" class="avatar dev-ring" alt="Taliq-tech Developer" />
-        <div>
-          <strong>Developer: Taliq-tech (AkramTaliq)</strong> <span class="badge dev">VERIFIED DEV</span>
-          <span class="meta">ID: DEV-TALIQ-TECH · Always accessible to sellers, buyers & viewers</span>
-        </div>
-      </div>
-      <div class="actions">
-        <button class="btn-dev" id="chat-dev-btn" type="button">Message Dev</button>
-        <a class="btn-secondary btn-link" href="mailto:akramtaliq20@gmail.com?subject=QuickDuka%20Support">Email Dev</a>
-      </div>
-    </section>
+    <div class="live-links-bar" aria-label="Live page links">
+      <button class="live-link-chip active" data-nav-tab="sell-tab" type="button">Sale</button>
+      <button class="live-link-chip" data-nav-tab="order-tab" type="button">Order</button>
+      <button class="live-link-chip" data-nav-tab="products-tab" type="button">Stock</button>
+      <button class="live-link-chip" data-nav-tab="madeni-tab" type="button">Madeni</button>
+      <button class="live-link-chip" data-nav-tab="hub-tab" type="button">Live Tube</button>
+      <button class="live-link-chip" data-nav-tab="users-tab" type="button">Community</button>
+      <button class="live-link-chip" id="live-link-groups" type="button">Group Rooms</button>
+      <button class="live-link-chip" data-nav-tab="tools-tab" type="button">Backup</button>
+    </div>
 
     <section id="auth-card" class="card">
-      <div class="card-head"><h3 id="auth-card-title">Create Account / Sub-Account</h3><span class="badge dev" id="user-id-badge">ID: New</span></div>
-      <p class="meta" style="margin-bottom:10px;">Distinct looks: <strong>Seller</strong> (emerald square), <strong>Buyer</strong> (amber dashed circle), <strong>Viewer</strong> (violet rounded).</p>
+      <div class="card-head"><h3 id="auth-card-title">Create Account</h3><span class="badge dev" id="user-id-badge">ID: New</span></div>
+      <p class="meta" style="margin-bottom:10px;"><strong>Seller</strong> (emerald square · sells & adds stock · red tick at 1,000k following), <strong>Buyer</strong> (amber dashed circle), <strong>Viewer</strong> (violet rounded).</p>
       <form id="profile-form" class="form-grid">
         <div style="display:flex;align-items:center;gap:12px;">
           <img id="p-avatar-preview" class="avatar lg" src="./logo.png" alt="Avatar preview" />
-          <div style="flex:1;"><label for="p-avatar-file">Profile Picture (from phone or local storage)</label><input id="p-avatar-file" type="file" accept="image/*" /></div>
+          <div style="flex:1;"><label for="p-avatar-file">Profile Picture</label><input id="p-avatar-file" type="file" accept="image/*" /></div>
         </div>
         <div class="form-row">
           <div><label for="p-name">Full Name / Shop Name</label><input id="p-name" placeholder="e.g. QuickDuka Kyazanga" required /></div>
-          <div><label for="p-role">Role (Distinct Look)</label><select id="p-role"><option value="seller">Seller (Duka · Emerald)</option><option value="buyer">Buyer (Amber)</option><option value="viewer">Viewer (Violet)</option></select></div>
+          <div><label for="p-role">Account Role</label><select id="p-role"><option value="seller">Seller (Duka · Emerald)</option><option value="buyer">Buyer (Amber)</option><option value="viewer">Viewer (Violet)</option></select></div>
         </div>
         <div class="form-row">
-          <div><label for="p-phone">Phone / Country Code</label><input id="p-phone" type="tel" placeholder="25677..." required /></div>
-          <div><label for="p-subaccount">Sub-Account / Settlement Ref</label><input id="p-subaccount" placeholder="e.g. SUB-MOMO-01" required /></div>
+          <div><label for="p-phone">Phone</label><input id="p-phone" type="tel" placeholder="25677..." required /></div>
+          <div><label for="p-email">Email (for Order Links)</label><input id="p-email" type="email" placeholder="shop@example.com" /></div>
         </div>
         <div class="form-row">
-          <div><label for="p-region">Location / Market (Optional)</label><input id="p-region" placeholder="e.g. Kyazanga, Kampala, Global" /></div>
-          <div><label for="p-bio">Short Bio (Optional)</label><input id="p-bio" placeholder="Wholesale sugar, electronics, buyer..." /></div>
+          <div><label for="p-subaccount">Sub-Account Ref</label><input id="p-subaccount" placeholder="e.g. SUB-MOMO-01" required /></div>
+          <div><label for="p-region">Location</label><input id="p-region" placeholder="e.g. Kyazanga" /></div>
         </div>
+        <div><label for="p-bio">Short Bio</label><input id="p-bio" placeholder="Wholesale sugar, electronics, buyer..." /></div>
         <div class="actions">
-          <button class="btn-primary" type="submit" style="flex:1;">Save Account & Notify Developer</button>
+          <button class="btn-primary" type="submit" style="flex:1;">Save Account</button>
           <button class="btn-secondary" type="button" id="cancel-auth-btn" style="display:none;">Cancel</button>
         </div>
       </form>
@@ -331,21 +330,25 @@
     <div id="main-app" style="display:none;">
       <div class="profile-bar">
         <div style="display:flex;align-items:center;gap:10px;">
-          <img id="active-user-avatar" class="avatar" src="./logo.png" alt="User avatar" />
-          <div><strong id="active-user-title">User</strong><span class="meta" id="active-user-meta"></span></div>
+          <img id="active-user-avatar" class="avatar" src="./logo.png" alt="User avatar" onclick="if(currentUser)openAccountProfile(currentUser.id)" />
+          <div>
+            <strong id="active-user-title">User</strong>
+            <span class="meta" id="active-user-meta"></span>
+            <div class="social-metrics" id="active-user-social"></div>
+          </div>
         </div>
         <div class="actions">
           <select id="account-switcher" style="width:auto;padding:7px 10px;font-size:0.82rem;"></select>
-          <button class="btn-primary" id="new-account-btn" type="button" style="padding:7px 11px;font-size:0.82rem;">+ Add Account</button>
+          <button class="btn-primary" id="new-account-btn" type="button" style="padding:7px 11px;font-size:0.82rem;">+ Add</button>
           <button class="btn-secondary" id="edit-profile-btn" type="button">Edit</button>
         </div>
       </div>
 
       <section class="stats-grid">
         <div class="stat-card"><div class="stat-label">Today's Paid Sales</div><div class="stat-value" id="stat-paid">UGX 0</div></div>
-        <div class="stat-card"><div class="stat-label">Unpaid Credit (Madeni)</div><div class="stat-value warn" id="stat-credit">UGX 0</div></div>
+        <div class="stat-card"><div class="stat-label">Unpaid Madeni</div><div class="stat-value warn" id="stat-credit">UGX 0</div></div>
         <div class="stat-card"><div class="stat-label">MoMo (MTN + Airtel)</div><div class="stat-value neutral" id="stat-momo">UGX 0</div></div>
-        <div class="stat-card"><div class="stat-label" id="profit-label">Est. Profit (Locked)</div><div class="stat-value neutral" id="stat-profit">••••</div></div>
+        <div class="stat-card"><div class="stat-label">Est. Profit</div><div class="stat-value neutral" id="stat-profit">••••</div></div>
       </section>
 
       <nav class="tabs">
@@ -360,48 +363,49 @@
 
       <!-- TAB 1: SALE -->
       <section id="sell-tab" class="tab-panel active">
-        <div class="card">
-          <div class="card-head"><h3>Top-Selling Fast Tap</h3><button class="btn-secondary" id="scan-btn" type="button">Scan Code</button></div>
-          <div id="top-chips" class="chips"></div>
-          <form id="sale-form" class="form-grid">
-            <div><label for="sale-product">Product</label><select id="sale-product" required></select></div>
-            <div>
-              <label>Payment Method</label>
-              <div class="chips" id="pay-chips" style="margin-bottom:0;">
-                <button type="button" class="chip active" data-pay="Cash">Cash</button>
-                <button type="button" class="chip mtn" data-pay="MTN_MOMO">MTN MoMo</button>
-                <button type="button" class="chip airtel" data-pay="AIRTEL_MONEY">Airtel Money</button>
-              </div>
-            </div>
-            <div class="form-row">
-              <div><label for="sale-qty">Quantity</label><input type="number" id="sale-qty" min="1" value="1" required /></div>
-              <div><label for="sale-total">Total (UGX)</label><input type="text" id="sale-total" readonly value="UGX 0" /></div>
-            </div>
-            <div id="momo-checkout-box" style="display:none;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:12px;" class="form-grid">
-              <label for="momo-phone">Payer Mobile Money Number (256...)</label>
-              <input id="momo-phone" type="tel" placeholder="25677... or 25670..." />
-              <div class="form-row">
-                <button type="button" class="btn-mtn" id="trigger-mtn-btn">Prompt MTN MoMo</button>
-                <button type="button" class="btn-airtel" id="trigger-airtel-btn">Prompt Airtel Money</button>
-              </div>
-              <span class="meta" id="momo-status">Select a provider to send a real USSD/API prompt.</span>
-            </div>
-            <label class="toggle-row"><span>Record as Credit / Madeni (Unpaid)</span><input type="checkbox" id="sale-credit" /></label>
-            <div id="credit-fields" style="display:none;" class="form-grid">
-              <div><label for="customer-name">Customer Name / Phone</label><input type="text" id="customer-name" placeholder="e.g. Musa - 077..." /></div>
-            </div>
-            <button type="submit" class="btn-primary">Complete Sale</button>
-          </form>
+        <div id="seller-sale-gate" class="card" style="display:none;">
+          <h3>Seller / Developer Access Required</h3>
+          <p class="meta" style="margin:6px 0 10px;">Only <strong>Seller</strong> and <strong>Developer</strong> accounts can sell products or manage stock. Buyers and Viewers can place orders or browse Live Tube.</p>
+          <button type="button" class="btn-primary" onclick="switchTab('order-tab')">Go to Order Page</button>
         </div>
-        <div class="card">
-          <div class="card-head">
-            <h3>Recent Sales Log</h3>
-            <div class="actions">
-              <button class="btn-primary" id="print-sales-btn" type="button" style="padding:7px 11px;font-size:0.82rem;">🖨️ Print Status</button>
-              <button class="btn-secondary" id="clear-sales-btn" type="button">Reset Log</button>
-            </div>
+
+        <div id="seller-sale-panel">
+          <div class="card">
+            <div class="card-head"><h3>Quick Sale</h3><button class="btn-secondary" id="scan-btn" type="button">Scan Code</button></div>
+            <form id="sale-form" class="form-grid">
+              <div><label for="sale-product">Product</label><select id="sale-product" required></select></div>
+              <div>
+                <label>Payment</label>
+                <div class="chips" id="pay-chips" style="margin-bottom:0;">
+                  <button type="button" class="chip active" data-pay="Cash">Cash</button>
+                  <button type="button" class="chip mtn" data-pay="MTN_MOMO">MTN MoMo</button>
+                  <button type="button" class="chip airtel" data-pay="AIRTEL_MONEY">Airtel Money</button>
+                </div>
+              </div>
+              <div class="form-row">
+                <div><label for="sale-qty">Qty</label><input type="number" id="sale-qty" min="1" value="1" required /></div>
+                <div><label for="sale-total">Total (UGX)</label><input type="text" id="sale-total" readonly value="UGX 0" /></div>
+              </div>
+              <div id="momo-checkout-box" style="display:none;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:12px;" class="form-grid">
+                <label for="momo-phone">Payer Phone (256...)</label>
+                <input id="momo-phone" type="tel" placeholder="25677..." />
+                <span class="meta" id="momo-status">Enter phone to record MoMo prompt.</span>
+              </div>
+              <label class="toggle-row"><span>Record as Madeni (Credit)</span><input type="checkbox" id="sale-credit" /></label>
+              <div id="credit-fields" style="display:none;"><label for="customer-name">Customer</label><input type="text" id="customer-name" placeholder="e.g. Musa - 077..." /></div>
+              <button type="submit" class="btn-primary">Complete Sale</button>
+            </form>
           </div>
-          <div id="sales-list" class="list"></div>
+          <div class="card">
+            <div class="card-head">
+              <h3>Recent Sales</h3>
+              <div class="actions">
+                <button class="btn-primary" id="print-sales-btn" type="button" style="padding:7px 11px;font-size:0.8rem;">🖨️ Print</button>
+                <button class="btn-secondary" id="clear-sales-btn" type="button">Reset</button>
+              </div>
+            </div>
+            <div id="sales-list" class="list"></div>
+          </div>
         </div>
       </section>
 
@@ -409,139 +413,132 @@
       <section id="order-tab" class="tab-panel">
         <div class="card">
           <div class="card-head"><h3>Order Products</h3><span class="badge role-buyer" id="order-seller-badge">Seller: Taliq-tech</span></div>
-          <div class="form-grid" style="margin-bottom:12px;">
-            <div><label for="order-seller-search">Search Seller Accounts</label><input id="order-seller-search" type="search" placeholder="🔍 Search created seller accounts by name, ID, phone, or location..." /></div>
-            <div id="order-seller-results" class="chips" style="margin-bottom:0;"></div>
-          </div>
+          <div id="order-seller-results" class="chips"></div>
           <div class="form-row" style="margin-bottom:10px;">
-            <div><label for="order-product-select">Add Product to Order</label><select id="order-product-select"></select></div>
-            <div><label for="order-qty">Quantity</label><div class="actions"><input type="number" id="order-qty" min="1" value="1" style="flex:1;" /><button type="button" class="btn-secondary" id="add-to-order-btn">+ Add</button></div></div>
+            <div><label for="order-product-select">Product</label><select id="order-product-select"></select></div>
+            <div><label for="order-qty">Qty</label><div class="actions"><input type="number" id="order-qty" min="1" value="1" style="flex:1;" /><button type="button" class="btn-secondary" id="add-to-order-btn">+ Add</button></div></div>
           </div>
-          <div id="order-cart-list" class="list" style="margin-bottom:12px;"></div>
+          <div id="order-cart-list" class="list" style="margin-bottom:10px;"></div>
+
           <form id="place-order-form" class="form-grid">
             <div class="form-row">
+              <div><label for="order-buyer-email">Buyer Email</label><input id="order-buyer-email" type="email" placeholder="buyer@example.com" required /></div>
+              <div><label for="order-seller-email">Seller Email</label><input id="order-seller-email" type="email" placeholder="seller@example.com" required /></div>
+            </div>
+            <div class="form-row">
               <div><label for="order-delivery-phone">Delivery Phone</label><input id="order-delivery-phone" type="tel" placeholder="25677..." required /></div>
-              <div><label for="order-delivery-address">Delivery Address / Town</label><input id="order-delivery-address" placeholder="e.g. Kyazanga Town Council" required /></div>
+              <div><label for="order-delivery-address">Delivery Address</label><input id="order-delivery-address" placeholder="e.g. Kyazanga Town" required /></div>
+            </div>
+            <div>
+              <label>Order Payment Option</label>
+              <div class="chips" id="order-pay-chips" style="margin-bottom:0;">
+                <button type="button" class="chip active" data-opay="ONLINE_PAY">💳 Online Pay (MoMo / Link)</button>
+                <button type="button" class="chip" data-opay="CASH_ON_DOOR">🚪 Cash on Door</button>
+              </div>
             </div>
             <div class="card-head" style="margin-bottom:0;">
-              <strong>Order Total: <span id="order-total-text" style="color:var(--accent);">UGX 0</span></strong>
+              <strong>Total: <span id="order-total-text" style="color:var(--accent);">UGX 0</span></strong>
               <button type="submit" class="btn-primary">Place Order</button>
             </div>
           </form>
-          <div class="order-banner-footer">Quick Duka Online order , order now we reach in time</div>
+
+          <div class="actions" style="margin-top:10px;" id="order-email-links"></div>
+          <div class="order-banner-footer">Quick Duka Online order — fast delivery & active seller/buyer links</div>
         </div>
-        <div class="card">
-          <div class="card-head"><h3>Placed Orders</h3></div>
-          <div id="orders-history-list" class="list"></div>
-        </div>
+        <div class="card"><h3>Placed Orders</h3><div id="orders-history-list" class="list"></div></div>
       </section>
 
       <!-- TAB 3: STOCK -->
       <section id="products-tab" class="tab-panel">
-        <div class="card">
-          <h3>Add Product</h3>
-          <form id="product-form" class="form-grid">
-            <div class="form-row">
-              <div><label for="prod-name">Product Name</label><input type="text" id="prod-name" placeholder="e.g. Sugar 1kg" required /></div>
-              <div><label for="prod-code">Barcode / SKU (Optional)</label><input type="text" id="prod-code" placeholder="e.g. 600123..." /></div>
-            </div>
-            <div class="form-row">
-              <div><label for="prod-cost">Cost Price (UGX)</label><input type="number" id="prod-cost" min="0" step="50" value="0" /></div>
-              <div><label for="prod-price">Selling Price (UGX)</label><input type="number" id="prod-price" min="0" step="50" required /></div>
-            </div>
-            <div class="form-row">
-              <div><label for="prod-stock">Stock Qty</label><input type="number" id="prod-stock" min="0" required /></div>
-              <div><label for="prod-alert">Low-Stock Alert At</label><input type="number" id="prod-alert" min="1" value="5" /></div>
-            </div>
-            <button type="submit" class="btn-primary">Save Product</button>
-          </form>
+        <div id="seller-stock-gate" class="card" style="display:none;">
+          <h3>Seller / Developer Access Required</h3>
+          <p class="meta" style="margin:6px 0 10px;">Only <strong>Seller</strong> and <strong>Developer</strong> accounts can add or edit stock.</p>
+          <button type="button" class="btn-primary" onclick="switchTab('order-tab')">Browse Order Page</button>
         </div>
-        <div class="card">
-          <div class="card-head"><h3>Inventory</h3><div class="chips" style="margin-bottom:0;"><button class="chip active" id="filter-all" type="button">All</button><button class="chip" id="filter-low" type="button">Low Stock</button></div></div>
-          <div id="product-list" class="list"></div>
+        <div id="seller-stock-panel">
+          <div class="card">
+            <h3>Add Product</h3>
+            <form id="product-form" class="form-grid">
+              <div class="prod-upload-row">
+                <img id="prod-img-preview" class="prod-thumb" src="./logo.png" alt="Product preview" />
+                <div style="flex:1;">
+                  <label for="prod-image-file">Product Photo</label>
+                  <input type="file" id="prod-image-file" accept="image/*" capture="environment" />
+                </div>
+                <button type="button" class="btn-secondary" id="clear-prod-img-btn" style="display:none;">Clear</button>
+              </div>
+              <div class="form-row">
+                <div><label for="prod-name">Name</label><input type="text" id="prod-name" placeholder="e.g. Sugar 1kg" required /></div>
+                <div><label for="prod-code">Barcode</label><input type="text" id="prod-code" placeholder="Optional" /></div>
+              </div>
+              <div class="form-row">
+                <div><label for="prod-cost">Cost (UGX)</label><input type="number" id="prod-cost" min="0" value="0" /></div>
+                <div><label for="prod-price">Price (UGX)</label><input type="number" id="prod-price" min="0" required /></div>
+              </div>
+              <div class="form-row">
+                <div><label for="prod-stock">Stock Qty</label><input type="number" id="prod-stock" min="0" required /></div>
+                <div><label for="prod-alert">Low Alert</label><input type="number" id="prod-alert" min="1" value="5" /></div>
+              </div>
+              <button type="submit" class="btn-primary">Save Product</button>
+            </form>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>Inventory</h3><div class="chips" style="margin-bottom:0;"><button class="chip active" id="filter-all" type="button">All</button><button class="chip" id="filter-low" type="button">Low</button></div></div>
+            <div id="product-list" class="list"></div>
+          </div>
         </div>
       </section>
 
       <!-- TAB 4: MADENI -->
       <section id="madeni-tab" class="tab-panel">
-        <div class="card"><h3>Unpaid Customer Balances (Madeni)</h3><div id="madeni-list" class="list"></div></div>
+        <div class="card"><h3>Unpaid Madeni</h3><div id="madeni-list" class="list"></div></div>
       </section>
 
       <!-- TAB 5: LIVE TUBE -->
       <section id="hub-tab" class="tab-panel">
         <div class="card">
           <div class="card-head">
-            <h3>Live Tube — Active Public Accounts</h3>
-            <span class="badge dev" id="online-count">Live: Public</span>
-          </div>
-          <div class="form-row" style="margin-bottom:10px;">
-            <input id="live-account-lookup" type="search" placeholder="🔎 Search another person's account in Live Tube..." />
-            <button type="button" class="btn-secondary" id="open-status-gen-btn">✨ Status Generator</button>
-          </div>
-          <div id="live-tube-stage" class="live-tube-stage" aria-label="Wandering active accounts"></div>
-
-          <div class="card-head" style="margin-bottom:6px;">
-            <strong style="font-size:0.86rem;">Stories (Photo or Video)</strong>
+            <h3>Live Tube</h3>
             <div class="actions">
-              <button type="button" class="btn-primary" id="add-story-btn" style="padding:6px 11px;font-size:0.78rem;">+ Photo / Video Story</button>
+              <button type="button" class="btn-dev" id="open-groups-btn">👥 Group Rooms</button>
+              <button type="button" class="btn-secondary" id="open-status-gen-btn">✨ Status</button>
             </div>
           </div>
+          <input id="live-account-lookup" type="search" placeholder="🔎 Find an account..." style="margin-bottom:10px;" />
+          <div id="live-tube-stage" class="live-tube-stage"></div>
+          <div class="card-head" style="margin-bottom:6px;"><strong style="font-size:0.84rem;">Stories</strong><button type="button" class="btn-primary" id="add-story-btn" style="padding:5px 10px;font-size:0.76rem;">+ Story</button></div>
           <div id="stories-row" class="stories-row"></div>
         </div>
 
         <div class="card">
-          <div id="live-dm-banner" class="dev-strip" style="display:none;margin-bottom:10px;">
-            <div><strong>Direct Live Thread:</strong> <span id="live-dm-target"></span></div>
-            <button type="button" class="btn-secondary" id="clear-dm-target-btn">All Community</button>
-          </div>
-
           <form id="chat-form" class="fb-composer">
-            <img id="composer-avatar" class="avatar" src="./logo.png" alt="Me" />
+            <img id="composer-avatar" class="avatar" src="./logo.png" alt="Me" onclick="if(currentUser)openAccountProfile(currentUser.id)" />
             <div class="fb-composer-input">
-              <div class="chips" id="post-type-chips" style="margin-bottom:2px;">
-                <button type="button" class="chip active" data-ptype="comment">💬 Comment / Post</button>
-                <button type="button" class="chip" data-ptype="photo">📷 Photo</button>
-                <button type="button" class="chip" data-ptype="audio">🎙️ Audio</button>
-                <button type="button" class="chip" data-ptype="video">🎥 Video</button>
-              </div>
-              <textarea id="chat-input" rows="2" placeholder="Post a note, photo, voice/audio clip, video, or interact with @Taliq-tech..."></textarea>
+              <textarea id="chat-input" rows="2" placeholder="Share a post, photo, voice clip, or video..."></textarea>
               <div class="attach-bar">
-                <label class="btn-primary" style="margin:0;cursor:pointer;padding:8px 12px;font-size:0.82rem;">📁 Local Media<input type="file" id="post-local-media" accept="image/*,video/*" style="display:none;" /></label>
-                <label class="btn-secondary" style="margin:0;cursor:pointer;">📷 Photo<input type="file" id="post-photo-file" accept="image/*" style="display:none;" /></label>
-                <label class="btn-secondary" style="margin:0;cursor:pointer;">🎥 Video<input type="file" id="post-video-file" accept="video/*" style="display:none;" /></label>
-                <label class="btn-secondary" style="margin:0;cursor:pointer;">🎵 Audio<input type="file" id="post-audio-file" accept="audio/*" style="display:none;" /></label>
-                <button type="button" class="btn-secondary" id="record-audio-btn">🎙️ Voice</button>
-                <input id="post-video-url" type="url" placeholder="Or paste video/audio link" style="flex:1;min-width:140px;padding:7px 10px;font-size:0.82rem;" />
-                <button class="btn-fb" type="submit">Publish</button>
+                <label class="btn-secondary" style="margin:0;cursor:pointer;">📁 Media<input type="file" id="post-local-media" accept="image/*,video/*,audio/*" style="display:none;" /></label>
+                <input id="post-video-url" type="url" placeholder="Video/audio URL" style="flex:1;min-width:120px;padding:7px 10px;font-size:0.82rem;" />
+                <button class="btn-fb" type="submit">Post</button>
               </div>
-              <div id="attach-preview" class="attach-preview"><div id="attach-preview-media" style="flex:1;"></div><button type="button" class="btn-danger" id="clear-attach-btn">Remove</button></div>
+              <div id="attach-preview" class="attach-preview"><div id="attach-preview-media" style="flex:1;"></div><button type="button" class="btn-danger" id="clear-attach-btn">✕</button></div>
             </div>
           </form>
         </div>
 
-        <div class="card" style="padding:12px;">
-          <div class="form-row">
-            <input id="hub-search-input" type="search" placeholder="🔍 Search posts, audio, photos, videos, users..." />
-            <div class="actions">
-              <select id="hub-type-filter" style="width:auto;padding:8px 10px;font-size:0.82rem;">
-                <option value="all">All Types</option><option value="comment">Comments</option><option value="photo">Photos</option><option value="audio">Audio</option><option value="video">Videos</option><option value="story">Stories</option>
-              </select>
-              <button class="btn-secondary" id="clear-hub-search-btn" type="button">Clear</button>
-            </div>
-          </div>
-        </div>
         <div id="chat-box" class="fb-feed"></div>
       </section>
 
       <!-- TAB 6: COMMUNITY -->
       <section id="users-tab" class="tab-panel">
         <div class="card">
-          <div class="card-head"><h3>Search Any Person's Account</h3><button class="btn-secondary" id="refresh-users-btn" type="button">Sync Users</button></div>
-          <div class="form-grid" style="margin-bottom:12px;">
-            <input id="user-search-input" type="search" placeholder="🔍 Search by name, ID, role, phone, sub-account, or location..." />
-            <div class="chips" id="role-filter-chips" style="margin-bottom:0;">
-              <button type="button" class="chip active" data-role="all">All</button><button type="button" class="chip" data-role="developer">Developer</button><button type="button" class="chip" data-role="seller">Sellers</button><button type="button" class="chip" data-role="buyer">Buyers</button><button type="button" class="chip" data-role="viewer">Viewers</button>
-            </div>
+          <div class="card-head"><h3>Community Accounts</h3><button class="btn-secondary" id="refresh-users-btn" type="button">Sync</button></div>
+          <input id="user-search-input" type="search" placeholder="🔍 Search accounts..." style="margin-bottom:10px;" />
+          <div class="chips" id="role-filter-chips">
+            <button type="button" class="chip active" data-role="all">All</button>
+            <button type="button" class="chip" data-role="developer">Developer</button>
+            <button type="button" class="chip" data-role="seller">Sellers</button>
+            <button type="button" class="chip" data-role="buyer">Buyers</button>
+            <button type="button" class="chip" data-role="viewer">Viewers</button>
           </div>
           <div id="users-list" class="list"></div>
         </div>
@@ -550,123 +547,72 @@
       <!-- TAB 7: BACKUP -->
       <section id="tools-tab" class="tab-panel">
         <div class="card">
-          <h3>Owner Profit Lock</h3>
-          <p class="meta" style="margin-bottom:10px;">Set or unlock a 4-digit PIN to view estimated daily profit.</p>
-          <div class="form-row"><input type="password" id="pin-input" maxlength="4" placeholder="4-digit PIN" /><button class="btn-primary" id="pin-toggle-btn" type="button">Unlock / Set PIN</button></div>
+          <h3>Owner Profit PIN</h3>
+          <div class="form-row" style="margin-top:8px;"><input type="password" id="pin-input" maxlength="4" placeholder="4-digit PIN" /><button class="btn-primary" id="pin-toggle-btn" type="button">Unlock / Set</button></div>
         </div>
         <div class="card">
-          <h3>Backup & Restore (JSON)</h3>
-          <div class="actions">
-            <button class="btn-primary" id="export-btn" type="button">Download Backup</button>
-            <label class="btn-secondary" style="margin:0;cursor:pointer;">Restore Backup<input type="file" id="import-file" accept=".json" style="display:none;" /></label>
+          <h3>Backup & Restore</h3>
+          <div class="actions" style="margin-top:8px;">
+            <button class="btn-primary" id="export-btn" type="button">Download JSON</button>
+            <label class="btn-secondary" style="margin:0;cursor:pointer;">Restore JSON<input type="file" id="import-file" accept=".json" style="display:none;" /></label>
           </div>
+        </div>
+      </section>
+
+      <section id="home-dev-slot" class="home-dev-card">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <img src="./logo.png" class="avatar dev-ring" alt="Taliq-tech" onclick="openAccountProfile('DEV-TALIQ-TECH')" />
+          <div>
+            <strong>Taliq-tech (AkramTaliq)</strong> <span class="badge red-tick">🔴✓ VERIFIED DEV</span>
+            <span class="meta">Official developer · Sellers auto-verify at 1,000k following</span>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn-dev" id="home-msg-dev-btn" type="button">Message Dev</button>
+          <a class="btn-secondary btn-link" href="mailto:akramtaliq20@gmail.com?subject=QuickDuka%20Support">Email Dev</a>
         </div>
       </section>
     </div>
   </main>
 
   <footer class="taliq-footer">
-    <div class="taliq-badge">⚡ Taliq-tech</div>
-    <p>Engineered for Ugandan shops, mobile-money counters & global community commerce.</p>
+    <strong>⚡ Taliq-tech</strong> · QuickDuka
     <div class="footer-links">
-      <button class="btn-dev" id="footer-dev-btn" type="button">Developer Account</button>
-      <a class="btn-whatsapp btn-link" href="https://wa.me/?text=Hello%20Taliq-tech%2C%20I%20am%20using%20QuickDuka." target="_blank" rel="noopener">WhatsApp Dev</a>
+      <a class="btn-whatsapp btn-link" href="https://wa.me/?text=Hello%20Taliq-tech%2C%20I%20am%20using%20QuickDuka." target="_blank" rel="noopener">WhatsApp</a>
       <a class="btn-secondary btn-link" href="mailto:akramtaliq20@gmail.com">akramtaliq20@gmail.com</a>
       <a class="btn-secondary btn-link" href="https://akramtaliq20-bot.github.io/QuickDuka/" target="_blank" rel="noopener">Live PWA</a>
     </div>
-    <small>QuickDuka · Built by Taliq-tech · All rights reserved</small>
   </footer>
 
   <div id="undo-bar"><span id="undo-text">Sale recorded</span><button class="btn-warn" id="undo-btn" type="button">Undo</button></div>
   <div id="toast"></div>
-  <div id="qd-print-frame" aria-hidden="true"></div>
 
-  <!-- Sales Status / Customer Receipt Print Modal -->
-  <dialog id="print-sales-dialog">
-    <div class="card-head"><h3 id="print-dialog-title">Sales Status Printout</h3><button class="btn-secondary" onclick="this.closest('dialog').close()" type="button">Close</button></div>
-    <div class="form-row" style="margin-bottom:10px;" id="print-controls-row">
-      <div><label for="print-paper-size">Paper Format</label><select id="print-paper-size"><option value="80mm">Thermal 80mm Receipt</option><option value="58mm">Thermal 58mm Receipt</option><option value="a4">Standard A4 / Letter Sheet</option></select></div>
-      <div id="print-scope-wrap"><label for="print-scope">Scope</label><select id="print-scope"><option value="today">Today's Sales Status</option><option value="all">All Recorded Sales</option></select></div>
-    </div>
-    <div id="print-preview-sheet" style="background:#ffffff;color:#0f172a;border-radius:12px;padding:14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.8rem;line-height:1.45;max-height:320px;overflow:auto;border:1px solid #cbd5e1;"></div>
-    <div class="actions" style="margin-top:12px;">
-      <button class="btn-primary" id="confirm-print-btn" type="button" style="flex:1;">🖨️ Print / Save PDF</button>
-      <button class="btn-secondary" id="copy-print-text-btn" type="button">Copy Text</button>
-    </div>
-  </dialog>
+  <!-- Dialogs -->
+  <dialog id="notifications-dialog"><div class="card-head"><h3>Notifications</h3><div class="actions"><button class="btn-secondary" id="clear-notifs-btn" type="button">Clear</button><button class="btn-secondary" onclick="this.closest('dialog').close()" type="button">Close</button></div></div><div id="notifications-list" class="list"></div></dialog>
+  <dialog id="saved-posts-dialog"><div class="card-head"><h3>Saved Posts</h3><button class="btn-secondary" onclick="this.closest('dialog').close()" type="button">Close</button></div><div id="saved-posts-list" class="list"></div></dialog>
+  <dialog id="comments-room-dialog"><div class="card-head"><h3 id="comments-room-title">Comments Room</h3><button class="btn-secondary" onclick="this.closest('dialog').close()" type="button">Close</button></div><div id="comments-room-post" class="fb-post" style="margin-bottom:10px;"></div><div id="comments-room-list" class="list" style="margin-bottom:10px;"></div><form id="comments-room-form" class="form-row" style="grid-template-columns:1fr auto;"><input id="comments-room-input" placeholder="Write a comment..." required /><button class="btn-primary" type="submit">Send</button></form></dialog>
+  <dialog id="account-profile-dialog"><div class="card-head"><h3>Account Profile</h3><button class="btn-secondary" onclick="this.closest('dialog').close()" type="button">Close</button></div><div id="account-profile-content"></div></dialog>
+  <dialog id="groups-dialog"><div class="card-head"><h3>Group Chat Rooms</h3><button class="btn-secondary" onclick="this.closest('dialog').close()" type="button">Close</button></div><form id="create-group-form" class="form-row" style="margin-bottom:10px;"><input id="group-name-input" placeholder="New group room name" required /><button class="btn-primary" type="submit">Create</button></form><div id="groups-list" class="chips"></div><div id="active-group-panel" class="group-room-box" style="display:none;"><div class="card-head"><strong id="active-group-title">Room</strong><span class="badge dev" id="active-group-members-count">0</span></div><div class="form-row" style="margin-bottom:8px;"><select id="group-invite-select"></select><button type="button" class="btn-dev" id="group-invite-btn">+ Invite</button></div><div id="group-messages-box" class="group-msgs"></div><form id="group-msg-form" class="form-row" style="grid-template-columns:1fr auto;"><input id="group-msg-input" placeholder="Message group..." required /><button class="btn-fb" type="submit">Send</button></form></div></dialog>
+  <dialog id="share-post-dialog"><div class="card-head"><h3>Share Post</h3><button class="btn-secondary" onclick="this.closest('dialog').close()" type="button">Close</button></div><p class="meta" id="share-post-preview" style="margin-bottom:10px;"></p><div class="share-grid"><button type="button" class="btn-whatsapp" id="share-wa-btn">WhatsApp</button><button type="button" class="btn-fb" id="share-fb-btn">Facebook</button><button type="button" class="btn-primary" id="share-native-btn">Device Share</button><button type="button" class="btn-secondary" id="share-copy-btn">Copy Text</button></div></dialog>
+  <dialog id="print-sales-dialog"><div class="card-head"><h3>Sales Printout</h3><button class="btn-secondary" onclick="this.closest('dialog').close()" type="button">Close</button></div><div id="print-preview-sheet" style="background:#fff;color:#0f172a;border-radius:12px;padding:12px;font-family:ui-monospace,monospace;font-size:0.8rem;max-height:300px;overflow:auto;"></div><div class="actions" style="margin-top:10px;"><button class="btn-primary" id="confirm-print-btn" type="button" style="flex:1;">🖨️ Print</button></div></dialog>
+  <dialog id="status-gen-dialog"><div class="card-head"><h3>Status Generator</h3><button class="btn-secondary" onclick="this.closest('dialog').close()" type="button">Close</button></div><div class="form-grid"><textarea id="status-gen-text" rows="3" placeholder="Write status..."></textarea><button type="button" class="btn-primary" id="publish-status-gen-btn">Publish</button></div></dialog>
+  <dialog id="story-creator-dialog"><div class="card-head"><h3>New Story</h3><button class="btn-secondary" onclick="this.closest('dialog').close()" type="button">Close</button></div><form id="story-creator-form" class="form-grid"><input id="story-caption-input" placeholder="Caption (optional)" /><button type="submit" class="btn-primary">Publish Story</button></form></dialog>
+  <dialog id="story-view-dialog"><div class="card-head"><strong id="story-view-author">Story</strong><button class="btn-secondary" onclick="this.closest('dialog').close()" type="button">Close</button></div><div id="story-view-body" style="padding:16px;border-radius:12px;background:#1877f2;color:#fff;text-align:center;font-weight:700;"></div></dialog>
+  <dialog id="dev-dialog"><div class="card-head"><h3>Developer — Taliq-tech <span class="badge red-tick">🔴✓</span></h3><button class="btn-secondary" onclick="this.closest('dialog').close()" type="button">Close</button></div><p class="meta" style="margin-bottom:12px;">akramtaliq20@gmail.com · ID: DEV-TALIQ-TECH</p><div class="actions"><button class="btn-primary" id="modal-msg-dev-btn" type="button" style="flex:1;">Message</button><a class="btn-secondary btn-link" href="mailto:akramtaliq20@gmail.com">Email</a></div></dialog>
+  <dialog id="scan-dialog"><div class="card-head"><h3>Scan Barcode</h3><button class="btn-secondary" id="close-scan-btn" type="button">Close</button></div><video id="scan-video" class="scanner-video" playsinline muted></video><p class="meta" id="scan-status">Point camera at barcode.</p></dialog>
 
-  <!-- Status Generator Modal -->
-  <dialog id="status-gen-dialog">
-    <div class="card-head"><h3>Status Generator</h3><button class="btn-secondary" onclick="this.closest('dialog').close()" type="button">Close</button></div>
-    <div class="form-grid">
-      <div>
-        <label>Quick Presets</label>
-        <div class="chips" id="status-presets">
-          <button type="button" class="chip" data-st="Open for business — MTN MoMo & Airtel Money ready!">Open Now</button>
-          <button type="button" class="chip" data-st="Fresh stock just arrived! Order now for fast delivery.">Fresh Stock</button>
-          <button type="button" class="chip" data-st="Online in Kyazanga & Global — tap Interact to chat.">Online</button>
-        </div>
-      </div>
-      <div><label for="status-gen-text">Custom Status</label><textarea id="status-gen-text" rows="3" placeholder="Write your live status..."></textarea></div>
-      <div>
-        <label for="status-gen-mode">Publish As</label>
-        <select id="status-gen-mode"><option value="post">Live Tube Post</option><option value="story">24h Story Card</option><option value="both">Both Story & Post</option></select>
-      </div>
-      <button type="button" class="btn-primary" id="publish-status-gen-btn">Generate & Publish</button>
-    </div>
-  </dialog>
-
-  <!-- Story Creator Modal (Photo or Video from Local Storage) -->
-  <dialog id="story-creator-dialog">
-    <div class="card-head"><h3>Post a Story (Photo or Video)</h3><button class="btn-secondary" onclick="this.closest('dialog').close()" type="button">Close</button></div>
-    <form id="story-creator-form" class="form-grid">
-      <div class="form-row">
-        <label class="btn-primary" style="cursor:pointer;">📷 Pick Photo from Storage<input type="file" id="story-photo-input" accept="image/*" style="display:none;" /></label>
-        <label class="btn-dev" style="cursor:pointer;">🎥 Pick Video from Storage<input type="file" id="story-video-input" accept="video/*" style="display:none;" /></label>
-      </div>
-      <label class="btn-secondary" style="cursor:pointer;">📁 Browse Any Photo or Video<input type="file" id="story-any-input" accept="image/*,video/*" style="display:none;" /></label>
-      <div id="story-preview-box" class="attach-preview"><div id="story-preview-media" style="flex:1;"></div><button type="button" class="btn-danger" id="clear-story-media-btn">Clear</button></div>
-      <div><label for="story-caption-input">Caption (Optional)</label><input id="story-caption-input" placeholder="Say something about your photo or video..." /></div>
-      <label class="toggle-row"><span>Also share to Live Tube feed</span><input type="checkbox" id="story-share-feed" checked /></label>
-      <button type="submit" class="btn-primary">Publish Story</button>
-    </form>
-  </dialog>
-
-  <!-- Story Viewer Modal -->
-  <dialog id="story-view-dialog">
-    <div class="card-head"><strong id="story-view-author">Story</strong><button class="btn-secondary" onclick="this.closest('dialog').close()" type="button">Close</button></div>
-    <div id="story-view-media" style="margin-bottom:10px;"></div>
-    <div id="story-view-body" style="padding:18px 14px;border-radius:14px;background:linear-gradient(160deg,#1877f2,#0b1120);color:#fff;text-align:center;font-size:1rem;font-weight:700;margin-bottom:12px;"></div>
-    <button type="button" class="btn-dev" id="story-reply-btn" style="width:100%;">Reply in Live Tube</button>
-  </dialog>
-
-  <dialog id="dev-dialog">
-    <div class="card-head"><h3>Developer Account — Taliq-tech</h3><button class="btn-secondary" onclick="this.closest('dialog').close()" type="button">Close</button></div>
-    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
-      <img src="./logo.png" class="avatar lg dev-ring" alt="Taliq-tech" />
-      <div><strong>AkramTaliq (Taliq-tech)</strong> <span class="badge dev">OFFICIAL DEV</span><span class="meta">ID: DEV-TALIQ-TECH · akramtaliq20@gmail.com</span></div>
-    </div>
-    <div class="actions"><button class="btn-primary" id="modal-msg-dev-btn" type="button" style="flex:1;">Open in Live Tube</button><a class="btn-secondary btn-link" href="mailto:akramtaliq20@gmail.com?subject=QuickDuka%20Developer%20Inquiry">Send Email</a></div>
-  </dialog>
-
-  <dialog id="about-dialog"><div class="card-head"><h3>About Developer</h3><button class="btn-secondary" onclick="this.closest('dialog').close()" type="button">Close</button></div><p style="font-size:0.9rem;"><strong>QuickDuka</strong> by <strong>AkramTaliq (Taliq-tech)</strong> · <code>akramtaliq20@gmail.com</code></p></dialog>
-  <dialog id="readme-dialog"><div class="card-head"><h3>README</h3><button class="btn-secondary" onclick="this.closest('dialog').close()" type="button">Close</button></div><p style="font-size:0.86rem;">Local-storage photo/video uploads for both Live Tube posts and Stories, customer receipts, cross-account search, wandering public Live Tube accounts, Status Generator, Orders & 58/80mm/A4 printing.</p></dialog>
-  <dialog id="scan-dialog"><div class="card-head"><h3>Scan Barcode</h3><button class="btn-secondary" id="close-scan-btn" type="button">Close</button></div><video id="scan-video" class="scanner-video" playsinline muted></video><p class="meta" id="scan-status">Point camera at a barcode.</p></dialog>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
-    const API_BASE = "https://YOUR_BACKEND_URL";
     const DEV_EMAIL = "akramtaliq20@gmail.com";
-    const SUPABASE_URL = "https://YOUR_PROJECT.supabase.co";
-    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
     const LIVE_BUS_NAME = "quickduka_live_hub_v1";
-
-    const DEV_ACCOUNT = { id: "DEV-TALIQ-TECH", name: "Taliq-tech (AkramTaliq)", role: "developer", phone: DEV_EMAIL, subaccount: "DEV-CORE", region: "Uganda · Global", bio: "Official QuickDuka developer & support account.", avatar: "./logo.png", isDeveloper: true };
+    const SELLER_RED_TICK_THRESHOLD = 1000000;
+    const DEV_ACCOUNT = { id: "DEV-TALIQ-TECH", name: "Taliq-tech (AkramTaliq)", role: "developer", phone: DEV_EMAIL, email: DEV_EMAIL, subaccount: "DEV-CORE", region: "Uganda · Global", bio: "Official QuickDuka developer account.", avatar: "./logo.png", isDeveloper: true };
 
     const KEYS = {
       accounts: "qd_accounts_v1", activeId: "qd_active_account_id_v1", users: "qd_users_cache_v2",
-      messages: "qd_messages_cache_v3", stories: "qd_stories_v1", products: "qd_products_v3",
-      sales: "qd_sales_v3", orders: "qd_orders_v1", pin: "qd_owner_pin_v1", sound: "qd_sound_v1", theme: "qd_theme_v1"
+      messages: "qd_messages_cache_v3", stories: "qd_stories_v1", savedPosts: "qd_saved_posts_v1",
+      notifications: "qd_notifications_v1", groups: "qd_group_rooms_v1", socialGraph: "qd_social_graph_v1",
+      products: "qd_products_v3", sales: "qd_sales_v3", orders: "qd_orders_v1",
+      pin: "qd_owner_pin_v1", sound: "qd_sound_v1", theme: "qd_theme_v1"
     };
 
     let accounts = JSON.parse(localStorage.getItem(KEYS.accounts) || "[]");
@@ -675,24 +621,64 @@
     let usersDir = JSON.parse(localStorage.getItem(KEYS.users) || "[]");
     let messages = JSON.parse(localStorage.getItem(KEYS.messages) || "[]");
     let stories = JSON.parse(localStorage.getItem(KEYS.stories) || "[]");
+    let savedPosts = JSON.parse(localStorage.getItem(KEYS.savedPosts) || "[]");
+    let notifications = JSON.parse(localStorage.getItem(KEYS.notifications) || "[]");
+    let groupRooms = JSON.parse(localStorage.getItem(KEYS.groups) || "[]");
+    let socialGraph = JSON.parse(localStorage.getItem(KEYS.socialGraph) || '{"following":{},"followers":{},"accountLikes":{},"likedBy":{}}');
     let products = JSON.parse(localStorage.getItem(KEYS.products) || "[]");
     let sales = JSON.parse(localStorage.getItem(KEYS.sales) || "[]");
     let orders = JSON.parse(localStorage.getItem(KEYS.orders) || "[]");
     let ownerPin = localStorage.getItem(KEYS.pin) || "";
     let profitUnlocked = !ownerPin, soundEnabled = localStorage.getItem(KEYS.sound) !== "off", themeMode = localStorage.getItem(KEYS.theme) || "dark";
 
-    let editingAccountId = null, pendingAvatarData = "./logo.png", pendingPostMedia = null, pendingStoryMedia = null;
-    let postType = "comment", hubTypeFilter = "all", directTarget = null, activeStory = null;
-    let mediaRecorder = null, audioChunks = [], recordedAudioTimer = null;
-    let selectedPayment = "Cash", verifiedPaymentRef = null, stockFilter = "all", roleFilter = "all";
-    let hubQuery = "", userQuery = "", liveLookupQuery = "", sellerSearchQuery = "", selectedOrderSeller = DEV_ACCOUNT;
-    let orderCart = [], lastSaleSnapshot = null, undoTimer = null, deferredInstallPrompt = null, hubChannel = null;
-    let printMode = "status", printSaleId = null;
+    let editingAccountId = null, pendingAvatarData = "./logo.png", pendingProductImage = "./logo.png", pendingPostMedia = null;
+    let activeCommentsPostId = null, activeSharePost = null, activeGroupId = groupRooms[0]?.id || null;
+    let selectedPayment = "Cash", orderPaymentMode = "ONLINE_PAY", stockFilter = "all", roleFilter = "all";
+    let userQuery = "", liveLookupQuery = "", selectedOrderSeller = DEV_ACCOUNT;
+    let orderCart = [], lastSaleSnapshot = null, undoTimer = null, popTimer = null;
 
     const liveBus = ("BroadcastChannel" in window) ? new BroadcastChannel(LIVE_BUS_NAME) : null;
     const fmt = (n) => "UGX " + Number(n || 0).toLocaleString();
+    const fmtCompact = (n) => { const v = Number(n || 0); return v >= 1000000 ? (v / 1000000).toFixed(1) + "M" : v >= 1000 ? (v / 1000).toFixed(1) + "k" : String(v); };
     const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
     const makeId = () => "QD-" + Math.random().toString(36).slice(2, 6).toUpperCase() + "-" + Date.now().toString().slice(-4);
+    const canSellOrStock = () => Boolean(currentUser && (currentUser.role === "seller" || currentUser.role === "developer" || currentUser.isDeveloper));
+
+    function getAllKnownAccounts() {
+      const map = new Map();
+      [DEV_ACCOUNT, ...accounts, ...usersDir].forEach((u) => { if (u?.id) map.set(u.id, u); });
+      return Array.from(map.values());
+    }
+
+    function getAccountStats(userId) {
+      return {
+        followingCount: (socialGraph.following?.[userId] || []).length,
+        followerCount: (socialGraph.followers?.[userId] || []).length,
+        likes: Number(socialGraph.accountLikes?.[userId] || 0),
+        likedBy: socialGraph.likedBy?.[userId] || []
+      };
+    }
+
+    function hasRedVerifiedTick(acc) {
+      if (!acc) return false;
+      if (acc.isDeveloper || acc.id === DEV_ACCOUNT.id || acc.role === "developer") return true;
+      return acc.role === "seller" && getAccountStats(acc.id).followingCount >= SELLER_RED_TICK_THRESHOLD;
+    }
+    const renderRedTick = (acc) => hasRedVerifiedTick(acc) ? `<span class="badge red-tick">🔴✓</span>` : "";
+    const isFollowing = (id) => Boolean(currentUser && (socialGraph.following?.[currentUser.id] || []).includes(id));
+
+    function popNotification(title, body, type = "alert") {
+      notifications.unshift({ id: "N-" + Date.now().toString(36), text: `${title}: ${body}`, type, read: false, at: new Date().toISOString() });
+      notifications = notifications.slice(0, 60);
+      saveAll(); renderBadges();
+      const el = document.getElementById("pop-banner");
+      document.getElementById("pop-banner-title").textContent = title;
+      document.getElementById("pop-banner-body").textContent = body;
+      el.classList.add("show");
+      clearTimeout(popTimer);
+      popTimer = setTimeout(() => el.classList.remove("show"), 4500);
+    }
+    document.getElementById("pop-banner").addEventListener("click", () => { document.getElementById("pop-banner").classList.remove("show"); openNotifications(); });
 
     function saveAll() {
       try {
@@ -702,26 +688,27 @@
         localStorage.setItem(KEYS.sales, JSON.stringify(sales));
         localStorage.setItem(KEYS.orders, JSON.stringify(orders));
         localStorage.setItem(KEYS.users, JSON.stringify(usersDir));
-        const safeMessages = messages.map((m) => m.media?.ephemeral ? { ...m, media: { ...m.media, src: "" } } : m);
-        const safeStories = stories.map((s) => s.media?.ephemeral ? { ...s, media: { ...s.media, src: "" } } : s);
-        localStorage.setItem(KEYS.messages, JSON.stringify(safeMessages));
-        localStorage.setItem(KEYS.stories, JSON.stringify(safeStories));
-      } catch (_) { toast("Storage full — export JSON backup"); }
+        localStorage.setItem(KEYS.notifications, JSON.stringify(notifications));
+        localStorage.setItem(KEYS.groups, JSON.stringify(groupRooms));
+        localStorage.setItem(KEYS.socialGraph, JSON.stringify(socialGraph));
+        localStorage.setItem(KEYS.messages, JSON.stringify(messages));
+        localStorage.setItem(KEYS.stories, JSON.stringify(stories));
+        localStorage.setItem(KEYS.savedPosts, JSON.stringify(savedPosts));
+      } catch (_) { toast("Storage full"); }
+    }
+
+    function renderBadges() {
+      const unread = notifications.filter((n) => !n.read).length;
+      document.getElementById("header-notif-count").textContent = unread;
+      document.getElementById("drawer-notif-count").textContent = unread;
+      document.getElementById("header-saved-count").textContent = savedPosts.length;
+      document.getElementById("drawer-saved-count").textContent = savedPosts.length;
     }
 
     function toast(msg) { const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 2200); }
-    function feedback() { if (!soundEnabled) return; if (navigator.vibrate) navigator.vibrate(18); try { const ctx = new (window.AudioContext || window.webkitAudioContext)(); const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = 740; g.gain.value = 0.06; o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.09); } catch (_) {} }
-    function broadcastEvent(payload) { if (liveBus) liveBus.postMessage(payload); }
-    function toEmbedUrl(url) { const yt = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/); return yt ? `https://www.youtube.com/embed/${yt[1]}` : null; }
-
-    function applyRoleLook(role) {
-      const r = ["seller", "buyer", "viewer"].includes(role) ? role : "seller";
-      document.body.classList.remove("role-seller", "role-buyer", "role-viewer");
-      document.body.classList.add(`role-${r}`);
-      const av = document.getElementById("active-user-avatar");
-      av.classList.remove("role-seller", "role-buyer", "role-viewer");
-      av.classList.add(`role-${r}`);
-    }
+    function feedback() { if (soundEnabled && navigator.vibrate) navigator.vibrate(16); }
+    const broadcastEvent = (p) => { if (liveBus) liveBus.postMessage(p); };
+    const toEmbedUrl = (u) => { const m = u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/); return m ? `https://www.youtube.com/embed/${m[1]}` : null; };
 
     function applyTheme() { document.body.classList.toggle("light-mode", themeMode === "light"); document.getElementById("theme-label").textContent = themeMode === "light" ? "Light" : "Dark"; }
     applyTheme();
@@ -733,487 +720,388 @@
     document.getElementById("close-menu-btn").addEventListener("click", () => toggleDrawer(false));
     backdrop.addEventListener("click", () => toggleDrawer(false));
 
-    const openDevModal = () => { toggleDrawer(false); document.getElementById("dev-dialog").showModal(); };
-    document.getElementById("header-dev-btn").addEventListener("click", openDevModal);
-    document.getElementById("footer-dev-btn").addEventListener("click", openDevModal);
-    document.getElementById("drawer-dev-hub-btn").addEventListener("click", openDevModal);
-    const jumpToDevChat = () => { document.getElementById("dev-dialog").close(); interactWithUser(DEV_ACCOUNT.id, "Taliq-tech"); };
-    document.getElementById("chat-dev-btn").addEventListener("click", jumpToDevChat);
-    document.getElementById("modal-msg-dev-btn").addEventListener("click", jumpToDevChat);
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabId));
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === tabId));
+      document.querySelectorAll(".live-link-chip[data-nav-tab]").forEach((c) => c.classList.toggle("active", c.dataset.navTab === tabId));
+      if (tabId === "hub-tab") initWanderingAccounts();
+    }
+    document.querySelectorAll("[data-nav-tab]").forEach((btn) => btn.addEventListener("click", () => { toggleDrawer(false); switchTab(btn.dataset.navTab); }));
+    document.getElementById("live-link-groups").addEventListener("click", () => openGroupsModal());
 
-    document.getElementById("open-about-btn").addEventListener("click", () => { toggleDrawer(false); document.getElementById("about-dialog").showModal(); });
-    document.getElementById("open-readme-btn").addEventListener("click", () => { toggleDrawer(false); document.getElementById("readme-dialog").showModal(); });
-    document.getElementById("drawer-new-account-btn").addEventListener("click", () => { toggleDrawer(false); openAccountForm(null); });
-    document.getElementById("drawer-profile-btn").addEventListener("click", () => { toggleDrawer(false); if (currentUser) openAccountForm(currentUser); });
-    document.getElementById("drawer-reset-btn").addEventListener("click", () => { toggleDrawer(false); document.getElementById("clear-sales-btn").click(); });
-    document.getElementById("drawer-clear-cache-btn").addEventListener("click", async () => { toggleDrawer(false); if ("caches" in window) { const ks = await caches.keys(); await Promise.all(ks.map((k) => caches.delete(k))); } location.reload(); });
-
-    const syncSoundUI = () => { const t = soundEnabled ? "ON" : "OFF"; document.getElementById("sound-toggle-btn").textContent = `Sound: ${t}`; document.getElementById("drawer-sound-label").textContent = t; };
-    syncSoundUI();
-    const flipSound = () => { soundEnabled = !soundEnabled; localStorage.setItem(KEYS.sound, soundEnabled ? "on" : "off"); syncSoundUI(); };
-    document.getElementById("sound-toggle-btn").addEventListener("click", flipSound);
-    document.getElementById("drawer-sound-btn").addEventListener("click", flipSound);
-
-    document.getElementById("enter-app-btn").addEventListener("click", () => document.getElementById("intro-screen").classList.add("hidden"));
-    window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredInstallPrompt = e; document.getElementById("install-btn").style.display = "inline-flex"; });
-    document.getElementById("install-btn").addEventListener("click", async () => { if (!deferredInstallPrompt) return; deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice; deferredInstallPrompt = null; document.getElementById("install-btn").style.display = "none"; });
-
-    async function compressImageFile(file, maxSize = 256, quality = 0.72) {
-      const bm = await createImageBitmap(file), s = Math.min(1, maxSize / Math.max(bm.width, bm.height));
-      const c = document.createElement("canvas"); c.width = Math.max(1, Math.round(bm.width * s)); c.height = Math.max(1, Math.round(bm.height * s));
-      c.getContext("2d").drawImage(bm, 0, 0, c.width, c.height); bm.close?.(); return c.toDataURL("image/jpeg", quality);
+    // Product image compression
+    function compressProductImage(file, maxSize = 640, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
     }
 
-    async function readLocalMediaFile(file, imgMaxSize = 760) {
-      if (!file) return null;
-      if (file.type.startsWith("image/")) {
-        try { return { type: "image", src: await compressImageFile(file, imgMaxSize, 0.75), name: file.name, ephemeral: false }; }
-        catch (_) {
-          const dataUrl = await new Promise((resolve) => { const r = new FileReader(); r.onload = () => resolve(r.result); r.readAsDataURL(file); });
-          return { type: "image", src: dataUrl, name: file.name, ephemeral: false };
-        }
+    document.getElementById("prod-image-file").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        pendingProductImage = await compressProductImage(file);
+        document.getElementById("prod-img-preview").src = pendingProductImage;
+        document.getElementById("clear-prod-img-btn").style.display = "inline-flex";
+      } catch (_) {
+        toast("Could not read image");
       }
-      if (file.type.startsWith("audio/")) {
-        const dataUrl = await new Promise((resolve) => { const r = new FileReader(); r.onload = () => resolve(r.result); r.readAsDataURL(file); });
-        return { type: "audio", src: dataUrl, name: file.name, ephemeral: false };
-      }
-      return { type: "video", src: URL.createObjectURL(file), name: file.name, ephemeral: true };
-    }
-
-    document.getElementById("p-avatar-file").addEventListener("change", async (e) => {
-      const f = e.target.files?.[0]; if (!f) return;
-      try { pendingAvatarData = await compressImageFile(f, 256, 0.72); document.getElementById("p-avatar-preview").src = pendingAvatarData; }
-      catch (_) { const r = new FileReader(); r.onload = () => { pendingAvatarData = r.result; document.getElementById("p-avatar-preview").src = pendingAvatarData; }; r.readAsDataURL(f); }
     });
 
+    document.getElementById("clear-prod-img-btn").addEventListener("click", () => {
+      pendingProductImage = "./logo.png";
+      document.getElementById("prod-image-file").value = "";
+      document.getElementById("prod-img-preview").src = "./logo.png";
+      document.getElementById("clear-prod-img-btn").style.display = "none";
+    });
+
+    // Social follow / like
+    window.toggleFollowUser = (targetId) => {
+      if (!currentUser || targetId === currentUser.id) return;
+      socialGraph.following[currentUser.id] = socialGraph.following[currentUser.id] || [];
+      socialGraph.followers[targetId] = socialGraph.followers[targetId] || [];
+      const i = socialGraph.following[currentUser.id].indexOf(targetId);
+      const target = getAllKnownAccounts().find((u) => u.id === targetId);
+      if (i >= 0) { socialGraph.following[currentUser.id].splice(i, 1); socialGraph.followers[targetId] = socialGraph.followers[targetId].filter((x) => x !== currentUser.id); toast("Unfollowed"); }
+      else { socialGraph.following[currentUser.id].push(targetId); if (!socialGraph.followers[targetId].includes(currentUser.id)) socialGraph.followers[targetId].push(currentUser.id); popNotification("Follow", `You followed ${target?.name || targetId}`, "follow"); }
+      saveAll(); syncAuthView(); broadcastEvent({ type: "sync_social", socialGraph });
+    };
+    window.toggleLikeAccount = (targetId) => {
+      if (!currentUser) return;
+      socialGraph.likedBy[targetId] = socialGraph.likedBy[targetId] || [];
+      socialGraph.accountLikes[targetId] = Number(socialGraph.accountLikes[targetId] || 0);
+      const i = socialGraph.likedBy[targetId].indexOf(currentUser.id);
+      if (i >= 0) { socialGraph.likedBy[targetId].splice(i, 1); socialGraph.accountLikes[targetId] = Math.max(0, socialGraph.accountLikes[targetId] - 1); }
+      else { socialGraph.likedBy[targetId].push(currentUser.id); socialGraph.accountLikes[targetId] += 1; }
+      saveAll(); render(); broadcastEvent({ type: "sync_social", socialGraph });
+    };
+
+    // Modals
+    const notifDlg = document.getElementById("notifications-dialog");
+    function openNotifications() {
+      toggleDrawer(false);
+      notifications = notifications.map((n) => ({ ...n, read: true })); saveAll(); renderBadges();
+      document.getElementById("notifications-list").innerHTML = notifications.length ? notifications.map((n) => `<div class="list-item"><div><strong>${esc(n.text)}</strong><span class="meta">${new Date(n.at).toLocaleString()}</span></div><span class="badge dev">${esc(n.type)}</span></div>`).join("") : `<p class="empty">No notifications.</p>`;
+      notifDlg.showModal();
+    }
+    document.getElementById("header-notif-btn").addEventListener("click", openNotifications);
+    document.getElementById("drawer-notif-btn").addEventListener("click", openNotifications);
+    document.getElementById("clear-notifs-btn").addEventListener("click", () => { notifications = []; saveAll(); renderBadges(); openNotifications(); });
+
+    const savedDlg = document.getElementById("saved-posts-dialog");
+    function openSavedPosts() {
+      toggleDrawer(false);
+      document.getElementById("saved-posts-list").innerHTML = savedPosts.length ? savedPosts.map((p) => `<div class="list-item"><div><strong>${esc(p.sender_name)}</strong><span class="meta">${esc(p.text)}</span></div><div class="actions"><button class="btn-secondary" onclick="openShareModal('${esc(p.id)}')">Share</button><button class="btn-danger" onclick="removeSavedPost('${esc(p.id)}')">Remove</button></div></div>`).join("") : `<p class="empty">No saved posts.</p>`;
+      savedDlg.showModal();
+    }
+    document.getElementById("header-saved-btn").addEventListener("click", openSavedPosts);
+    document.getElementById("drawer-saved-btn").addEventListener("click", openSavedPosts);
+    window.removeSavedPost = (id) => { savedPosts = savedPosts.filter((p) => p.id !== id); saveAll(); renderBadges(); render(); openSavedPosts(); };
+
+    window.openAccountProfile = (userId) => {
+      const u = getAllKnownAccounts().find((x) => x.id === userId) || { id: userId, name: userId, role: "viewer", avatar: "./logo.png" };
+      const st = getAccountStats(u.id), following = isFollowing(u.id), liked = st.likedBy.includes(currentUser?.id);
+      const userPosts = messages.filter((m) => m.sender_id === u.id);
+      document.getElementById("account-profile-content").innerHTML = `
+        <div style="display:flex;gap:12px;align-items:center;margin-bottom:10px;">
+          <img class="avatar lg ${u.isDeveloper ? "dev-ring" : "role-" + esc(u.role)}" src="${esc(u.avatar || "./logo.png")}" />
+          <div><strong>${esc(u.name)}</strong> ${renderRedTick(u)} <span class="badge role-${esc(u.role)}">${esc(u.role)}</span><span class="meta">${esc(u.region || "Global")} · ${esc(u.email || u.phone || "")}</span><div class="social-metrics"><span>${fmtCompact(st.followingCount)} Following</span><span>${fmtCompact(st.followerCount)} Followers</span><span>${fmtCompact(st.likes)} Likes</span></div></div>
+        </div>
+        <p style="background:var(--bg);padding:10px;border-radius:10px;font-size:0.86rem;margin-bottom:10px;">${esc(u.bio || "No bio.")}</p>
+        <div class="actions" style="margin-bottom:10px;">
+          ${currentUser && currentUser.id !== u.id ? `<button class="${following ? "btn-secondary" : "btn-primary"}" onclick="toggleFollowUser('${esc(u.id)}');openAccountProfile('${esc(u.id)}')">${following ? "Unfollow" : "Follow"}</button>` : ""}
+          <button class="${liked ? "btn-danger" : "btn-secondary"}" onclick="toggleLikeAccount('${esc(u.id)}');openAccountProfile('${esc(u.id)}')">${liked ? "♥ Liked" : "♡ Like"}</button>
+          <button class="btn-dev" onclick="document.getElementById('account-profile-dialog').close();openGroupsModal('${esc(u.id)}')">Invite to Group</button>
+        </div>
+        <div class="list">${userPosts.length ? userPosts.slice().reverse().map((p) => `<div class="list-item"><strong>${esc(p.text)}</strong></div>`).join("") : `<p class="empty">No posts.</p>`}</div>`;
+      document.getElementById("account-profile-dialog").showModal();
+    };
+
+    window.openCommentsRoom = (postId) => {
+      const m = messages.find((x) => x.id === postId); if (!m) return;
+      activeCommentsPostId = postId;
+      document.getElementById("comments-room-title").textContent = `Comments · ${m.sender_name}`;
+      document.getElementById("comments-room-post").innerHTML = `<strong>${esc(m.sender_name)}</strong><p style="margin-top:4px;">${esc(m.text)}</p>`;
+      document.getElementById("comments-room-list").innerHTML = (m.comments || []).length ? m.comments.map((c) => `<div class="fb-comment"><strong>${esc(c.name)}</strong>: ${esc(c.text)}</div>`).join("") : `<p class="empty">No comments yet.</p>`;
+      document.getElementById("comments-room-dialog").showModal();
+    };
+    document.getElementById("comments-room-form").addEventListener("submit", (e) => {
+      e.preventDefault(); const m = messages.find((x) => x.id === activeCommentsPostId), input = document.getElementById("comments-room-input"), text = input.value.trim();
+      if (!m || !text) return; m.comments = m.comments || []; m.comments.push({ name: currentUser.name, text }); input.value = "";
+      saveAll(); render(); broadcastEvent({ type: "sync_messages", messages }); openCommentsRoom(m.id);
+    });
+
+    window.toggleSavePost = (postId) => {
+      const m = messages.find((x) => x.id === postId); if (!m) return;
+      const i = savedPosts.findIndex((x) => x.id === postId);
+      if (i >= 0) savedPosts.splice(i, 1); else savedPosts.unshift(JSON.parse(JSON.stringify(m)));
+      saveAll(); renderBadges(); render(); toast(i >= 0 ? "Removed" : "Saved locally");
+    };
+
+    // Group Chat Rooms
+    window.openGroupsModal = (inviteId = null) => {
+      toggleDrawer(false);
+      if (!groupRooms.length) { groupRooms.push({ id: "GRP-1", name: "QuickDuka Traders", members: [currentUser.id, DEV_ACCOUNT.id], messages: [{ sender: "Taliq-tech", text: "Group room ready." }] }); saveAll(); }
+      if (!activeGroupId) activeGroupId = groupRooms[0].id;
+      renderGroupsUI(inviteId); document.getElementById("groups-dialog").showModal();
+    };
+    document.getElementById("open-groups-btn").addEventListener("click", () => openGroupsModal());
+    document.getElementById("drawer-groups-btn").addEventListener("click", () => openGroupsModal());
+    function renderGroupsUI(inviteId = null) {
+      document.getElementById("groups-list").innerHTML = groupRooms.map((g) => `<button type="button" class="chip ${g.id === activeGroupId ? "active" : ""}" onclick="activeGroupId='${esc(g.id)}';renderGroupsUI()">${esc(g.name)} (${g.members.length})</button>`).join("");
+      const g = groupRooms.find((x) => x.id === activeGroupId); if (!g) return;
+      document.getElementById("active-group-panel").style.display = "block";
+      document.getElementById("active-group-title").textContent = g.name;
+      document.getElementById("active-group-members-count").textContent = `${g.members.length} members`;
+      const cand = getAllKnownAccounts().filter((u) => !g.members.includes(u.id));
+      document.getElementById("group-invite-select").innerHTML = cand.length ? cand.map((u) => `<option value="${esc(u.id)}" ${u.id === inviteId ? "selected" : ""}>${esc(u.name)}</option>`).join("") : `<option value="">All members added</option>`;
+      document.getElementById("group-messages-box").innerHTML = g.messages.map((m) => `<div class="group-msg"><strong>${esc(m.sender)}</strong>: ${esc(m.text)}</div>`).join("");
+    }
+    document.getElementById("create-group-form").addEventListener("submit", (e) => { e.preventDefault(); const name = document.getElementById("group-name-input").value.trim(); if (!name) return; const g = { id: "GRP-" + Date.now().toString(36), name, members: [currentUser.id], messages: [] }; groupRooms.unshift(g); activeGroupId = g.id; document.getElementById("group-name-input").value = ""; saveAll(); renderGroupsUI(); });
+    document.getElementById("group-invite-btn").addEventListener("click", () => { const g = groupRooms.find((x) => x.id === activeGroupId), uid = document.getElementById("group-invite-select").value; if (!g || !uid || g.members.includes(uid)) return; g.members.push(uid); g.messages.push({ sender: "System", text: `${currentUser.name} added ${uid}.` }); saveAll(); renderGroupsUI(); });
+    document.getElementById("group-msg-form").addEventListener("submit", (e) => { e.preventDefault(); const g = groupRooms.find((x) => x.id === activeGroupId), i = document.getElementById("group-msg-input"), t = i.value.trim(); if (!g || !t) return; g.messages.push({ sender: currentUser.name, text: t }); i.value = ""; saveAll(); renderGroupsUI(); });
+
+    // Share
+    window.openShareModal = (id) => { activeSharePost = messages.find((x) => x.id === id) || savedPosts.find((x) => x.id === id); if (!activeSharePost) return; document.getElementById("share-post-preview").textContent = `${activeSharePost.sender_name}: ${activeSharePost.text}`; document.getElementById("share-post-dialog").showModal(); };
+    const shareText = () => activeSharePost ? `QuickDuka — ${activeSharePost.sender_name}: ${activeSharePost.text}` : "";
+    const shareUrl = encodeURIComponent(location.href);
+    document.getElementById("share-wa-btn").addEventListener("click", () => window.open(`https://wa.me/?text=${encodeURIComponent(shareText())}`, "_blank"));
+    document.getElementById("share-fb-btn").addEventListener("click", () => window.open(`https://www.facebook.com/sharer/sharer.php?u=${shareUrl}&quote=${encodeURIComponent(shareText())}`, "_blank"));
+    document.getElementById("share-native-btn").addEventListener("click", async () => { if (navigator.share) { try { await navigator.share({ title: "QuickDuka", text: shareText(), url: location.href }); return; } catch (_) {} } try { await navigator.clipboard.writeText(shareText()); toast("Copied"); } catch (_) {} });
+    document.getElementById("share-copy-btn").addEventListener("click", async () => { try { await navigator.clipboard.writeText(shareText()); toast("Copied"); } catch (_) {} });
+
+    // Auth & Role UI
     function openAccountForm(acc) {
       editingAccountId = acc?.id || null;
-      document.getElementById("auth-card-title").textContent = acc ? "Edit Account / Sub-Account" : "Create New Account / Sub-Account";
-      document.getElementById("user-id-badge").textContent = acc ? `ID: ${acc.id}` : "ID: Auto-generated";
+      document.getElementById("auth-card-title").textContent = acc ? "Edit Account" : "Create Account";
       document.getElementById("p-name").value = acc?.name || ""; document.getElementById("p-role").value = acc?.role || "seller";
-      document.getElementById("p-phone").value = acc?.phone || ""; document.getElementById("p-subaccount").value = acc?.subaccount || "";
-      document.getElementById("p-region").value = acc?.region || ""; document.getElementById("p-bio").value = acc?.bio || "";
-      pendingAvatarData = acc?.avatar || "./logo.png"; document.getElementById("p-avatar-preview").src = pendingAvatarData;
+      document.getElementById("p-phone").value = acc?.phone || ""; document.getElementById("p-email").value = acc?.email || "";
+      document.getElementById("p-subaccount").value = acc?.subaccount || ""; document.getElementById("p-region").value = acc?.region || "";
+      document.getElementById("p-bio").value = acc?.bio || ""; pendingAvatarData = acc?.avatar || "./logo.png";
+      document.getElementById("p-avatar-preview").src = pendingAvatarData;
       document.getElementById("cancel-auth-btn").style.display = accounts.length ? "inline-flex" : "none";
       document.getElementById("auth-card").style.display = "block"; document.getElementById("main-app").style.display = "none";
     }
-
+    document.getElementById("p-avatar-file").addEventListener("change", (e) => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { pendingAvatarData = r.result; document.getElementById("p-avatar-preview").src = pendingAvatarData; }; r.readAsDataURL(f); });
     document.getElementById("new-account-btn").addEventListener("click", () => openAccountForm(null));
+    document.getElementById("drawer-new-account-btn").addEventListener("click", () => { toggleDrawer(false); openAccountForm(null); });
     document.getElementById("edit-profile-btn").addEventListener("click", () => openAccountForm(currentUser));
+    document.getElementById("drawer-profile-btn").addEventListener("click", () => { toggleDrawer(false); if (currentUser) openAccountForm(currentUser); });
     document.getElementById("cancel-auth-btn").addEventListener("click", () => syncAuthView());
-    document.getElementById("account-switcher").addEventListener("change", (e) => { const n = accounts.find((a) => a.id === e.target.value); if (!n) return; currentUser = n; localStorage.setItem(KEYS.activeId, n.id); syncAuthView(); });
+    document.getElementById("account-switcher").addEventListener("change", (e) => { currentUser = accounts.find((a) => a.id === e.target.value) || currentUser; localStorage.setItem(KEYS.activeId, currentUser.id); syncAuthView(); });
+
+    document.getElementById("profile-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const acc = { id: editingAccountId || makeId(), name: document.getElementById("p-name").value.trim(), role: document.getElementById("p-role").value, phone: document.getElementById("p-phone").value.trim(), email: document.getElementById("p-email").value.trim(), subaccount: document.getElementById("p-subaccount").value.trim(), region: document.getElementById("p-region").value.trim() || "Global", bio: document.getElementById("p-bio").value.trim(), avatar: pendingAvatarData || "./logo.png" };
+      accounts = accounts.some((a) => a.id === acc.id) ? accounts.map((a) => (a.id === acc.id ? acc : a)) : [acc, ...accounts];
+      currentUser = acc; editingAccountId = null; usersDir = [acc, ...usersDir.filter((u) => u.id !== acc.id)];
+      saveAll(); syncAuthView(); toast("Account saved");
+    });
 
     function syncAuthView() {
       if (!currentUser && accounts.length) currentUser = accounts[0];
       if (!currentUser) { openAccountForm(null); return; }
       document.getElementById("auth-card").style.display = "none"; document.getElementById("main-app").style.display = "block";
-      applyRoleLook(currentUser.role);
+      document.body.classList.remove("role-seller", "role-buyer", "role-viewer");
+      document.body.classList.add(`role-${["seller","buyer","viewer"].includes(currentUser.role) ? currentUser.role : "seller"}`);
       const av = currentUser.avatar || "./logo.png";
       document.getElementById("active-user-avatar").src = av; document.getElementById("composer-avatar").src = av;
-      document.getElementById("active-user-title").innerHTML = `${esc(currentUser.name)} <span class="badge role-${esc(currentUser.role)}">${esc(currentUser.role.toUpperCase())}</span>`;
-      document.getElementById("active-user-meta").textContent = `ID: ${currentUser.id} · Sub-Acct: ${currentUser.subaccount} · ${currentUser.region || currentUser.phone}`;
+      document.getElementById("active-user-title").innerHTML = `${esc(currentUser.name)} ${renderRedTick(currentUser)} <span class="badge role-${esc(currentUser.role)}">${esc(currentUser.role)}</span>`;
+      document.getElementById("active-user-meta").textContent = `${currentUser.id} · ${currentUser.region}`;
+      const st = getAccountStats(currentUser.id);
+      document.getElementById("active-user-social").innerHTML = `<span>${fmtCompact(st.followingCount)} Following</span><span>${fmtCompact(st.followerCount)} Followers</span><span>${fmtCompact(st.likes)} Likes</span>`;
       document.getElementById("account-switcher").innerHTML = accounts.map((a) => `<option value="${esc(a.id)}" ${a.id === currentUser.id ? "selected" : ""}>${esc(a.name)} (${esc(a.role)})</option>`).join("");
-      if (!document.getElementById("momo-phone").value) document.getElementById("momo-phone").value = currentUser.phone;
+      if (!document.getElementById("order-buyer-email").value && currentUser.email) document.getElementById("order-buyer-email").value = currentUser.email;
       if (!document.getElementById("order-delivery-phone").value) document.getElementById("order-delivery-phone").value = currentUser.phone;
-      connectRealtimeHub(); render();
+
+      const allowed = canSellOrStock();
+      document.getElementById("seller-sale-gate").style.display = allowed ? "none" : "block";
+      document.getElementById("seller-sale-panel").style.display = allowed ? "block" : "none";
+      document.getElementById("seller-stock-gate").style.display = allowed ? "none" : "block";
+      document.getElementById("seller-stock-panel").style.display = allowed ? "block" : "none";
+      document.querySelectorAll('.tab-btn[data-tab="sell-tab"], .tab-btn[data-tab="products-tab"]').forEach((b) => b.classList.toggle("locked-role", !allowed));
+      renderBadges(); render();
     }
 
-    document.getElementById("profile-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const accountObj = {
-        id: editingAccountId || makeId(), name: document.getElementById("p-name").value.trim(), role: document.getElementById("p-role").value,
-        phone: document.getElementById("p-phone").value.trim(), subaccount: document.getElementById("p-subaccount").value.trim(),
-        region: document.getElementById("p-region").value.trim() || "Global", bio: document.getElementById("p-bio").value.trim(),
-        avatar: pendingAvatarData || "./logo.png", updatedAt: new Date().toISOString()
-      };
-      const exists = accounts.some((a) => a.id === accountObj.id);
-      accounts = exists ? accounts.map((a) => (a.id === accountObj.id ? accountObj : a)) : [accountObj, ...accounts];
-      currentUser = accountObj; editingAccountId = null;
-      usersDir = [accountObj, ...usersDir.filter((u) => u.id !== accountObj.id)];
-      saveAll();
-      try { await fetch(`${API_BASE}/api/users/register`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ user: accountObj, notifyEmail: DEV_EMAIL }) }); } catch (_) {}
-      toast(exists ? "Account updated" : "Account created"); syncAuthView();
-    });
-
-    function switchTab(tabId) {
-      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabId));
-      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === tabId));
-      if (tabId === "hub-tab") initWanderingAccounts();
-    }
-    document.querySelectorAll(".tab-btn").forEach((btn) => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
-
-    // Payment & MoMo
-    document.querySelectorAll("#pay-chips .chip").forEach((c) => c.addEventListener("click", () => {
-      document.querySelectorAll("#pay-chips .chip").forEach((x) => x.classList.remove("active")); c.classList.add("active");
-      selectedPayment = c.dataset.pay; verifiedPaymentRef = null;
-      document.getElementById("momo-checkout-box").style.display = selectedPayment === "Cash" ? "none" : "grid";
+    // Order payment & email links
+    document.querySelectorAll("#order-pay-chips .chip").forEach((c) => c.addEventListener("click", () => {
+      document.querySelectorAll("#order-pay-chips .chip").forEach((x) => x.classList.remove("active")); c.classList.add("active");
+      orderPaymentMode = c.dataset.opay;
     }));
-
-    async function initiateMobileMoney(provider) {
-      const p = products.find((x) => x.id === document.getElementById("sale-product").value);
-      const qty = parseInt(document.getElementById("sale-qty").value, 10) || 1, phone = document.getElementById("momo-phone").value.trim(), statusEl = document.getElementById("momo-status");
-      if (!p || !phone) return toast("Select product & phone");
-      statusEl.textContent = `Sending ${provider} prompt...`;
-      try {
-        const res = await fetch(`${API_BASE}/api/payments/initiate`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ provider, amount: p.price * qty, currency: "UGX", phone, userId: currentUser.id, notifyEmail: DEV_EMAIL }) });
-        const d = await res.json(); if (!d.reference) throw new Error();
-        for (let i = 0; i < 18; i++) { await new Promise((r) => setTimeout(r, 4000)); const st = await (await fetch(`${API_BASE}/api/payments/status/${encodeURIComponent(d.reference)}`)).json(); if (st.status === "SUCCESSFUL") { verifiedPaymentRef = d.reference; toast("Payment verified!"); return; } }
-      } catch (_) { statusEl.textContent = "Backend required for live MoMo verification."; }
-    }
-    document.getElementById("trigger-mtn-btn").addEventListener("click", () => initiateMobileMoney("MTN_MOMO"));
-    document.getElementById("trigger-airtel-btn").addEventListener("click", () => initiateMobileMoney("AIRTEL_MONEY"));
-    document.getElementById("sale-credit").addEventListener("change", (e) => { document.getElementById("credit-fields").style.display = e.target.checked ? "block" : "none"; });
-    document.getElementById("filter-all").addEventListener("click", () => { stockFilter = "all"; document.getElementById("filter-all").classList.add("active"); document.getElementById("filter-low").classList.remove("active"); render(); });
-    document.getElementById("filter-low").addEventListener("click", () => { stockFilter = "low"; document.getElementById("filter-low").classList.add("active"); document.getElementById("filter-all").classList.remove("active"); render(); });
-
-    function updatePreview() { const p = products.find((x) => x.id === document.getElementById("sale-product").value); const q = parseInt(document.getElementById("sale-qty").value, 10) || 0; document.getElementById("sale-total").value = fmt(p ? p.price * q : 0); }
-    document.getElementById("sale-product").addEventListener("change", updatePreview);
-    document.getElementById("sale-qty").addEventListener("input", updatePreview);
-
-    // Order Tab
-    document.getElementById("order-seller-search").addEventListener("input", (e) => { sellerSearchQuery = e.target.value.trim().toLowerCase(); renderOrderSection(); });
     document.getElementById("add-to-order-btn").addEventListener("click", () => {
       const p = products.find((x) => x.id === document.getElementById("order-product-select").value);
       const qty = Math.max(1, parseInt(document.getElementById("order-qty").value, 10) || 1);
-      if (!p) return toast("Select a product");
+      if (!p) return toast("Select product");
       const ex = orderCart.find((i) => i.productId === p.id);
       if (ex) ex.qty += qty; else orderCart.push({ productId: p.id, name: p.name, price: p.price, qty });
       renderOrderSection();
     });
-    window.removeOrderItem = (i) => { orderCart.splice(i, 1); renderOrderSection(); };
-    window.selectOrderSeller = (id) => { const all = [DEV_ACCOUNT, ...accounts.filter((a) => a.role === "seller"), ...usersDir.filter((u) => u.role === "seller")]; const f = all.find((s) => s.id === id); if (f) { selectedOrderSeller = f; renderOrderSection(); } };
     document.getElementById("place-order-form").addEventListener("submit", (e) => {
-      e.preventDefault(); if (!orderCart.length) return toast("Add products first");
+      e.preventDefault(); if (!orderCart.length) return toast("Add items");
+      const buyerEmail = document.getElementById("order-buyer-email").value.trim();
+      const sellerEmail = document.getElementById("order-seller-email").value.trim();
       const total = orderCart.reduce((s, i) => s + i.price * i.qty, 0);
-      orders.unshift({ id: "ORD-" + Date.now().toString(36).toUpperCase(), buyerName: currentUser.name, sellerName: selectedOrderSeller.name, phone: document.getElementById("order-delivery-phone").value.trim(), address: document.getElementById("order-delivery-address").value.trim(), items: JSON.parse(JSON.stringify(orderCart)), total, status: "Placed", createdAt: new Date().toISOString() });
-      orderCart = []; saveAll(); feedback(); renderOrderSection(); toast("Order placed!");
+      const ord = { id: "ORD-" + Date.now().toString(36).toUpperCase(), buyerName: currentUser.name, buyerEmail, sellerName: selectedOrderSeller.name, sellerEmail, payMode: orderPaymentMode, phone: document.getElementById("order-delivery-phone").value.trim(), address: document.getElementById("order-delivery-address").value.trim(), items: JSON.parse(JSON.stringify(orderCart)), total, status: orderPaymentMode === "CASH_ON_DOOR" ? "Cash on Door" : "Online Pay Pending" };
+      orders.unshift(ord); orderCart = []; saveAll(); renderOrderSection();
+      popNotification("New Order", `${ord.buyerName} ordered ${fmt(total)} (${ord.status})`, "order");
+      document.getElementById("order-email-links").innerHTML = `
+        <a class="btn-secondary btn-link" href="mailto:${encodeURIComponent(sellerEmail)}?subject=${encodeURIComponent("QuickDuka Order " + ord.id)}">Email Seller</a>
+        <a class="btn-secondary btn-link" href="mailto:${encodeURIComponent(buyerEmail)}?subject=${encodeURIComponent("QuickDuka Receipt " + ord.id)}">Email Buyer</a>`;
     });
 
     function renderOrderSection() {
-      const map = new Map();
-      [DEV_ACCOUNT, ...accounts.filter((a) => a.role === "seller"), ...usersDir.filter((u) => u.role === "seller")].forEach((s) => map.set(s.id, s));
-      const sellers = Array.from(map.values()).filter((s) => !sellerSearchQuery || `${s.name} ${s.id} ${s.phone || ""} ${s.region || ""}`.toLowerCase().includes(sellerSearchQuery));
-      document.getElementById("order-seller-badge").textContent = `Seller: ${selectedOrderSeller.name}`;
-      document.getElementById("order-seller-results").innerHTML = sellers.map((s) => `<button type="button" class="chip ${selectedOrderSeller.id === s.id ? "active" : ""}" onclick="selectOrderSeller('${esc(s.id)}')">${esc(s.name)}</button>`).join("");
+      const sellers = getAllKnownAccounts().filter((s) => s.role === "seller" || s.isDeveloper);
+      document.getElementById("order-seller-badge").innerHTML = `Seller: ${esc(selectedOrderSeller.name)} ${renderRedTick(selectedOrderSeller)}`;
+      document.getElementById("order-seller-results").innerHTML = sellers.map((s) => `<button type="button" class="chip ${selectedOrderSeller.id === s.id ? "active" : ""}" onclick="selectedOrderSeller=getAllKnownAccounts().find(x=>x.id==='${esc(s.id)}')||DEV_ACCOUNT;renderOrderSection()">${esc(s.name)}</button>`).join("");
+      if (!document.getElementById("order-seller-email").value) document.getElementById("order-seller-email").value = selectedOrderSeller.email || DEV_EMAIL;
       document.getElementById("order-product-select").innerHTML = `<option value="">-- Choose product --</option>` + products.map((p) => `<option value="${p.id}">${esc(p.name)} — ${fmt(p.price)}</option>`).join("");
       document.getElementById("order-total-text").textContent = fmt(orderCart.reduce((s, i) => s + i.price * i.qty, 0));
-      document.getElementById("order-cart-list").innerHTML = orderCart.length ? orderCart.map((item, i) => `<div class="list-item"><div><strong>${esc(item.name)} × ${item.qty}</strong><span class="meta">${fmt(item.price * item.qty)}</span></div><button type="button" class="btn-danger" onclick="removeOrderItem(${i})">Remove</button></div>`).join("") : `<p class="empty">No items in order.</p>`;
-      document.getElementById("orders-history-list").innerHTML = orders.length ? orders.slice(0, 20).map((o) => `<div class="list-item"><div><strong>${esc(o.id)} → ${esc(o.sellerName)}</strong><span class="meta">${o.items.map((i) => `${esc(i.name)}×${i.qty}`).join(", ")} · ${esc(o.address)}</span></div><div class="actions"><span class="badge paid">${esc(o.status)}</span><strong>${fmt(o.total)}</strong></div></div>`).join("") : `<p class="empty">No orders yet.</p>`;
+      document.getElementById("order-cart-list").innerHTML = orderCart.length ? orderCart.map((item, i) => {
+        const prod = products.find((p) => p.id === item.productId);
+        return `<div class="list-item"><div style="display:flex;align-items:center;gap:10px;"><img class="prod-thumb" src="${esc(prod?.image || "./logo.png")}" alt="${esc(item.name)}" /><strong>${esc(item.name)} × ${item.qty}</strong></div><button type="button" class="btn-danger" onclick="orderCart.splice(${i},1);renderOrderSection()">✕</button></div>`;
+      }).join("") : `<p class="empty">Cart empty.</p>`;
+      document.getElementById("orders-history-list").innerHTML = orders.length ? orders.slice(0, 15).map((o) => `<div class="list-item"><div><strong>${esc(o.id)} · ${esc(o.sellerName)}</strong><span class="meta">${esc(o.payMode || "ONLINE_PAY")} · <a href="mailto:${esc(o.sellerEmail || DEV_EMAIL)}" style="color:var(--dev);">Seller</a> / <a href="mailto:${esc(o.buyerEmail || "")}" style="color:var(--dev);">Buyer</a></span></div><strong>${fmt(o.total)}</strong></div>`).join("") : `<p class="empty">No orders.</p>`;
     }
 
-    // Printer: Sales Status + Customer Itemized Receipt
-    const printDlg = document.getElementById("print-sales-dialog"), printPreview = document.getElementById("print-preview-sheet");
-    const printPaperSel = document.getElementById("print-paper-size"), printScopeSel = document.getElementById("print-scope"), printFrame = document.getElementById("qd-print-frame");
+    // Sales & Stock (gated)
+    document.getElementById("product-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!canSellOrStock()) return toast("Sellers/Developer only");
+      products.push({
+        id: Date.now().toString(36),
+        name: document.getElementById("prod-name").value.trim(),
+        code: document.getElementById("prod-code").value.trim(),
+        cost: +document.getElementById("prod-cost").value || 0,
+        price: +document.getElementById("prod-price").value || 0,
+        stock: +document.getElementById("prod-stock").value || 0,
+        alertAt: +document.getElementById("prod-alert").value || 5,
+        image: pendingProductImage || "./logo.png"
+      });
+      pendingProductImage = "./logo.png";
+      document.getElementById("prod-img-preview").src = "./logo.png";
+      document.getElementById("clear-prod-img-btn").style.display = "none";
+      saveAll(); render(); e.target.reset(); toast("Saved");
+    });
 
-    function buildPrintHtml() {
-      if (printMode === "receipt") {
-        const s = sales.find((x) => x.id === printSaleId) || sales[sales.length - 1];
-        if (!s) return `<p>No sale found.</p>`;
-        const items = Array.isArray(s.items) && s.items.length ? s.items : [{ name: s.productName, qty: s.qty, total: s.total }];
-        return `
-          <div style="text-align:center;border-bottom:1px dashed #334155;padding-bottom:8px;margin-bottom:8px;">
-            <strong style="font-size:1.05rem;">QUICKDUKA CUSTOMER RECEIPT</strong><br>
-            <small>Shop: ${esc(currentUser?.name || "QuickDuka")} (${esc(currentUser?.subaccount || "POS")})</small><br>
-            <small>Receipt #${esc(s.id)} · ${new Date(s.timestamp).toLocaleString()}</small>
-          </div>
-          <div><strong>Customer:</strong> ${esc(s.customer || "Walk-in Buyer")}</div>
-          <div><strong>Payment:</strong> ${esc(s.payment)} ${s.isCredit && !s.settled ? "(MADENI)" : "(PAID)"}</div>
-          <table><thead><tr><th>Item Bought</th><th style="text-align:right;">Total</th></tr></thead><tbody>
-            ${items.map((it) => `<tr><td>${esc(it.name)} × ${it.qty}</td><td style="text-align:right;">${fmt(it.total)}</td></tr>`).join("")}
-          </tbody></table>
-          <div style="margin-top:8px;font-weight:800;display:flex;justify-content:space-between;"><span>TOTAL PAID</span><span>${fmt(s.total)}</span></div>
-          <div style="text-align:center;margin-top:10px;font-size:0.75rem;">Thank you! Powered by Taliq-tech</div>
-        `;
-      }
-      const scope = printScopeSel?.value || "today", todayStr = new Date().toLocaleDateString();
-      const list = scope === "all" ? sales : sales.filter((s) => new Date(s.timestamp).toLocaleDateString() === todayStr);
-      const paidTotal = list.filter((s) => !s.isCredit).reduce((a, b) => a + b.total, 0);
-      const creditTotal = sales.filter((s) => s.isCredit && !s.settled).reduce((a, b) => a + b.total, 0);
-      const momoTotal = list.filter((s) => !s.isCredit && s.payment !== "Cash").reduce((a, b) => a + b.total, 0);
-      const profitTotal = list.filter((s) => !s.isCredit).reduce((a, b) => a + (b.profit || 0), 0);
-      const rows = list.slice().reverse().slice(0, 40).map((s) => `<tr><td>${esc(s.productName)} × ${s.qty}<br><small>${esc(s.payment)}</small></td><td style="text-align:right;">${fmt(s.total)}</td></tr>`).join("") || `<tr><td colspan="2">No sales.</td></tr>`;
-      return `<div style="text-align:center;border-bottom:1px dashed #334155;padding-bottom:8px;margin-bottom:8px;"><strong>QUICKDUKA SALES STATUS</strong><br><small>${esc(currentUser?.name || "Guest")} · ${new Date().toLocaleString()}</small></div><div><div>Paid: ${fmt(paidTotal)}</div><div>MoMo: ${fmt(momoTotal)}</div><div>Madeni: ${fmt(creditTotal)}</div><div>Profit: ${profitUnlocked ? fmt(profitTotal) : "LOCKED"}</div></div><table><thead><tr><th>Item</th><th style="text-align:right;">Amount</th></tr></thead><tbody>${rows}</tbody></table>`;
-    }
+    document.getElementById("sale-form").addEventListener("submit", (e) => { e.preventDefault(); if (!canSellOrStock()) return toast("Sellers/Developer only"); const p = products.find((x) => x.id === document.getElementById("sale-product").value); const qty = +document.getElementById("sale-qty").value || 1, isCredit = document.getElementById("sale-credit").checked; if (!p || qty > p.stock) return toast("Check stock"); lastSaleSnapshot = { products: JSON.parse(JSON.stringify(products)), sales: JSON.parse(JSON.stringify(sales)) }; p.stock -= qty; const total = p.price * qty; sales.push({ id: Date.now().toString(36), productId: p.id, productName: p.name, qty, total, profit: (p.price - p.cost) * qty, payment: isCredit ? "Credit" : selectedPayment, isCredit, customer: document.getElementById("customer-name").value.trim(), settled: !isCredit, timestamp: new Date().toISOString() }); saveAll(); feedback(); render(); const bar = document.getElementById("undo-bar"); document.getElementById("undo-text").textContent = `Sold ${qty}× ${p.name}`; bar.classList.add("show"); clearTimeout(undoTimer); undoTimer = setTimeout(() => bar.classList.remove("show"), 5000); });
+    document.getElementById("undo-btn").addEventListener("click", () => { if (!lastSaleSnapshot) return; products = lastSaleSnapshot.products; sales = lastSaleSnapshot.sales; lastSaleSnapshot = null; saveAll(); render(); document.getElementById("undo-bar").classList.remove("show"); });
+    document.getElementById("clear-sales-btn").addEventListener("click", () => { if (!canSellOrStock()) return toast("Sellers/Developer only"); if (confirm("Reset sales?")) { sales = []; saveAll(); render(); } });
 
-    function openPrintDialog(mode, saleId = null) {
-      printMode = mode; printSaleId = saleId;
-      document.getElementById("print-dialog-title").textContent = mode === "receipt" ? "Customer Receipt Printout" : "Sales Status Printout";
-      document.getElementById("print-scope-wrap").style.display = mode === "receipt" ? "none" : "block";
-      printPreview.innerHTML = buildPrintHtml();
-      printDlg.showModal();
-    }
-    window.printCustomerReceipt = (saleId) => openPrintDialog("receipt", saleId);
-    const openStatusPrint = () => { toggleDrawer(false); openPrintDialog("status"); };
-    document.getElementById("print-sales-btn").addEventListener("click", openStatusPrint);
-    document.getElementById("drawer-print-btn").addEventListener("click", openStatusPrint);
-    printPaperSel.addEventListener("change", () => { printPreview.innerHTML = buildPrintHtml(); });
-    printScopeSel.addEventListener("change", () => { printPreview.innerHTML = buildPrintHtml(); });
-    document.getElementById("confirm-print-btn").addEventListener("click", () => { printFrame.className = `paper-${printPaperSel.value || "80mm"}`; printFrame.innerHTML = buildPrintHtml(); printDlg.close(); setTimeout(() => window.print(), 120); });
-    document.getElementById("copy-print-text-btn").addEventListener("click", async () => { try { await navigator.clipboard.writeText(printPreview.innerText || ""); toast("Copied"); } catch (_) {} });
-
-    // Live Tube Wandering Public Accounts
-    let wanderers = [];
-    let wanderRaf = null;
+    // Live Tube & Feed
+    let wanderers = [], wanderRaf = null;
     function initWanderingAccounts() {
-      const stage = document.getElementById("live-tube-stage");
-      if (!stage) return;
-      const pool = [DEV_ACCOUNT, ...usersDir.filter((u) => u.id !== DEV_ACCOUNT.id), ...accounts.filter((a) => a.id !== currentUser?.id)].filter((u, i, arr) => arr.findIndex((x) => x.id === u.id) === i);
-      const filtered = pool.filter((u) => !liveLookupQuery || `${u.name} ${u.id} ${u.role} ${u.region || ""}`.toLowerCase().includes(liveLookupQuery)).slice(0, 8);
+      const stage = document.getElementById("live-tube-stage"); if (!stage) return;
+      const list = getAllKnownAccounts().filter((u) => !liveLookupQuery || `${u.name} ${u.role}`.toLowerCase().includes(liveLookupQuery)).slice(0, 7);
       stage.innerHTML = "";
-      const rect = stage.getBoundingClientRect();
-      const maxX = Math.max(80, (rect.width || 640) - 150), maxY = Math.max(40, (rect.height || 140) - 44);
-      wanderers = filtered.map((u, idx) => {
-        const el = document.createElement("button");
-        el.type = "button"; el.className = "wandering-account";
-        el.innerHTML = `<span class="live-dot"></span><img src="${esc(u.avatar || "./logo.png")}" alt="${esc(u.name)}" /><span>${esc(u.name.split(" ")[0])}</span>`;
-        el.addEventListener("click", () => interactWithUser(u.id, u.name));
-        stage.appendChild(el);
-        const angle = (idx * 1.15) + Math.random();
-        return { el, x: Math.random() * maxX, y: Math.random() * maxY, vx: Math.cos(angle) * (0.45 + Math.random() * 0.45), vy: Math.sin(angle) * (0.35 + Math.random() * 0.35) };
+      const rect = stage.getBoundingClientRect(), mx = Math.max(60, (rect.width || 600) - 140), my = Math.max(30, (rect.height || 128) - 40);
+      wanderers = list.map((u, i) => {
+        const el = document.createElement("button"); el.type = "button"; el.className = "wandering-account";
+        el.innerHTML = `<span class="live-dot"></span><img src="${esc(u.avatar || "./logo.png")}" /><span>${esc(u.name.split(" ")[0])}${hasRedVerifiedTick(u) ? " 🔴✓" : ""}</span>`;
+        el.addEventListener("click", () => openAccountProfile(u.id)); stage.appendChild(el);
+        return { el, x: Math.random() * mx, y: Math.random() * my, vx: Math.cos(i) * 0.5, vy: Math.sin(i) * 0.4 };
       });
       if (wanderRaf) cancelAnimationFrame(wanderRaf);
-      const step = () => {
-        const r = stage.getBoundingClientRect();
-        const mx = Math.max(60, r.width - 140), my = Math.max(30, r.height - 42);
-        wanderers.forEach((w) => {
-          w.x += w.vx; w.y += w.vy;
-          if (Math.random() < 0.015) { w.vx += (Math.random() - 0.5) * 0.35; w.vy += (Math.random() - 0.5) * 0.35; }
-          if (w.x <= 4 || w.x >= mx) w.vx *= -1;
-          if (w.y <= 4 || w.y >= my) w.vy *= -1;
-          w.x = Math.max(4, Math.min(mx, w.x)); w.y = Math.max(4, Math.min(my, w.y));
-          w.el.style.transform = `translate3d(${w.x.toFixed(1)}px,${w.y.toFixed(1)}px,0)`;
-        });
-        wanderRaf = requestAnimationFrame(step);
-      };
+      const step = () => { const r = stage.getBoundingClientRect(), maxX = Math.max(60, r.width - 135), maxY = Math.max(30, r.height - 38); wanderers.forEach((w) => { w.x += w.vx; w.y += w.vy; if (w.x <= 4 || w.x >= maxX) w.vx *= -1; if (w.y <= 4 || w.y >= maxY) w.vy *= -1; w.el.style.transform = `translate3d(${w.x.toFixed(1)}px,${w.y.toFixed(1)}px,0)`; }); wanderRaf = requestAnimationFrame(step); };
       wanderRaf = requestAnimationFrame(step);
     }
-
     document.getElementById("live-account-lookup").addEventListener("input", (e) => { liveLookupQuery = e.target.value.trim().toLowerCase(); initWanderingAccounts(); });
 
-    // Stories & Status Generator
-    const statusDlg = document.getElementById("status-gen-dialog"), storyViewDlg = document.getElementById("story-view-dialog"), storyCreatorDlg = document.getElementById("story-creator-dialog");
-    const storyPhotoInput = document.getElementById("story-photo-input"), storyVideoInput = document.getElementById("story-video-input"), storyAnyInput = document.getElementById("story-any-input");
-    const storyPreviewBox = document.getElementById("story-preview-box"), storyPreviewMedia = document.getElementById("story-preview-media");
-
-    document.getElementById("open-status-gen-btn").addEventListener("click", () => statusDlg.showModal());
-    document.querySelectorAll("#status-presets .chip").forEach((c) => c.addEventListener("click", () => { document.getElementById("status-gen-text").value = c.dataset.st; }));
-    document.getElementById("publish-status-gen-btn").addEventListener("click", () => {
-      const txt = document.getElementById("status-gen-text").value.trim(); if (!txt) return toast("Enter a status");
-      const mode = document.getElementById("status-gen-mode").value;
-      if (mode === "story" || mode === "both") stories.unshift({ id: "ST-" + Date.now().toString(36), authorId: currentUser.id, authorName: currentUser.name, text: txt, media: null, at: new Date().toISOString() });
-      if (mode === "post" || mode === "both") messages.push({ id: "POST-" + Date.now().toString(36), postType: "comment", sender_id: currentUser.id, sender_name: currentUser.name, sender_role: currentUser.role, avatar: currentUser.avatar || "./logo.png", text: `✨ Status: ${txt}`, reactions: { "👍": 0, "❤️": 0, "🔥": 0 }, comments: [], created_at: new Date().toISOString() });
-      saveAll(); statusDlg.close(); render(); broadcastEvent({ type: "sync_messages", messages }); toast("Status published!");
+    document.getElementById("chat-form").addEventListener("submit", (e) => {
+      e.preventDefault(); const text = document.getElementById("chat-input").value.trim(), url = document.getElementById("post-video-url").value.trim();
+      let media = pendingPostMedia; if (!media && url) { const emb = toEmbedUrl(url); media = emb ? { type: "embed", src: emb } : { type: "video", src: url }; }
+      if (!text && !media) return toast("Write a post or attach media");
+      const msg = { id: "POST-" + Date.now().toString(36), sender_id: currentUser.id, sender_name: currentUser.name, sender_role: currentUser.role, avatar: currentUser.avatar || "./logo.png", text: text || "Shared media", media, reactions: { "👍": 0 }, comments: [], created_at: new Date().toISOString() };
+      messages.push(msg); document.getElementById("chat-input").value = ""; document.getElementById("post-video-url").value = ""; pendingPostMedia = null; document.getElementById("attach-preview").classList.remove("show");
+      saveAll(); render(); broadcastEvent({ type: "new_post", post: msg });
     });
 
-    function setStoryMedia(media) {
-      pendingStoryMedia = media;
-      if (!media) {
-        storyPreviewBox.classList.remove("show"); storyPreviewMedia.innerHTML = "";
-        storyPhotoInput.value = storyVideoInput.value = storyAnyInput.value = "";
-        return;
-      }
-      storyPreviewBox.classList.add("show");
-      storyPreviewMedia.innerHTML = media.type === "image"
-        ? `<img src="${media.src}" alt="Story photo preview" />`
-        : `<video controls playsinline src="${media.src}" style="max-height:140px;max-width:100%;border-radius:8px;"></video>`;
-    }
-
-    async function handleStoryFile(file) {
-      if (!file) return;
-      const media = await readLocalMediaFile(file, 960);
-      if (media) setStoryMedia(media);
-    }
-    storyPhotoInput.addEventListener("change", (e) => handleStoryFile(e.target.files?.[0]));
-    storyVideoInput.addEventListener("change", (e) => handleStoryFile(e.target.files?.[0]));
-    storyAnyInput.addEventListener("change", (e) => handleStoryFile(e.target.files?.[0]));
-    document.getElementById("clear-story-media-btn").addEventListener("click", () => setStoryMedia(null));
-
-    document.getElementById("add-story-btn").addEventListener("click", () => {
-      setStoryMedia(null);
-      document.getElementById("story-caption-input").value = "";
-      document.getElementById("story-share-feed").checked = true;
-      storyCreatorDlg.showModal();
-    });
-
-    document.getElementById("story-creator-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const caption = document.getElementById("story-caption-input").value.trim();
-      if (!pendingStoryMedia && !caption) return toast("Pick a photo/video or write a caption");
-      const mediaCopy = pendingStoryMedia ? { ...pendingStoryMedia } : null;
-      const storyObj = {
-        id: "ST-" + Date.now().toString(36),
-        authorId: currentUser.id, authorName: currentUser.name,
-        text: caption || (mediaCopy?.type === "video" ? "Video Story" : "Photo Story"),
-        media: mediaCopy, at: new Date().toISOString()
-      };
-      stories.unshift(storyObj);
-      if (document.getElementById("story-share-feed").checked) {
-        messages.push({
-          id: "POST-" + Date.now().toString(36), postType: "story",
-          sender_id: currentUser.id, sender_name: currentUser.name, sender_role: currentUser.role,
-          avatar: currentUser.avatar || "./logo.png",
-          text: caption ? `📖 Story: ${caption}` : `📖 Shared a ${mediaCopy?.type || "photo"} story`,
-          media: mediaCopy, reactions: { "👍": 0, "❤️": 0, "🔥": 0 }, comments: [], created_at: new Date().toISOString()
-        });
-      }
-      saveAll(); storyCreatorDlg.close(); setStoryMedia(null); render();
-      broadcastEvent({ type: "sync_messages", messages });
-      toast("Story published!");
-    });
-
-    window.openStory = (idx) => {
-      const st = stories[idx]; if (!st) return; activeStory = st;
-      document.getElementById("story-view-author").textContent = `${st.authorName} · ${st.media?.type === "video" ? "Video Story" : st.media?.type === "image" ? "Photo Story" : "Story"}`;
-      const mediaWrap = document.getElementById("story-view-media");
-      if (st.media?.type === "image" && st.media.src) mediaWrap.innerHTML = `<img src="${esc(st.media.src)}" alt="Story" style="width:100%;max-height:320px;object-fit:cover;border-radius:12px;" />`;
-      else if (st.media?.type === "video" && st.media.src) mediaWrap.innerHTML = `<video controls autoplay playsinline src="${esc(st.media.src)}" style="width:100%;max-height:320px;border-radius:12px;background:#000;"></video>`;
-      else if (st.media?.type === "video") mediaWrap.innerHTML = `<p class="meta" style="text-align:center;">Video "${esc(st.media.name || "story")}" is only kept in active session memory. Re-pick from local storage to replay.</p>`;
-      else mediaWrap.innerHTML = "";
-      document.getElementById("story-view-body").textContent = st.text;
-      storyViewDlg.showModal();
+    if (liveBus) liveBus.onmessage = (ev) => {
+      if (ev.data?.type === "new_post" && ev.data.post && !messages.some((m) => m.id === ev.data.post.id)) {
+        messages.push(ev.data.post); saveAll(); render();
+        const p = ev.data.post;
+        if (isFollowing(p.sender_id) || p.sender_role === "buyer") popNotification(`New ${p.sender_role} post`, `${p.sender_name}: ${p.text}`, "feed");
+      } else if (ev.data?.type === "sync_messages") { messages = ev.data.messages; saveAll(); render(); }
+      else if (ev.data?.type === "sync_social") { socialGraph = ev.data.socialGraph; saveAll(); syncAuthView(); }
     };
-    document.getElementById("story-reply-btn").addEventListener("click", () => { storyViewDlg.close(); if (activeStory) interactWithUser(activeStory.authorId, activeStory.authorName); });
-
-    // Media & Voice Recorder (Posts)
-    const localMediaInput = document.getElementById("post-local-media"), photoInput = document.getElementById("post-photo-file"), audioInput = document.getElementById("post-audio-file"), videoInput = document.getElementById("post-video-file"), videoUrlInput = document.getElementById("post-video-url"), recordBtn = document.getElementById("record-audio-btn"), previewBox = document.getElementById("attach-preview"), previewMedia = document.getElementById("attach-preview-media");
-    document.querySelectorAll("#post-type-chips .chip").forEach((c) => c.addEventListener("click", () => { document.querySelectorAll("#post-type-chips .chip").forEach((x) => x.classList.remove("active")); c.classList.add("active"); postType = c.dataset.ptype; if (postType === "photo") photoInput.click(); if (postType === "video") videoInput.click(); }));
-    document.getElementById("hub-type-filter").addEventListener("change", (e) => { hubTypeFilter = e.target.value; render(); });
-    document.getElementById("clear-dm-target-btn").addEventListener("click", () => { directTarget = null; document.getElementById("live-dm-banner").style.display = "none"; render(); });
-    function setLiveMedia(m) { pendingPostMedia = m; if (!m) { previewBox.classList.remove("show"); previewMedia.innerHTML = ""; localMediaInput.value = photoInput.value = audioInput.value = videoInput.value = ""; return; } previewBox.classList.add("show"); previewMedia.innerHTML = m.type === "image" ? `<img src="${m.src}" alt="Preview" />` : m.type === "audio" ? `<audio controls src="${m.src}" style="width:100%;max-height:42px;"></audio>` : `<video controls playsinline src="${m.src}" style="max-height:130px;max-width:100%;border-radius:8px;"></video>`; }
-    document.getElementById("clear-attach-btn").addEventListener("click", () => { videoUrlInput.value = ""; setLiveMedia(null); });
-    const onPostFile = async (e) => { const f = e.target.files?.[0]; if (!f) return; const media = await readLocalMediaFile(f, 760); if (!media) return; postType = media.type === "image" ? "photo" : media.type === "audio" ? "audio" : "video"; setLiveMedia(media); };
-    localMediaInput.addEventListener("change", onPostFile);
-    photoInput.addEventListener("change", onPostFile);
-    audioInput.addEventListener("change", onPostFile);
-    videoInput.addEventListener("change", onPostFile);
-    recordBtn.addEventListener("click", async () => {
-      if (mediaRecorder && mediaRecorder.state === "recording") { mediaRecorder.stop(); return; }
-      try { const stream = await navigator.mediaDevices.getUserMedia({ audio: true }); audioChunks = []; mediaRecorder = new MediaRecorder(stream); mediaRecorder.ondataavailable = (ev) => { if (ev.data.size) audioChunks.push(ev.data); }; mediaRecorder.onstop = () => { clearTimeout(recordedAudioTimer); stream.getTracks().forEach((t) => t.stop()); const r = new FileReader(); r.onload = () => { postType = "audio"; setLiveMedia({ type: "audio", src: r.result, name: "voice-note.webm", ephemeral: false }); }; r.readAsDataURL(new Blob(audioChunks, { type: "audio/webm" })); recordBtn.textContent = "🎙️ Voice"; }; mediaRecorder.start(); postType = "audio"; recordBtn.textContent = "⏹ Stop (30s)"; recordedAudioTimer = setTimeout(() => { if (mediaRecorder?.state === "recording") mediaRecorder.stop(); }, 30000); } catch (_) { toast("Mic unavailable"); }
-    });
-
-    document.getElementById("hub-search-input").addEventListener("input", (e) => { hubQuery = e.target.value.trim().toLowerCase(); render(); });
-    document.getElementById("clear-hub-search-btn").addEventListener("click", () => { hubQuery = ""; document.getElementById("hub-search-input").value = ""; render(); });
-    document.getElementById("user-search-input").addEventListener("input", (e) => { userQuery = e.target.value.trim().toLowerCase(); render(); });
-    document.querySelectorAll("#role-filter-chips .chip").forEach((c) => c.addEventListener("click", () => { document.querySelectorAll("#role-filter-chips .chip").forEach((x) => x.classList.remove("active")); c.classList.add("active"); roleFilter = c.dataset.role; render(); }));
 
     function render() {
       const today = new Date().toLocaleDateString(), ts = sales.filter((s) => new Date(s.timestamp).toLocaleDateString() === today);
       document.getElementById("stat-paid").textContent = fmt(ts.filter((s) => !s.isCredit).reduce((a, b) => a + b.total, 0));
       document.getElementById("stat-credit").textContent = fmt(sales.filter((s) => s.isCredit && !s.settled).reduce((a, b) => a + b.total, 0));
       document.getElementById("stat-momo").textContent = fmt(ts.filter((s) => !s.isCredit && s.payment !== "Cash").reduce((a, b) => a + b.total, 0));
-      document.getElementById("profit-label").textContent = profitUnlocked ? "Est. Profit (Today)" : "Est. Profit (Locked)";
       document.getElementById("stat-profit").textContent = profitUnlocked ? fmt(ts.filter((s) => !s.isCredit).reduce((a, b) => a + (b.profit || 0), 0)) : "••••";
 
-      const counts = {}; sales.forEach((s) => { counts[s.productId] = (counts[s.productId] || 0) + s.qty; });
-      const top = products.filter((p) => p.stock > 0).sort((a, b) => (counts[b.id] || 0) - (counts[a.id] || 0)).slice(0, 5);
-      document.getElementById("top-chips").innerHTML = top.length ? top.map((p) => `<button type="button" class="chip" onclick="quickSelect('${p.id}')">${esc(p.name)} · ${fmt(p.price)}</button>`).join("") : `<span class="meta">Add products for fast-tap shortcuts.</span>`;
-
       const sel = document.getElementById("sale-product"), prev = sel.value;
-      sel.innerHTML = `<option value="">-- Choose product --</option>` + products.map((p) => `<option value="${p.id}" ${p.stock <= 0 ? "disabled" : ""}>${esc(p.name)} — ${fmt(p.price)} (${p.stock} left)</option>`).join("");
+      sel.innerHTML = `<option value="">-- Product --</option>` + products.map((p) => `<option value="${p.id}" ${p.stock <= 0 ? "disabled" : ""}>${esc(p.name)} — ${fmt(p.price)} (${p.stock})</option>`).join("");
       if (products.some((p) => p.id === prev)) sel.value = prev;
-      updatePreview();
+      const p = products.find((x) => x.id === sel.value), q = +document.getElementById("sale-qty").value || 0;
+      document.getElementById("sale-total").value = fmt(p ? p.price * q : 0);
 
-      const filtered = stockFilter === "low" ? products.filter((p) => p.stock <= p.alertAt) : products;
-      document.getElementById("product-list").innerHTML = filtered.length ? filtered.map((p) => `<div class="list-item"><div><strong>${esc(p.name)}</strong><span class="meta">Sell: ${fmt(p.price)} · Cost: ${fmt(p.cost)} · Stock: ${p.stock} ${p.stock <= p.alertAt ? `<span class="badge low">LOW</span>` : ""}</span></div><div class="actions"><button class="btn-secondary" onclick="stockDelta('${p.id}',1)">+1</button><button class="btn-danger" onclick="delProduct('${p.id}')">Del</button></div></div>`).join("") : `<p class="empty">No products.</p>`;
+      const fp = stockFilter === "low" ? products.filter((x) => x.stock <= x.alertAt) : products;
+      document.getElementById("product-list").innerHTML = fp.length ? fp.map((x) => `<div class="list-item"><div style="display:flex;align-items:center;gap:10px;"><img class="prod-thumb" src="${esc(x.image || "./logo.png")}" alt="${esc(x.name)}" /><div><strong>${esc(x.name)}</strong><span class="meta">${fmt(x.price)} · Stock: ${x.stock}</span></div></div><div class="actions"><button class="btn-secondary" onclick="const i=products.find(z=>z.id==='${x.id}');if(i){i.stock++;saveAll();render();}">+1</button><button class="btn-danger" onclick="products=products.filter(z=>z.id!=='${x.id}');saveAll();render()">Del</button></div></div>`).join("") : `<p class="empty">No stock.</p>`;
 
-      document.getElementById("sales-list").innerHTML = sales.length ? sales.slice().reverse().slice(0, 25).map((s) => `<div class="list-item"><div><strong>${esc(s.productName)} × ${s.qty}</strong><span class="meta">${s.payment} ${s.isCredit ? `<span class="badge ${s.settled ? "paid" : "credit"}">${s.settled ? "PAID" : "MADENI"}</span>` : ""}</span></div><div class="actions"><strong style="color:${s.isCredit && !s.settled ? "var(--warn)" : "var(--accent)"};">${fmt(s.total)}</strong><button class="btn-secondary" type="button" onclick="printCustomerReceipt('${esc(s.id)}')">Receipt</button></div></div>`).join("") : `<p class="empty">No sales yet.</p>`;
+      document.getElementById("sales-list").innerHTML = sales.length ? sales.slice().reverse().slice(0, 15).map((s) => `<div class="list-item"><div><strong>${esc(s.productName)} × ${s.qty}</strong><span class="meta">${s.payment}</span></div><strong>${fmt(s.total)}</strong></div>`).join("") : `<p class="empty">No sales.</p>`;
+      document.getElementById("madeni-list").innerHTML = sales.filter((s) => s.isCredit && !s.settled).map((s) => `<div class="list-item"><div><strong>${esc(s.customer || "Customer")}</strong><span class="meta">${esc(s.productName)}</span></div><button class="btn-primary" onclick="const x=sales.find(z=>z.id==='${s.id}');if(x){x.settled=true;saveAll();render();}">Paid</button></div>`).join("") || `<p class="empty">No Madeni.</p>`;
 
-      const unpaid = sales.filter((s) => s.isCredit && !s.settled);
-      document.getElementById("madeni-list").innerHTML = unpaid.length ? unpaid.map((s) => `<div class="list-item"><div><strong>${esc(s.customer || "Customer")}</strong><span class="meta">${esc(s.productName)} × ${s.qty}</span></div><div class="actions"><strong>${fmt(s.total)}</strong><button class="btn-primary" onclick="settleCredit('${s.id}')">Mark Paid</button></div></div>`).join("") : `<p class="empty">No unpaid Madeni.</p>`;
+      const users = getAllKnownAccounts().filter((u) => (roleFilter === "all" || u.role === roleFilter) && (!userQuery || `${u.name} ${u.role}`.toLowerCase().includes(userQuery)));
+      document.getElementById("users-list").innerHTML = users.map((u) => {
+        const st = getAccountStats(u.id), f = isFollowing(u.id), l = st.likedBy.includes(currentUser?.id);
+        return `<div class="list-item"><div style="display:flex;gap:10px;align-items:center;"><img class="avatar ${u.isDeveloper ? "dev-ring" : "role-" + esc(u.role)}" src="${esc(u.avatar || "./logo.png")}" onclick="openAccountProfile('${esc(u.id)}')" /><div><strong>${esc(u.name)}</strong> ${renderRedTick(u)}<div class="social-metrics"><span>${fmtCompact(st.followingCount)} Following</span><span>${fmtCompact(st.followerCount)} Followers</span><span>${fmtCompact(st.likes)} Likes</span></div></div></div><div class="actions">${currentUser && currentUser.id !== u.id ? `<button class="${f ? "btn-secondary" : "btn-primary"}" onclick="toggleFollowUser('${esc(u.id)}')">${f ? "Unfollow" : "Follow"}</button>` : ""}<button class="${l ? "btn-danger" : "btn-secondary"}" onclick="toggleLikeAccount('${esc(u.id)}')">${l ? "♥" : "♡"}</button><button class="btn-dev" onclick="openAccountProfile('${esc(u.id)}')">Profile</button></div></div>`;
+      }).join("");
 
-      const combinedUsers = [DEV_ACCOUNT, ...usersDir.filter((u) => u.id !== DEV_ACCOUNT.id)];
-      const filteredUsers = combinedUsers.filter((u) => (roleFilter === "all" || u.role === roleFilter) && (!userQuery || `${u.name} ${u.id} ${u.role} ${u.phone} ${u.subaccount} ${u.region || ""}`.toLowerCase().includes(userQuery)));
-      document.getElementById("users-list").innerHTML = filteredUsers.length ? filteredUsers.map((u) => `<div class="list-item"><div style="display:flex;align-items:center;gap:10px;"><img class="avatar ${u.isDeveloper ? "dev-ring" : "role-" + esc(u.role)}" src="${esc(u.avatar || "./logo.png")}" alt="${esc(u.name)}" /><div><strong>${esc(u.name)}</strong><span class="badge ${u.isDeveloper ? "dev" : "role-" + esc(u.role)}">${esc(u.role)}</span><span class="meta">ID: ${esc(u.id)} · ${esc(u.region || "Global")}</span></div></div><div class="actions"><button class="btn-dev" type="button" onclick="interactWithUser('${esc(u.id)}','${esc(u.name)}')">Message</button></div></div>`).join("") : `<p class="empty">No users match.</p>`;
+      document.getElementById("stories-row").innerHTML = [`<div class="story-card add-story" onclick="document.getElementById('story-creator-dialog').showModal()"><strong>+</strong><span class="meta">Story</span></div>`, ...stories.slice(0, 10).map((st, i) => `<div class="story-card" onclick="activeStory=stories[${i}];document.getElementById('story-view-author').textContent=activeStory.authorName;document.getElementById('story-view-body').textContent=activeStory.text;document.getElementById('story-view-dialog').showModal()"><span class="story-pill">STORY</span><span class="st-text">${esc(st.text)}</span></div>`)].join("");
 
-      // Stories
-      const storyCards = [`<div class="story-card add-story" onclick="document.getElementById('add-story-btn').click()"><strong>+</strong><span class="meta">Photo / Video</span></div>`];
-      stories.slice(0, 12).forEach((st, i) => {
-        let bg = "";
-        if (st.media?.type === "image" && st.media.src) bg = `<img class="st-bg" src="${esc(st.media.src)}" alt="Story" />`;
-        else if (st.media?.type === "video" && st.media.src) bg = `<video class="st-bg" muted playsinline preload="metadata" src="${esc(st.media.src)}"></video>`;
-        const kind = st.media?.type === "video" ? "VIDEO" : st.media?.type === "image" ? "PHOTO" : "STORY";
-        storyCards.push(`<div class="story-card" onclick="openStory(${i})">${bg}<span class="story-pill">${kind}</span><div><small style="font-weight:800;display:block;">${esc(st.authorName)}</small><span class="st-text">${esc(st.text)}</span></div></div>`);
-      });
-      document.getElementById("stories-row").innerHTML = storyCards.join("");
+      document.getElementById("chat-box").innerHTML = messages.slice().reverse().map((m) => {
+        const isSaved = savedPosts.some((s) => s.id === m.id), author = getAllKnownAccounts().find((u) => u.id === m.sender_id) || { id: m.sender_id, role: m.sender_role };
+        const media = m.media?.type === "image" && m.media.src ? `<img class="fb-media-img" src="${esc(m.media.src)}" />` : m.media?.type === "video" && m.media.src ? `<video class="fb-media-video" controls playsinline src="${esc(m.media.src)}"></video>` : "";
+        return `<article class="fb-post"><div class="fb-post-head" style="justify-content:space-between;"><div style="display:flex;gap:10px;align-items:center;"><img class="avatar ${m.sender_id === DEV_ACCOUNT.id ? "dev-ring" : "role-" + esc(m.sender_role)}" src="${esc(m.avatar || "./logo.png")}" onclick="openAccountProfile('${esc(m.sender_id)}')" /><div><strong>${esc(m.sender_name)}</strong> ${renderRedTick(author)}<span class="badge role-${esc(m.sender_role)}">${esc(m.sender_role)}</span></div></div><button class="btn-dev" onclick="openAccountProfile('${esc(m.sender_id)}')">Profile</button></div><div class="fb-post-body">${esc(m.text)}</div>${media}<div class="fb-stats"><span>👍 ${m.reactions?.["👍"] || 0}</span><span>💬 ${(m.comments || []).length}</span></div><div class="fb-actions"><button class="fb-action-btn" onclick="m.reactions['👍']=(m.reactions['👍']||0)+1;saveAll();render()">👍</button><button class="fb-action-btn" onclick="openCommentsRoom('${esc(m.id)}')">💬 Room</button><button class="fb-action-btn ${isSaved ? "saved" : ""}" onclick="toggleSavePost('${esc(m.id)}')">${isSaved ? "✓ Saved" : "💾 Save"}</button><button class="fb-action-btn" onclick="openShareModal('${esc(m.id)}')">↗ Share</button></div></article>`;
+      }).join("") || `<p class="empty">No posts yet.</p>`;
 
-      // Feed
-      const filteredPosts = messages.map((m, idx) => ({ m, idx })).filter(({ m }) => {
-        const t = m.postType || (m.media?.type === "image" ? "photo" : m.media?.type === "audio" ? "audio" : m.media ? "video" : "comment");
-        return (hubTypeFilter === "all" || t === hubTypeFilter) && (!hubQuery || `${m.sender_name || m.name || ""} ${m.text || ""}`.toLowerCase().includes(hubQuery));
-      }).reverse();
-
-      document.getElementById("chat-box").innerHTML = filteredPosts.length ? filteredPosts.map(({ m, idx }) => {
-        const rx = m.reactions || { "👍": 0, "❤️": 0, "🔥": 0 }, comments = Array.isArray(m.comments) ? m.comments : [];
-        let mediaHtml = "";
-        if (m.media?.type === "image" && m.media.src) mediaHtml = `<img class="fb-media-img" src="${esc(m.media.src)}" alt="Photo" />`;
-        else if (m.media?.type === "audio" && m.media.src) mediaHtml = `<audio controls preload="metadata" src="${esc(m.media.src)}" style="width:100%;margin-bottom:10px;"></audio>`;
-        else if (m.media?.type === "video" && m.media.src) mediaHtml = `<video class="fb-media-video" controls playsinline src="${esc(m.media.src)}"></video>`;
-        else if (m.media?.type === "video") mediaHtml = `<p class="meta" style="margin-bottom:8px;">🎥 Video "${esc(m.media.name || "clip")}" expired after reload; pick again from local storage to play.</p>`;
-        else if (m.media?.type === "embed") mediaHtml = `<iframe class="fb-media-video" src="${esc(m.media.src)}" allowfullscreen loading="lazy"></iframe>`;
-        return `<article class="fb-post"><div class="fb-post-head" style="justify-content:space-between;"><div style="display:flex;gap:10px;align-items:center;"><img class="avatar ${m.sender_id === DEV_ACCOUNT.id ? "dev-ring" : "role-" + esc(m.sender_role || "seller")}" src="${esc(m.avatar || "./logo.png")}" alt="${esc(m.sender_name || m.name)}" /><div><strong>${esc(m.sender_name || m.name)}</strong><span class="badge role-${esc(m.sender_role || "seller")}">${esc(m.sender_role || m.role)}</span>${m.to_user_name ? `<span class="badge paid">→ ${esc(m.to_user_name)}</span>` : ""}</div></div><button type="button" class="btn-dev" onclick="interactWithUser('${esc(m.sender_id || "")}','${esc(m.sender_name || m.name || "User")}')">Interact</button></div><div class="fb-post-body">${esc(m.text)}</div>${mediaHtml}<div class="fb-stats"><span>👍 ${rx["👍"] || 0} · ❤️ ${rx["❤️"] || 0} · 🔥 ${rx["🔥"] || 0}</span><span>💬 ${comments.length} replies</span></div><div class="fb-actions"><button type="button" class="fb-action-btn ${m.myReaction === "👍" ? "liked" : ""}" onclick="reactPost(${idx},'👍')">👍</button><button type="button" class="fb-action-btn ${m.myReaction === "❤️" ? "liked" : ""}" onclick="reactPost(${idx},'❤️')">❤️</button><button type="button" class="fb-action-btn ${m.myReaction === "🔥" ? "liked" : ""}" onclick="reactPost(${idx},'🔥')">🔥</button><button type="button" class="fb-action-btn" onclick="addLiveComment(${idx})">💬 Reply</button><button type="button" class="fb-action-btn" onclick="sharePost(${idx})">↗ Share</button></div>${comments.length ? `<div class="fb-comments">${comments.map((c) => `<div class="fb-comment"><strong>${esc(c.name)}</strong>: ${esc(c.text)}</div>`).join("")}</div>` : ""}</article>`;
-      }).join("") : `<p class="empty">No live posts yet.</p>`;
-
-      renderOrderSection();
+      renderOrderSection(); renderBadges();
       if (document.getElementById("hub-tab").classList.contains("active")) initWanderingAccounts();
     }
 
-    window.interactWithUser = (userId, userName) => { directTarget = { id: userId, name: userName }; document.getElementById("live-dm-banner").style.display = "flex"; document.getElementById("live-dm-target").textContent = `${userName} (${userId})`; switchTab("hub-tab"); const i = document.getElementById("chat-input"); i.value = `@${userName} `; i.focus(); };
-    window.quickSelect = (id) => { document.getElementById("sale-product").value = id; updatePreview(); };
-    window.stockDelta = (id, d) => { const p = products.find((x) => x.id === id); if (!p) return; p.stock = Math.max(0, p.stock + d); saveAll(); render(); };
-    window.delProduct = (id) => { products = products.filter((x) => x.id !== id); saveAll(); render(); };
-    window.settleCredit = (saleId) => { const s = sales.find((x) => x.id === saleId); if (!s) return; s.settled = true; saveAll(); feedback(); render(); };
-    window.reactPost = (index, emoji) => { const m = messages[index]; if (!m) return; m.reactions = m.reactions || { "👍": 0, "❤️": 0, "🔥": 0 }; if (m.myReaction === emoji) { m.reactions[emoji] = Math.max(0, m.reactions[emoji] - 1); m.myReaction = null; } else { if (m.myReaction) m.reactions[m.myReaction] = Math.max(0, m.reactions[m.myReaction] - 1); m.reactions[emoji] = (m.reactions[emoji] || 0) + 1; m.myReaction = emoji; } saveAll(); render(); broadcastEvent({ type: "sync_messages", messages }); };
-    window.addLiveComment = (index) => { const m = messages[index]; if (!m) return; const t = prompt(`Reply to ${m.sender_name || m.name}:`); if (!t || !t.trim()) return; m.comments = m.comments || []; m.comments.push({ id: currentUser.id, name: currentUser.name, text: t.trim() }); saveAll(); render(); broadcastEvent({ type: "sync_messages", messages }); };
-    window.sharePost = (i) => { const m = messages[i]; if (!m) return; window.open("https://wa.me/?text=" + encodeURIComponent(`*QuickDuka — ${m.sender_name || m.name}*\n${m.text}`), "_blank"); };
-
-    document.getElementById("product-form").addEventListener("submit", (e) => { e.preventDefault(); products.push({ id: Date.now().toString(36), name: document.getElementById("prod-name").value.trim(), code: document.getElementById("prod-code").value.trim(), cost: parseInt(document.getElementById("prod-cost").value, 10) || 0, price: parseInt(document.getElementById("prod-price").value, 10) || 0, stock: parseInt(document.getElementById("prod-stock").value, 10) || 0, alertAt: parseInt(document.getElementById("prod-alert").value, 10) || 5 }); saveAll(); render(); e.target.reset(); document.getElementById("prod-alert").value = 5; toast("Product saved"); });
-
-    document.getElementById("sale-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const p = products.find((x) => x.id === document.getElementById("sale-product").value);
-      const qty = parseInt(document.getElementById("sale-qty").value, 10) || 1, isCredit = document.getElementById("sale-credit").checked;
-      if (!p) return toast("Select a product"); if (qty > p.stock) return toast(`Only ${p.stock} left`);
-      if (!isCredit && (selectedPayment === "MTN_MOMO" || selectedPayment === "AIRTEL_MONEY") && !verifiedPaymentRef) return toast("Verify MoMo/Airtel first");
-      lastSaleSnapshot = { products: JSON.parse(JSON.stringify(products)), sales: JSON.parse(JSON.stringify(sales)) };
-      p.stock -= qty; const total = p.price * qty;
-      sales.push({ id: Date.now().toString(36), productId: p.id, productName: p.name, qty, total, profit: (p.price - p.cost) * qty, payment: isCredit ? "Credit" : selectedPayment, isCredit, customer: document.getElementById("customer-name").value.trim(), settled: !isCredit, timestamp: new Date().toISOString() });
-      verifiedPaymentRef = null; saveAll(); feedback(); render();
-      const bar = document.getElementById("undo-bar"); document.getElementById("undo-text").textContent = `Sold ${qty}× ${p.name} (${fmt(total)})`; bar.classList.add("show");
-      clearTimeout(undoTimer); undoTimer = setTimeout(() => bar.classList.remove("show"), 6000);
-    });
-
-    document.getElementById("undo-btn").addEventListener("click", () => { if (!lastSaleSnapshot) return; products = lastSaleSnapshot.products; sales = lastSaleSnapshot.sales; lastSaleSnapshot = null; saveAll(); render(); document.getElementById("undo-bar").classList.remove("show"); });
-    document.getElementById("clear-sales-btn").addEventListener("click", () => { if (sales.length && confirm("Clear sales log?")) { sales = []; saveAll(); render(); } });
-    document.getElementById("share-report-btn").addEventListener("click", () => { const today = new Date().toLocaleDateString(), ts = sales.filter((s) => new Date(s.timestamp).toLocaleDateString() === today); window.open("https://wa.me/?text=" + encodeURIComponent(`*QuickDuka Summary*\nPaid: ${fmt(ts.filter((s) => !s.isCredit).reduce((a, b) => a + b.total, 0))}\nOrders: ${orders.length}`), "_blank"); });
-
-    document.getElementById("pin-toggle-btn").addEventListener("click", () => { const pin = document.getElementById("pin-input").value.trim(); if (!ownerPin) { if (pin.length < 4) return toast("4-digit PIN"); ownerPin = pin; localStorage.setItem(KEYS.pin, pin); profitUnlocked = true; } else if (pin === ownerPin) profitUnlocked = !profitUnlocked; else return toast("Wrong PIN"); document.getElementById("pin-input").value = ""; render(); });
-    document.getElementById("export-btn").addEventListener("click", () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ accounts, products, sales, orders, usersDir, messages, stories }, null, 2)], { type: "application/json" })); a.download = `quickduka-backup-${Date.now()}.json`; a.click(); });
-    document.getElementById("import-file").addEventListener("change", (e) => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { const d = JSON.parse(r.result); accounts = d.accounts || accounts; products = d.products || products; sales = d.sales || sales; orders = d.orders || orders; usersDir = d.usersDir || usersDir; messages = d.messages || messages; stories = d.stories || stories; saveAll(); syncAuthView(); toast("Restored"); } catch (_) { toast("Invalid file"); } }; r.readAsText(f); });
-
-    document.getElementById("chat-form").addEventListener("submit", (e) => {
-      e.preventDefault(); const text = document.getElementById("chat-input").value.trim(), url = videoUrlInput.value.trim();
-      let media = pendingPostMedia; if (!media && url) { const emb = toEmbedUrl(url); media = emb ? { type: "embed", src: emb, name: url } : { type: "video", src: url, name: url }; postType = "video"; }
-      if (!text && !media) return toast("Pick a photo/video/audio from storage or write a note");
-      const detectedType = media?.type === "image" ? "photo" : media?.type === "audio" ? "audio" : media ? "video" : postType;
-      const msg = { id: "POST-" + Date.now().toString(36), postType: detectedType, sender_id: currentUser.id, sender_name: currentUser.name, sender_role: currentUser.role, avatar: currentUser.avatar || "./logo.png", to_user_id: directTarget?.id || null, to_user_name: directTarget?.name || null, text: text || `Shared ${detectedType}`, media, reactions: { "👍": 0, "❤️": 0, "🔥": 0 }, comments: [], created_at: new Date().toISOString() };
-      messages.push(msg); videoUrlInput.value = ""; document.getElementById("chat-input").value = ""; setLiveMedia(null); saveAll(); render(); broadcastEvent({ type: "new_post", post: msg });
-    });
-
-    if (liveBus) liveBus.onmessage = (ev) => { if (ev.data?.type === "new_post" && ev.data.post && !messages.some((m) => m.id === ev.data.post.id)) { messages.push(ev.data.post); saveAll(); render(); } else if (ev.data?.type === "sync_messages" && Array.isArray(ev.data.messages)) { messages = ev.data.messages; saveAll(); render(); } };
-
-    async function connectRealtimeHub() {
-      if (!currentUser || hubChannel || !window.supabase || SUPABASE_URL.includes("YOUR_PROJECT")) return;
-      const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-      hubChannel = sb.channel("quickduka-live-hub", { config: { presence: { key: currentUser.id } } });
-      hubChannel.on("postgres_changes", { event: "INSERT", schema: "public", table: "qd_messages" }, (p) => { messages.push(p.new); saveAll(); render(); }).subscribe();
-    }
-
-    document.getElementById("refresh-users-btn").addEventListener("click", () => toast("Showing local + cached community users"));
-
-    let stream = null; const scanDlg = document.getElementById("scan-dialog");
-    document.getElementById("scan-btn").addEventListener("click", async () => { scanDlg.showModal(); if (!("BarcodeDetector" in window) || !navigator.mediaDevices?.getUserMedia) { document.getElementById("scan-status").textContent = "Barcode API unsupported here."; return; } try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } }); const v = document.getElementById("scan-video"); v.srcObject = stream; await v.play(); const det = new BarcodeDetector({ formats: ["ean_13", "ean_8", "code_128", "qr_code"] }); const tick = async () => { if (!scanDlg.open) return; try { const codes = await det.detect(v); if (codes.length) { const m = products.find((p) => p.code && p.code === codes[0].rawValue); if (m) { document.getElementById("sale-product").value = m.id; updatePreview(); scanDlg.close(); return; } } } catch (_) {} requestAnimationFrame(tick); }; requestAnimationFrame(tick); } catch (_) { document.getElementById("scan-status").textContent = "Camera unavailable."; } });
-    document.getElementById("close-scan-btn").addEventListener("click", () => scanDlg.close());
-    scanDlg.addEventListener("close", () => { if (stream) { stream.getTracks().forEach((t) => t.stop()); stream = null; } });
+    // Wiring misc controls
+    document.getElementById("enter-app-btn").addEventListener("click", () => document.getElementById("intro-screen").classList.add("hidden"));
+    document.getElementById("drawer-dev-hub-btn").addEventListener("click", () => { toggleDrawer(false); document.getElementById("dev-dialog").showModal(); });
+    document.getElementById("home-msg-dev-btn").addEventListener("click", () => { switchTab("hub-tab"); document.getElementById("chat-input").value = "@Taliq-tech "; document.getElementById("chat-input").focus(); });
+    document.getElementById("modal-msg-dev-btn").addEventListener("click", () => { document.getElementById("dev-dialog").close(); switchTab("hub-tab"); });
+    document.getElementById("drawer-clear-cache-btn").addEventListener("click", async () => { if ("caches" in window) { const ks = await caches.keys(); await Promise.all(ks.map((k) => caches.delete(k))); } location.reload(); });
+    document.getElementById("sound-toggle-btn").addEventListener("click", () => { soundEnabled = !soundEnabled; localStorage.setItem(KEYS.sound, soundEnabled ? "on" : "off"); document.getElementById("sound-toggle-btn").textContent = `Sound: ${soundEnabled ? "ON" : "OFF"}`; document.getElementById("drawer-sound-label").textContent = soundEnabled ? "ON" : "OFF"; });
+    document.getElementById("drawer-sound-btn").addEventListener("click", () => document.getElementById("sound-toggle-btn").click());
+    document.getElementById("sale-credit").addEventListener("change", (e) => { document.getElementById("credit-fields").style.display = e.target.checked ? "block" : "none"; });
+    document.querySelectorAll("#pay-chips .chip").forEach((c) => c.addEventListener("click", () => { document.querySelectorAll("#pay-chips .chip").forEach((x) => x.classList.remove("active")); c.classList.add("active"); selectedPayment = c.dataset.pay; document.getElementById("momo-checkout-box").style.display = selectedPayment === "Cash" ? "none" : "grid"; }));
+    document.getElementById("pin-toggle-btn").addEventListener("click", () => { const v = document.getElementById("pin-input").value.trim(); if (!ownerPin) { if (v.length < 4) return toast("4-digit PIN"); ownerPin = v; localStorage.setItem(KEYS.pin, v); profitUnlocked = true; } else if (v === ownerPin) profitUnlocked = !profitUnlocked; else return toast("Wrong PIN"); render(); });
+    document.getElementById("export-btn").addEventListener("click", () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ accounts, products, sales, orders, usersDir, messages, stories, savedPosts, notifications, groupRooms, socialGraph }, null, 2)], { type: "application/json" })); a.download = `quickduka-${Date.now()}.json`; a.click(); });
+    document.getElementById("import-file").addEventListener("change", (e) => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { const d = JSON.parse(r.result); accounts = d.accounts || accounts; products = d.products || products; sales = d.sales || sales; orders = d.orders || orders; messages = d.messages || messages; socialGraph = d.socialGraph || socialGraph; saveAll(); syncAuthView(); }; r.readAsText(f); });
+    document.getElementById("post-local-media").addEventListener("change", (e) => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { pendingPostMedia = { type: f.type.startsWith("image/") ? "image" : "video", src: r.result }; document.getElementById("attach-preview").classList.add("show"); document.getElementById("attach-preview-media").innerHTML = `<span class="meta">${esc(f.name)}</span>`; }; r.readAsDataURL(f); });
+    document.getElementById("clear-attach-btn").addEventListener("click", () => { pendingPostMedia = null; document.getElementById("attach-preview").classList.remove("show"); });
+    document.getElementById("open-status-gen-btn").addEventListener("click", () => document.getElementById("status-gen-dialog").showModal());
+    document.getElementById("publish-status-gen-btn").addEventListener("click", () => { const t = document.getElementById("status-gen-text").value.trim(); if (!t) return; messages.push({ id: "POST-" + Date.now().toString(36), sender_id: currentUser.id, sender_name: currentUser.name, sender_role: currentUser.role, avatar: currentUser.avatar || "./logo.png", text: `✨ ${t}`, reactions: { "👍": 0 }, comments: [], created_at: new Date().toISOString() }); saveAll(); document.getElementById("status-gen-dialog").close(); render(); });
+    document.getElementById("add-story-btn").addEventListener("click", () => document.getElementById("story-creator-dialog").showModal());
+    document.getElementById("story-creator-form").addEventListener("submit", (e) => { e.preventDefault(); const cap = document.getElementById("story-caption-input").value.trim() || "Story"; stories.unshift({ authorId: currentUser.id, authorName: currentUser.name, text: cap }); saveAll(); document.getElementById("story-creator-dialog").close(); render(); });
+    document.getElementById("print-sales-btn").addEventListener("click", () => { document.getElementById("print-preview-sheet").innerHTML = `<pre>${esc(JSON.stringify(sales.slice(-10), null, 2))}</pre>`; document.getElementById("print-sales-dialog").showModal(); });
+    document.getElementById("confirm-print-btn").addEventListener("click", () => window.print());
+    document.getElementById("share-report-btn").addEventListener("click", () => window.open(`https://wa.me/?text=${encodeURIComponent("QuickDuka sales report")}`, "_blank"));
+    document.getElementById("filter-all").addEventListener("click", () => { stockFilter = "all"; render(); });
+    document.getElementById("filter-low").addEventListener("click", () => { stockFilter = "low"; render(); });
+    document.getElementById("user-search-input").addEventListener("input", (e) => { userQuery = e.target.value.trim().toLowerCase(); render(); });
+    document.querySelectorAll("#role-filter-chips .chip").forEach((c) => c.addEventListener("click", () => { document.querySelectorAll("#role-filter-chips .chip").forEach((x) => x.classList.remove("active")); c.classList.add("active"); roleFilter = c.dataset.role; render(); }));
 
     syncAuthView(); render();
     if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
