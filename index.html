@@ -1,10 +1,10 @@
-    <!DOCTYPE html>
+   <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0b1120" />
-  <meta name="description" content="QuickDuka — Modern POS, orders, receipts, MoMo, Cash on Door, Madeni, Live Tube, group rooms & notifications by Taliq-tech." />
+  <meta name="description" content="QuickDuka — Classic WhatsApp-style POS, full-screen inbox with voice notes & media, product comments, MoMo, Cash & Madeni by Taliq-tech." />
 
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./logo.png" />
@@ -14,462 +14,364 @@
 
   <style>
     :root {
-      --bg: #090f1d;
-      --surface: #111a2e;
-      --surface-2: #18243f;
-      --border: rgba(148, 163, 184, 0.16);
+      --bg: #060a12;
+      --surface: #0e1628;
+      --surface-2: #16223a;
+      --bubble-out: #113b2c;
+      --bubble-in: #131f36;
+      --border: rgba(148, 163, 184, 0.14);
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #22c55e;
-      --accent-dark: #052e16;
+      --accent-dark: #04210f;
       --warn: #f59e0b;
       --danger: #ef4444;
       --mtn: #facc15;
       --airtel: #fb7185;
       --dev: #38bdf8;
-      --fb-blue: #1877f2;
       --role-accent: #22c55e;
-      --role-ring: #22c55e;
-      --shadow: 0 10px 24px rgba(2, 6, 23, 0.28);
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.36);
     }
 
-    body.role-seller { --role-accent: #22c55e; --role-ring: #22c55e; --surface-2: #142836; }
-    body.role-buyer  { --role-accent: #f59e0b; --role-ring: #f59e0b; --surface-2: #292015; }
-    body.role-viewer { --role-accent: #a855f7; --role-ring: #c084fc; --surface-2: #211636; }
+    body.role-seller { --role-accent: #22c55e; }
+    body.role-buyer  { --role-accent: #f59e0b; }
+    body.role-viewer { --role-accent: #a855f7; }
 
     body.light-mode {
-      --bg: #f5f7fb; --surface: #ffffff; --surface-2: #eef2f7;
-      --border: rgba(15, 23, 42, 0.11); --text: #0f172a; --muted: #475569;
-      --shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+      --bg: #eef2f7;
+      --surface: #ffffff;
+      --surface-2: #e5ecf4;
+      --bubble-out: #dcfce7;
+      --bubble-in: #f1f5f9;
+      --border: rgba(15, 23, 42, 0.1);
+      --text: #0f172a;
+      --muted: #475569;
+      --shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
     }
-    body.light-mode.role-seller { --surface-2: #e7f6ed; }
-    body.light-mode.role-buyer  { --surface-2: #fef3c7; }
-    body.light-mode.role-viewer { --surface-2: #f3e8ff; }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-
-    body {
-      background: var(--bg);
-      color: var(--text); min-height: 100vh; overflow-x: hidden; padding-bottom: 84px;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Inter", system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; padding-bottom: 84px; }
 
     #intro-screen {
       position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; text-align: center; padding: 24px; color: #f8fafc;
-      background: linear-gradient(rgba(9, 15, 29, 0.68), rgba(9, 15, 29, 0.94)), url("./intro-bg.png") center/cover no-repeat;
-      transition: opacity 0.35s ease, visibility 0.35s ease;
+      align-items: center; justify-content: center; text-align: center; padding: 28px; color: #f8fafc;
+      background: linear-gradient(180deg, rgba(6,10,18,0.65), rgba(6,10,18,0.96)), url("./intro-bg.png") center/cover no-repeat;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
     }
     #intro-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-    .intro-logo { width: 96px; height: 96px; border-radius: 24px; object-fit: cover; margin-bottom: 14px; border: 1px solid rgba(255,255,255,0.2); }
-    .intro-title { font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
-    .intro-subtitle { color: #cbd5e1; margin-bottom: 22px; font-size: 0.94rem; max-width: 360px; }
+    .intro-logo { width: 92px; height: 92px; border-radius: 26px; object-fit: cover; margin-bottom: 14px; border: 2px solid rgba(255,255,255,0.22); }
 
-    button, a.btn-link { border: 1px solid transparent; cursor: pointer; font-weight: 700; border-radius: 12px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: transform 0.1s ease, filter 0.15s ease; }
+    button, a.btn-link {
+      border: 1px solid transparent; cursor: pointer; font-weight: 700; border-radius: 12px;
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
     button:active, a.btn-link:active { transform: scale(0.97); }
-    button:hover, a.btn-link:hover { filter: brightness(1.05); }
+    button:hover, a.btn-link:hover { filter: brightness(1.06); }
 
-    .btn-primary { background: var(--accent); color: var(--accent-dark); padding: 10px 15px; font-size: 0.9rem; }
+    .btn-primary { background: linear-gradient(135deg, #22c55e, #16a34a); color: var(--accent-dark); padding: 10px 15px; font-size: 0.88rem; }
     .btn-primary.pill { border-radius: 999px; padding: 13px 32px; font-size: 0.98rem; }
     .btn-secondary { background: var(--surface-2); color: var(--text); border-color: var(--border); padding: 8px 12px; font-size: 0.82rem; }
-    .btn-whatsapp { background: #16a34a; color: #fff; padding: 8px 12px; font-size: 0.82rem; }
+    .btn-whatsapp { background: #16a34a; color: #fff; padding: 7px 12px; font-size: 0.8rem; border-radius: 999px; }
     .btn-danger { background: var(--danger); color: #fff; padding: 7px 10px; font-size: 0.8rem; }
-    .btn-warn { background: var(--warn); color: #1c1917; padding: 7px 10px; font-size: 0.8rem; }
-    .btn-mtn { background: var(--mtn); color: #1c1917; padding: 9px 12px; font-size: 0.84rem; }
-    .btn-airtel { background: var(--airtel); color: #fff; padding: 9px 12px; font-size: 0.84rem; }
-    .btn-fb { background: var(--fb-blue); color: #fff; padding: 9px 14px; font-size: 0.85rem; }
-    .btn-dev { background: rgba(56, 189, 248, 0.15); color: var(--dev); border-color: rgba(56, 189, 248, 0.32); padding: 8px 12px; font-size: 0.82rem; }
+    .btn-warn { background: var(--warn); color: #1c1917; padding: 7px 11px; font-size: 0.8rem; }
+    .btn-mtn { background: var(--mtn); color: #1c1917; padding: 8px 10px; font-size: 0.78rem; }
+    .btn-airtel { background: var(--airtel); color: #fff; padding: 8px 10px; font-size: 0.78rem; }
 
-    #app { max-width: 760px; margin: 0 auto; padding: 14px; }
+    #app { max-width: 780px; margin: 0 auto; }
 
-    header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); margin-bottom: 12px; flex-wrap: wrap; }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .menu-btn { width: 40px; height: 40px; border-radius: 12px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); font-size: 1.2rem; }
-    .brand img { width: 36px; height: 36px; border-radius: 10px; object-fit: cover; }
-    .header-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-    #install-btn { display: none; background: var(--dev); color: #082f49; padding: 8px 12px; font-size: 0.82rem; }
-
-    .notif-count { background: var(--danger); color: #fff; border-radius: 999px; font-size: 0.7rem; padding: 1px 6px; font-weight: 800; }
-
-    .live-links-bar { display: flex; gap: 6px; overflow-x: auto; padding: 8px 10px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); margin-bottom: 12px; }
-    .live-link-chip { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 6px 11px; border-radius: 999px; font-size: 0.78rem; white-space: nowrap; }
-    .live-link-chip.active { background: var(--role-accent); color: #06140c; border-color: var(--role-accent); }
-
-    #drawer-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.62); z-index: 9500; opacity: 0; visibility: hidden; transition: opacity 0.2s ease; }
-    #drawer-backdrop.open { opacity: 1; visibility: visible; }
-    #menu-drawer { position: fixed; top: 0; left: 0; bottom: 0; width: 300px; max-width: 86vw; background: var(--surface); border-right: 1px solid var(--border); z-index: 9600; padding: 16px; display: flex; flex-direction: column; gap: 7px; transform: translateX(-100%); transition: transform 0.24s ease; overflow-y: auto; }
-    #menu-drawer.open { transform: translateX(0); }
-    .drawer-section-title { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-top: 6px; font-weight: 800; }
-    .drawer-item { width: 100%; justify-content: space-between; padding: 9px 12px; background: var(--bg); color: var(--text); border: 1px solid var(--border); font-size: 0.85rem; }
-
-    .avatar { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; border: 2px solid var(--role-ring); background: var(--surface-2); flex-shrink: 0; cursor: pointer; }
-    .avatar.role-seller { border-radius: 14px; border-color: #22c55e; }
-    .avatar.role-buyer  { border-radius: 50%; border-color: #f59e0b; border-style: dashed; }
-    .avatar.role-viewer { border-radius: 10px; border-color: #c084fc; }
-    .avatar.dev-ring { border-radius: 50%; border-color: var(--danger); border-style: solid; }
-    .avatar.lg { width: 62px; height: 62px; }
-
-    .prod-thumb {
-      width: 48px;
-      height: 48px;
-      border-radius: 10px;
-      object-fit: cover;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      flex-shrink: 0;
+    /* Single Classic Header + Tab Bar */
+    .wa-topbar {
+      position: sticky; top: 0; z-index: 40; backdrop-filter: blur(16px);
+      background: color-mix(in srgb, var(--surface) 94%, transparent);
+      border-bottom: 1px solid var(--border);
     }
-    .prod-upload-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .wa-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; }
+    .wa-brand { display: flex; align-items: center; gap: 10px; min-width: 0; cursor: pointer; }
+    .wa-brand img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; border: 2px solid var(--role-accent); flex-shrink: 0; }
+    .wa-brand h1 { font-size: 1.03rem; font-weight: 800; line-height: 1.15; }
+    .wa-brand small { font-size: 0.72rem; color: var(--muted); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .wa-header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .icon-circle { position: relative; width: 36px; height: 36px; border-radius: 50%; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); font-size: 0.92rem; }
+    .badge-dot { position: absolute; top: -3px; right: -3px; min-width: 17px; height: 17px; border-radius: 999px; background: var(--danger); color: #fff; font-size: 0.64rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; padding: 0 4px; }
+    #install-btn { display: none; background: var(--dev); color: #082f49; padding: 6px 10px; font-size: 0.76rem; border-radius: 999px; }
 
-    .profile-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; background: var(--surface); border: 2px solid var(--role-accent); border-radius: 16px; padding: 12px 14px; margin-bottom: 12px; box-shadow: var(--shadow); }
-    .social-metrics { display: inline-flex; gap: 10px; flex-wrap: wrap; font-size: 0.75rem; color: var(--muted); margin-top: 3px; }
+    .wa-tabs { display: flex; gap: 2px; padding: 0 8px; overflow-x: auto; scrollbar-width: none; }
+    .wa-tabs::-webkit-scrollbar { display: none; }
+    .wa-tab { flex: 1; min-width: 68px; background: transparent; color: var(--muted); border-radius: 0; padding: 10px 8px; font-size: 0.8rem; border-bottom: 3px solid transparent; white-space: nowrap; }
+    .wa-tab.active { color: var(--role-accent); border-bottom-color: var(--role-accent); }
+    .wa-tab.locked { opacity: 0.42; }
 
-    .home-dev-card { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: linear-gradient(135deg, rgba(239, 68, 68, 0.14), rgba(56, 189, 248, 0.08)); border: 1px solid rgba(239, 68, 68, 0.35); border-radius: 16px; padding: 14px; margin-top: 14px; font-size: 0.84rem; }
-
-    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
-    .stat-card { background: var(--surface); border-radius: 14px; padding: 12px 14px; border: 1px solid var(--border); box-shadow: var(--shadow); }
-    .stat-label { font-size: 0.75rem; color: var(--muted); }
-    .stat-value { font-size: 1.12rem; font-weight: 800; margin-top: 2px; color: var(--accent); }
-    .stat-value.warn { color: var(--warn); }
-    .stat-value.neutral { color: var(--text); }
-
-    .tabs { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; background: var(--surface); padding: 5px; border-radius: 14px; border: 1px solid var(--border); margin-bottom: 12px; overflow-x: auto; }
-    .tab-btn { background: transparent; color: var(--muted); padding: 8px 5px; font-size: 0.76rem; white-space: nowrap; }
-    .tab-btn.active { background: var(--surface-2); color: var(--text); border-color: var(--role-accent); }
-    .tab-btn.locked-role { opacity: 0.48; }
-    .tab-panel { display: none; }
+    .tab-panel { display: none; padding: 12px; animation: fadeUp 0.14s ease; }
     .tab-panel.active { display: block; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    .card { background: var(--surface); border-radius: 16px; padding: 15px; margin-bottom: 12px; border: 1px solid var(--border); box-shadow: var(--shadow); }
+    /* Drawer */
+    #drawer-backdrop { position: fixed; inset: 0; background: rgba(2,6,23,0.65); z-index: 9500; opacity: 0; visibility: hidden; transition: opacity 0.2s; }
+    #drawer-backdrop.open { opacity: 1; visibility: visible; }
+    #menu-drawer { position: fixed; top: 0; left: 0; bottom: 0; width: 286px; max-width: 86vw; background: var(--surface); border-right: 1px solid var(--border); z-index: 9600; padding: 16px; display: flex; flex-direction: column; gap: 6px; transform: translateX(-100%); transition: transform 0.22s ease; overflow-y: auto; }
+    #menu-drawer.open { transform: translateX(0); }
+    .drawer-item { width: 100%; justify-content: space-between; padding: 10px 12px; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); font-size: 0.84rem; }
+
+    /* KPI Strip */
+    .kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 10px; }
+    @media (max-width: 560px) { .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 10px 11px; }
+    .kpi small { font-size: 0.69rem; color: var(--muted); display: block; }
+    .kpi strong { font-size: 0.94rem; font-weight: 800; color: var(--accent); margin-top: 2px; display: block; }
+    .kpi strong.warn { color: var(--warn); }
+    .kpi strong.neutral { color: var(--text); }
+
+    /* Chat List Rows */
+    .wa-row { display: flex; align-items: center; gap: 12px; padding: 11px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; cursor: pointer; transition: background 0.12s; }
+    .wa-row:hover { background: var(--surface-2); }
+    .wa-row-body { flex: 1; min-width: 0; }
+    .wa-row-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .wa-row-title { font-weight: 800; font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .wa-row-sub { font-size: 0.78rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+
+    .avatar { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 2px solid var(--role-accent); background: var(--surface-2); flex-shrink: 0; }
+    .avatar.buyer { border-style: dashed; border-color: var(--warn); }
+    .avatar.viewer { border-color: #c084fc; }
+    .avatar.lg { width: 68px; height: 68px; }
+    .dev-photo { width: 72px; height: 72px; border-radius: 20px; object-fit: cover; border: 2px solid var(--dev); flex-shrink: 0; }
+
+    .prod-thumb { width: 54px; height: 54px; border-radius: 13px; object-fit: cover; border: 1px solid var(--border); background: var(--surface-2); flex-shrink: 0; }
+    .prod-upload-row { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 14px; background: var(--surface-2); border: 1px dashed var(--border); }
+
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 14px; margin-bottom: 10px; box-shadow: var(--shadow); }
     .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
-    .card h3 { font-size: 0.98rem; }
     .form-grid { display: grid; gap: 10px; }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    label { display: block; font-size: 0.77rem; color: var(--muted); margin-bottom: 4px; }
-    input, select, textarea { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.92rem; }
+    @media (max-width: 520px) { .form-row { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 0.75rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+    input, select, textarea { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.9rem; outline: none; }
+    input:focus, select:focus, textarea:focus { border-color: var(--role-accent); }
 
-    .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
-    .chip { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 7px 11px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .chip { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); padding: 6px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
     .chip.active { background: var(--accent); color: var(--accent-dark); border-color: var(--accent); }
-    .chip.mtn.active { background: var(--mtn); color: #1c1917; border-color: var(--mtn); }
-    .chip.airtel.active { background: var(--airtel); color: #fff; border-color: var(--airtel); }
-    .toggle-row { display: flex; align-items: center; justify-content: space-between; background: var(--bg); border: 1px solid var(--border); padding: 10px 12px; border-radius: 12px; font-size: 0.86rem; }
-    .toggle-row input[type="checkbox"] { width: auto; transform: scale(1.2); accent-color: var(--warn); }
+    .chip.mtn.active { background: var(--mtn); color: #1c1917; }
+    .chip.airtel.active { background: var(--airtel); color: #fff; }
 
     .list { display: grid; gap: 8px; }
-    .list-item { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .meta { font-size: 0.77rem; color: var(--muted); display: block; margin-top: 2px; }
-    .badge { display: inline-flex; align-items: center; font-size: 0.69rem; padding: 2px 8px; border-radius: 999px; font-weight: 700; margin-left: 4px; }
-    .badge.dev { background: rgba(56,189,248,0.2); color: var(--dev); }
-    .badge.red-tick { background: rgba(239, 68, 68, 0.22); color: #ff6b6b; border: 1px solid rgba(239, 68, 68, 0.45); }
-    .badge.role-seller { background: rgba(34,197,94,0.2); color: #4ade80; }
-    .badge.role-buyer  { background: rgba(245,158,11,0.22); color: #fbbf24; }
-    .badge.role-viewer { background: rgba(168,85,247,0.22); color: #d8b4fe; }
+    .list-item { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
     .actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-    .empty { text-align: center; color: var(--muted); padding: 16px 0; font-size: 0.86rem; }
+    .meta { font-size: 0.75rem; color: var(--muted); display: block; margin-top: 2px; }
+    .pill-role { font-size: 0.68rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; text-transform: uppercase; }
+    .pill-role.seller { background: rgba(34,197,94,0.18); color: #4ade80; }
+    .pill-role.buyer { background: rgba(245,158,11,0.2); color: #fbbf24; }
+    .pill-role.viewer { background: rgba(168,85,247,0.2); color: #d8b4fe; }
+    .unread-pill { background: var(--accent); color: var(--accent-dark); border-radius: 999px; font-size: 0.68rem; font-weight: 800; padding: 2px 7px; }
+    .empty { text-align: center; color: var(--muted); padding: 18px 0; font-size: 0.85rem; }
 
-    .order-banner-footer { margin-top: 12px; padding: 12px 14px; border-radius: 12px; text-align: center; font-weight: 800; font-size: 0.9rem; background: rgba(34, 197, 94, 0.14); border: 1px solid rgba(34, 197, 94, 0.35); }
+    /* Composer & Bubbles */
+    .wa-composer { display: flex; gap: 7px; align-items: flex-end; background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 7px 10px; }
+    .wa-composer textarea { border: none; background: transparent; padding: 6px 8px; resize: none; min-height: 36px; max-height: 110px; }
+    .wa-send { width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--accent-dark); font-size: 1rem; flex-shrink: 0; }
+    .wa-mic.recording { background: var(--danger); color: #fff; animation: pulse 1s infinite; }
+    @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
 
-    .live-tube-stage { position: relative; height: 128px; border-radius: 14px; overflow: hidden; background: var(--bg); border: 1px solid var(--border); margin-bottom: 10px; }
-    .wandering-account { position: absolute; top: 0; left: 0; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px 5px 5px; border-radius: 999px; background: var(--surface); border: 1.5px solid var(--dev); color: var(--text); font-size: 0.74rem; font-weight: 700; will-change: transform; white-space: nowrap; }
-    .wandering-account img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; }
-    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    .wa-bubble { background: var(--bubble-in); border: 1px solid var(--border); border-radius: 4px 16px 16px 16px; padding: 11px 13px; }
+    .wa-bubble.mine { background: var(--bubble-out); border-radius: 16px 4px 16px 16px; }
+    .wa-media { width: 100%; max-height: 300px; object-fit: cover; border-radius: 12px; margin: 8px 0; background: #000; }
 
-    .stories-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 8px; }
-    .story-card { min-width: 112px; height: 144px; border-radius: 14px; padding: 9px; position: relative; display: flex; flex-direction: column; justify-content: space-between; color: #fff; border: 2px solid var(--fb-blue); cursor: pointer; flex-shrink: 0; overflow: hidden; background: linear-gradient(160deg, #1877f2, #0b1120); }
-    .story-card.add-story { background: var(--surface-2); color: var(--text); border-style: dashed; border-color: var(--border); align-items: center; justify-content: center; }
-    .story-pill { font-size: 0.62rem; font-weight: 800; padding: 2px 6px; border-radius: 999px; background: rgba(15,23,42,0.72); align-self: flex-start; }
-    .story-card span.st-text { font-size: 0.76rem; font-weight: 700; }
+    /* TRUE FULL-SCREEN 1-ON-1 INBOX (#dm-screen) */
+    #dm-screen {
+      position: fixed; inset: 0; z-index: 9850; background: var(--bg);
+      display: none; flex-direction: column;
+    }
+    #dm-screen.open { display: flex; }
+    .dm-header {
+      display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+      background: var(--surface); border-bottom: 1px solid var(--border); flex-shrink: 0;
+    }
+    .dm-thread {
+      flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 8px;
+      background: radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 55%), var(--bg);
+    }
+    .dm-bubble {
+      max-width: 82%; padding: 9px 12px; border-radius: 4px 16px 16px 16px;
+      background: var(--bubble-in); border: 1px solid var(--border); font-size: 0.9rem; line-height: 1.42; align-self: flex-start;
+    }
+    .dm-bubble.mine { background: var(--bubble-out); border-radius: 16px 4px 16px 16px; align-self: flex-end; }
+    .dm-bubble img, .dm-bubble video { width: 100%; max-height: 260px; object-fit: cover; border-radius: 11px; margin-bottom: 6px; background: #000; }
+    .dm-bubble audio { width: 220px; max-width: 100%; height: 34px; margin-bottom: 4px; }
+    .dm-time { display: block; font-size: 0.67rem; color: var(--muted); margin-top: 3px; text-align: right; }
+    .dm-footer {
+      background: var(--surface); border-top: 1px solid var(--border); padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); flex-shrink: 0;
+    }
+    .quick-replies { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-bottom: 8px; }
+    .quick-replies::-webkit-scrollbar { display: none; }
+    .dm-draft-bar { display: none; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; margin-bottom: 8px; border-radius: 12px; background: var(--surface-2); font-size: 0.8rem; }
+    .dm-draft-bar.show { display: flex; }
 
-    .fb-composer { display: flex; gap: 10px; align-items: flex-start; }
-    .fb-composer-input { flex: 1; display: grid; gap: 8px; }
-    .attach-bar { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-    .attach-preview { border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: var(--bg); padding: 8px; display: none; gap: 8px; align-items: center; }
-    .attach-preview.show { display: flex; }
-    .fb-feed { display: grid; gap: 10px; }
-    .fb-post { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px; box-shadow: var(--shadow); }
-    .fb-post-head { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
-    .fb-post-body { font-size: 0.92rem; line-height: 1.48; margin-bottom: 10px; white-space: pre-wrap; }
-    .fb-media-img, .fb-media-video { width: 100%; max-height: 340px; object-fit: cover; border-radius: 12px; margin-bottom: 10px; border: 1px solid var(--border); background: #000; }
-    .fb-stats { display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--muted); padding-bottom: 6px; border-bottom: 1px solid var(--border); margin-bottom: 6px; }
-    .fb-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
-    .fb-action-btn { background: transparent; color: var(--muted); padding: 7px 3px; font-size: 0.75rem; }
-    .fb-action-btn.saved { background: var(--surface-2); color: var(--accent); }
-    .fb-comment { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 7px 10px; font-size: 0.8rem; }
+    /* FULL-SCREEN ACCOUNT / SHOP VIEW */
+    #fullscreen-account { position: fixed; inset: 0; z-index: 9700; background: var(--bg); display: none; flex-direction: column; overflow-y: auto; }
+    #fullscreen-account.open { display: flex; }
+    .fs-top { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: var(--surface); border-bottom: 1px solid var(--border); }
+    .fs-body { max-width: 780px; width: 100%; margin: 0 auto; padding: 14px; display: grid; gap: 12px; }
+    .product-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (max-width: 520px) { .product-grid { grid-template-columns: 1fr; } }
+    .shop-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 11px; display: grid; gap: 8px; }
+    .shop-card img { width: 100%; height: 138px; object-fit: cover; border-radius: 12px; background: var(--surface-2); }
+    .comment-box { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: grid; gap: 6px; }
+    .comment-item { font-size: 0.78rem; padding: 5px 8px; border-radius: 9px; background: var(--surface-2); }
 
-    .group-room-box { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-top: 10px; }
-    .group-msgs { max-height: 200px; overflow-y: auto; display: grid; gap: 6px; margin: 10px 0; }
-    .group-msg { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 0.82rem; }
-    .share-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
-
-    #pop-banner { position: fixed; top: 14px; right: 14px; max-width: 340px; z-index: 10050; background: var(--surface); border: 1.5px solid var(--accent); color: var(--text); border-radius: 14px; padding: 11px 14px; box-shadow: var(--shadow); display: none; gap: 8px; align-items: center; cursor: pointer; }
+    /* Pop Alert, Undo & Toast */
+    #pop-banner { position: fixed; top: 14px; right: 14px; max-width: 330px; z-index: 10050; background: var(--surface); border: 1.5px solid var(--accent); border-radius: 14px; padding: 10px 13px; box-shadow: var(--shadow); display: none; gap: 8px; align-items: center; cursor: pointer; }
     #pop-banner.show { display: flex; }
-
-    #undo-bar { position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%) translateY(150%); background: var(--surface); border: 1px solid var(--warn); padding: 10px 14px; border-radius: 14px; display: flex; gap: 10px; z-index: 9000; transition: transform 0.25s ease; }
+    #undo-bar { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%) translateY(160%); background: var(--surface); border: 1px solid var(--warn); padding: 10px 14px; border-radius: 14px; display: flex; gap: 10px; align-items: center; z-index: 9800; transition: transform 0.22s ease; box-shadow: var(--shadow); }
     #undo-bar.show { transform: translateX(-50%) translateY(0); }
-    #toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--accent); color: var(--accent-dark); padding: 9px 18px; border-radius: 999px; font-weight: 800; font-size: 0.85rem; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 10000; white-space: nowrap; }
+    #toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--accent); color: var(--accent-dark); padding: 9px 18px; border-radius: 999px; font-weight: 800; font-size: 0.84rem; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 10000; white-space: nowrap; }
     #toast.show { opacity: 1; }
 
-    .taliq-footer { margin: 22px auto 10px; max-width: 760px; padding: 16px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border); text-align: center; }
-    .footer-links { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
-
-    dialog { margin: auto; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 16px; padding: 18px; max-width: 520px; width: 93%; box-shadow: var(--shadow); max-height: 90vh; overflow-y: auto; }
-    dialog::backdrop { background: rgba(2, 6, 23, 0.76); }
-    video.scanner-video { width: 100%; border-radius: 10px; background: #000; margin: 10px 0; }
-
-    @media print {
-      body > *:not(#print-sales-dialog) { display: none !important; }
-      #print-sales-dialog { display: block !important; position: static; border: none; box-shadow: none; }
-    }
+    dialog { margin: auto; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 20px; padding: 18px; max-width: 520px; width: 93%; box-shadow: var(--shadow); max-height: 90vh; overflow-y: auto; }
+    dialog::backdrop { background: rgba(2,6,23,0.78); backdrop-filter: blur(3px); }
+    video.scanner-video { width: 100%; border-radius: 12px; background: #000; margin: 10px 0; }
   </style>
 </head>
 <body class="role-seller">
+  <!-- Intro -->
   <div id="intro-screen">
-    <img src="./logo.png" alt="QuickDuka Logo" class="intro-logo" />
-    <h1 class="intro-title">QuickDuka</h1>
-    <p class="intro-subtitle">Clean POS, orders, Cash on Door & Online Pay, Live Tube, group rooms & alerts by Taliq-tech</p>
+    <img src="./logo.png" alt="QuickDuka" class="intro-logo" />
+    <h1 style="font-size:2rem;font-weight:900;letter-spacing:-0.03em;">QuickDuka</h1>
+    <p style="color:#cbd5e1;margin:8px 0 22px;max-width:340px;">Full-screen WhatsApp inbox with voice notes, product comments, MoMo, Cash & Madeni.</p>
     <button class="btn-primary pill" id="enter-app-btn">Open QuickDuka</button>
   </div>
 
+  <!-- Live Pop Alert -->
   <div id="pop-banner" role="status" aria-live="polite">
     <span>🔔</span>
-    <div><strong id="pop-banner-title">New Activity</strong><span class="meta" id="pop-banner-body"></span></div>
+    <div><strong id="pop-title">Alert</strong><span class="meta" id="pop-body"></span></div>
   </div>
 
+  <!-- Drawer -->
   <div id="drawer-backdrop"></div>
-  <aside id="menu-drawer" aria-label="App Menu">
+  <aside id="menu-drawer">
     <div class="card-head" style="border-bottom:1px solid var(--border);padding-bottom:10px;">
-      <div style="display:flex;align-items:center;gap:8px;"><img src="./logo.png" style="width:30px;height:30px;border-radius:8px;object-fit:cover;" alt="QuickDuka" /><strong>QuickDuka Menu</strong></div>
+      <strong>QuickDuka Menu</strong>
       <button class="btn-secondary" id="close-menu-btn" type="button">✕</button>
     </div>
-
-    <div class="drawer-section-title">Pages</div>
-    <button class="drawer-item" data-nav-tab="sell-tab" type="button"><span>Sale Counter</span><span>›</span></button>
-    <button class="drawer-item" data-nav-tab="order-tab" type="button"><span>Order Products</span><span>›</span></button>
-    <button class="drawer-item" data-nav-tab="products-tab" type="button"><span>Stock / Inventory</span><span>›</span></button>
-    <button class="drawer-item" data-nav-tab="madeni-tab" type="button"><span>Madeni (Credit)</span><span>›</span></button>
-    <button class="drawer-item" data-nav-tab="hub-tab" type="button"><span>Live Tube</span><span>›</span></button>
-    <button class="drawer-item" data-nav-tab="users-tab" type="button"><span>Community</span><span>›</span></button>
-    <button class="drawer-item" data-nav-tab="tools-tab" type="button"><span>Backup & PIN</span><span>›</span></button>
-
-    <div class="drawer-section-title">Social & Alerts</div>
-    <button class="drawer-item" id="drawer-notif-btn" type="button"><span>Notifications</span><span class="notif-count" id="drawer-notif-count">0</span></button>
-    <button class="drawer-item" id="drawer-saved-btn" type="button"><span>Saved Posts</span><span id="drawer-saved-count">0</span></button>
-    <button class="drawer-item" id="drawer-groups-btn" type="button"><span>Group Chat Rooms</span><span>👥</span></button>
-
-    <div class="drawer-section-title">Account & Developer</div>
-    <button class="drawer-item" id="drawer-new-account-btn" type="button"><span>+ Create Account</span><span>›</span></button>
-    <button class="drawer-item" id="drawer-profile-btn" type="button"><span>Edit Profile</span><span>›</span></button>
-    <button class="drawer-item" id="drawer-dev-hub-btn" type="button"><span>Developer: Taliq-tech</span><span class="badge red-tick">🔴✓</span></button>
+    <button class="drawer-item" id="drawer-switch-account-btn" type="button"><span>Switch / Add Account</span><span>›</span></button>
+    <button class="drawer-item" id="drawer-edit-account-btn" type="button"><span>Edit My Account</span><span>›</span></button>
+    <button class="drawer-item" id="drawer-groups-btn" type="button"><span>Group Rooms</span><span>👥</span></button>
+    <button class="drawer-item" id="drawer-backup-btn" type="button"><span>Backup & Profit PIN</span><span>🔐</span></button>
+    <button class="drawer-item" id="drawer-about-dev-btn" type="button"><span>About Developer</span><span>ⓘ</span></button>
     <button class="drawer-item" id="theme-toggle-btn" type="button"><span>Theme</span><strong id="theme-label">Dark</strong></button>
-    <button class="drawer-item" id="drawer-sound-btn" type="button"><span>Sound</span><strong id="drawer-sound-label">ON</strong></button>
-    <button class="drawer-item" id="drawer-clear-cache-btn" type="button"><span>Refresh Cache</span><span>⟳</span></button>
+    <button class="drawer-item" id="drawer-refresh-btn" type="button"><span>Refresh Cache</span><span>⟳</span></button>
   </aside>
 
   <main id="app">
-    <header>
-      <div class="brand">
-        <button class="menu-btn" id="open-menu-btn" type="button" aria-label="Open menu">☰</button>
-        <img src="./logo.png" alt="QuickDuka" />
-        <div>
-          <h2>QuickDuka</h2>
-          <small style="color:var(--muted);">Taliq-tech · UGX</small>
+    <!-- Single Header + Single Tab Strip -->
+    <div class="wa-topbar">
+      <header class="wa-header">
+        <div class="wa-brand" onclick="if(currentUser)openFullScreenAccount(currentUser.id)">
+          <img id="top-avatar" src="./logo.png" alt="Me" />
+          <div style="min-width:0;">
+            <h1 id="top-title">QuickDuka</h1>
+            <small id="top-sub">Tap to open account</small>
+          </div>
         </div>
-      </div>
-      <div class="header-actions">
-        <button id="install-btn">Install</button>
-        <button class="btn-secondary" id="header-notif-btn" type="button">🔔 <span class="notif-count" id="header-notif-count">0</span></button>
-        <button class="btn-secondary" id="header-saved-btn" type="button">💾 <span id="header-saved-count">0</span></button>
-        <button class="btn-secondary" id="sound-toggle-btn">Sound: ON</button>
-        <button class="btn-whatsapp" id="share-report-btn">WhatsApp</button>
-      </div>
-    </header>
+        <div class="wa-header-actions">
+          <button id="install-btn" type="button">Install</button>
+          <button class="icon-circle" id="notif-btn" type="button" title="Alerts">🔔<span class="badge-dot" id="notif-count">0</span></button>
+          <button class="icon-circle" id="menu-btn" type="button" title="Menu">⋮</button>
+        </div>
+      </header>
 
-    <div class="live-links-bar" aria-label="Live page links">
-      <button class="live-link-chip active" data-nav-tab="sell-tab" type="button">Sale</button>
-      <button class="live-link-chip" data-nav-tab="order-tab" type="button">Order</button>
-      <button class="live-link-chip" data-nav-tab="products-tab" type="button">Stock</button>
-      <button class="live-link-chip" data-nav-tab="madeni-tab" type="button">Madeni</button>
-      <button class="live-link-chip" data-nav-tab="hub-tab" type="button">Live Tube</button>
-      <button class="live-link-chip" data-nav-tab="users-tab" type="button">Community</button>
-      <button class="live-link-chip" id="live-link-groups" type="button">Group Rooms</button>
-      <button class="live-link-chip" data-nav-tab="tools-tab" type="button">Backup</button>
+      <nav class="wa-tabs" role="tablist">
+        <button class="wa-tab active" data-tab="chats-tab" type="button">Chats</button>
+        <button class="wa-tab" data-tab="stock-tab" type="button">Stock</button>
+        <button class="wa-tab" data-tab="sale-tab" type="button">Sale</button>
+        <button class="wa-tab" data-tab="madeni-tab" type="button">Madeni</button>
+        <button class="wa-tab" data-tab="orders-tab" type="button">Orders</button>
+      </nav>
     </div>
 
-    <section id="auth-card" class="card">
-      <div class="card-head"><h3 id="auth-card-title">Create Account</h3><span class="badge dev" id="user-id-badge">ID: New</span></div>
-      <p class="meta" style="margin-bottom:10px;"><strong>Seller</strong> (emerald square · sells & adds stock · red tick at 1,000k following), <strong>Buyer</strong> (amber dashed circle), <strong>Viewer</strong> (violet rounded).</p>
-      <form id="profile-form" class="form-grid">
-        <div style="display:flex;align-items:center;gap:12px;">
-          <img id="p-avatar-preview" class="avatar lg" src="./logo.png" alt="Avatar preview" />
-          <div style="flex:1;"><label for="p-avatar-file">Profile Picture</label><input id="p-avatar-file" type="file" accept="image/*" /></div>
-        </div>
-        <div class="form-row">
-          <div><label for="p-name">Full Name / Shop Name</label><input id="p-name" placeholder="e.g. QuickDuka Kyazanga" required /></div>
-          <div><label for="p-role">Account Role</label><select id="p-role"><option value="seller">Seller (Duka · Emerald)</option><option value="buyer">Buyer (Amber)</option><option value="viewer">Viewer (Violet)</option></select></div>
-        </div>
-        <div class="form-row">
-          <div><label for="p-phone">Phone</label><input id="p-phone" type="tel" placeholder="25677..." required /></div>
-          <div><label for="p-email">Email (for Order Links)</label><input id="p-email" type="email" placeholder="shop@example.com" /></div>
-        </div>
-        <div class="form-row">
-          <div><label for="p-subaccount">Sub-Account Ref</label><input id="p-subaccount" placeholder="e.g. SUB-MOMO-01" required /></div>
-          <div><label for="p-region">Location</label><input id="p-region" placeholder="e.g. Kyazanga" /></div>
-        </div>
-        <div><label for="p-bio">Short Bio</label><input id="p-bio" placeholder="Wholesale sugar, electronics, buyer..." /></div>
-        <div class="actions">
-          <button class="btn-primary" type="submit" style="flex:1;">Save Account</button>
-          <button class="btn-secondary" type="button" id="cancel-auth-btn" style="display:none;">Cancel</button>
-        </div>
-      </form>
+    <!-- Account Setup / Edit -->
+    <section id="auth-card" class="tab-panel active">
+      <div class="card">
+        <div class="card-head"><h3 id="auth-title">Create Account</h3><span class="pill-role seller" id="auth-pill">Local</span></div>
+        <form id="profile-form" class="form-grid">
+          <div class="prod-upload-row">
+            <img id="p-avatar-preview" class="avatar lg" src="./logo.png" alt="Avatar" />
+            <div style="flex:1;"><label for="p-avatar-file">Account Photo</label><input id="p-avatar-file" type="file" accept="image/*" /></div>
+          </div>
+          <div class="form-row">
+            <div><label for="p-name">Name / Shop Name</label><input id="p-name" placeholder="e.g. Kyazanga Duka" required /></div>
+            <div><label for="p-role">Account Type</label><select id="p-role"><option value="seller">Seller (Shop & Stock)</option><option value="buyer">Buyer (Orders & Pay)</option><option value="viewer">Viewer</option></select></div>
+          </div>
+          <div class="form-row">
+            <div><label for="p-phone">Phone (256...)</label><input id="p-phone" type="tel" placeholder="25677..." required /></div>
+            <div><label for="p-email">Email (Receipts)</label><input id="p-email" type="email" placeholder="name@example.com" /></div>
+          </div>
+          <div class="form-row">
+            <div><label for="p-region">Area / Address</label><input id="p-region" placeholder="Kyazanga Town" /></div>
+            <div><label for="p-bio">About / Bio</label><input id="p-bio" placeholder="Wholesale sugar, electronics..." /></div>
+          </div>
+          <div class="actions">
+            <button class="btn-primary" type="submit" style="flex:1;">Save Account</button>
+            <button class="btn-secondary" type="button" id="cancel-auth-btn" style="display:none;">Cancel</button>
+          </div>
+        </form>
+      </div>
     </section>
 
-    <div id="main-app" style="display:none;">
-      <div class="profile-bar">
-        <div style="display:flex;align-items:center;gap:10px;">
-          <img id="active-user-avatar" class="avatar" src="./logo.png" alt="User avatar" onclick="if(currentUser)openAccountProfile(currentUser.id)" />
-          <div>
-            <strong id="active-user-title">User</strong>
-            <span class="meta" id="active-user-meta"></span>
-            <div class="social-metrics" id="active-user-social"></div>
-          </div>
-        </div>
-        <div class="actions">
-          <select id="account-switcher" style="width:auto;padding:7px 10px;font-size:0.82rem;"></select>
-          <button class="btn-primary" id="new-account-btn" type="button" style="padding:7px 11px;font-size:0.82rem;">+ Add</button>
-          <button class="btn-secondary" id="edit-profile-btn" type="button">Edit</button>
-        </div>
-      </div>
-
-      <section class="stats-grid">
-        <div class="stat-card"><div class="stat-label">Today's Paid Sales</div><div class="stat-value" id="stat-paid">UGX 0</div></div>
-        <div class="stat-card"><div class="stat-label">Unpaid Madeni</div><div class="stat-value warn" id="stat-credit">UGX 0</div></div>
-        <div class="stat-card"><div class="stat-label">MoMo (MTN + Airtel)</div><div class="stat-value neutral" id="stat-momo">UGX 0</div></div>
-        <div class="stat-card"><div class="stat-label">Est. Profit</div><div class="stat-value neutral" id="stat-profit">••••</div></div>
-      </section>
-
-      <nav class="tabs">
-        <button class="tab-btn active" data-tab="sell-tab">Sale</button>
-        <button class="tab-btn" data-tab="order-tab">Order</button>
-        <button class="tab-btn" data-tab="products-tab">Stock</button>
-        <button class="tab-btn" data-tab="madeni-tab">Madeni</button>
-        <button class="tab-btn" data-tab="hub-tab">Live Tube</button>
-        <button class="tab-btn" data-tab="users-tab">Community</button>
-        <button class="tab-btn" data-tab="tools-tab">Backup</button>
-      </nav>
-
-      <!-- TAB 1: SALE -->
-      <section id="sell-tab" class="tab-panel active">
-        <div id="seller-sale-gate" class="card" style="display:none;">
-          <h3>Seller / Developer Access Required</h3>
-          <p class="meta" style="margin:6px 0 10px;">Only <strong>Seller</strong> and <strong>Developer</strong> accounts can sell products or manage stock. Buyers and Viewers can place orders or browse Live Tube.</p>
-          <button type="button" class="btn-primary" onclick="switchTab('order-tab')">Go to Order Page</button>
-        </div>
-
-        <div id="seller-sale-panel">
-          <div class="card">
-            <div class="card-head"><h3>Quick Sale</h3><button class="btn-secondary" id="scan-btn" type="button">Scan Code</button></div>
-            <form id="sale-form" class="form-grid">
-              <div><label for="sale-product">Product</label><select id="sale-product" required></select></div>
-              <div>
-                <label>Payment</label>
-                <div class="chips" id="pay-chips" style="margin-bottom:0;">
-                  <button type="button" class="chip active" data-pay="Cash">Cash</button>
-                  <button type="button" class="chip mtn" data-pay="MTN_MOMO">MTN MoMo</button>
-                  <button type="button" class="chip airtel" data-pay="AIRTEL_MONEY">Airtel Money</button>
-                </div>
-              </div>
-              <div class="form-row">
-                <div><label for="sale-qty">Qty</label><input type="number" id="sale-qty" min="1" value="1" required /></div>
-                <div><label for="sale-total">Total (UGX)</label><input type="text" id="sale-total" readonly value="UGX 0" /></div>
-              </div>
-              <div id="momo-checkout-box" style="display:none;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:12px;" class="form-grid">
-                <label for="momo-phone">Payer Phone (256...)</label>
-                <input id="momo-phone" type="tel" placeholder="25677..." />
-                <span class="meta" id="momo-status">Enter phone to record MoMo prompt.</span>
-              </div>
-              <label class="toggle-row"><span>Record as Madeni (Credit)</span><input type="checkbox" id="sale-credit" /></label>
-              <div id="credit-fields" style="display:none;"><label for="customer-name">Customer</label><input type="text" id="customer-name" placeholder="e.g. Musa - 077..." /></div>
-              <button type="submit" class="btn-primary">Complete Sale</button>
-            </form>
-          </div>
-          <div class="card">
-            <div class="card-head">
-              <h3>Recent Sales</h3>
-              <div class="actions">
-                <button class="btn-primary" id="print-sales-btn" type="button" style="padding:7px 11px;font-size:0.8rem;">🖨️ Print</button>
-                <button class="btn-secondary" id="clear-sales-btn" type="button">Reset</button>
-              </div>
-            </div>
-            <div id="sales-list" class="list"></div>
-          </div>
+    <div id="main-workspace" style="display:none;">
+      <!-- KPI Strip -->
+      <section class="tab-panel active" id="kpi-host" style="padding-bottom:0;">
+        <div class="kpi-strip">
+          <div class="kpi"><small>Today Paid</small><strong id="kpi-paid">UGX 0</strong></div>
+          <div class="kpi"><small>Madeni</small><strong class="warn" id="kpi-credit">UGX 0</strong></div>
+          <div class="kpi"><small>MoMo</small><strong class="neutral" id="kpi-momo">UGX 0</strong></div>
+          <div class="kpi"><small>Est. Profit</small><strong class="neutral" id="kpi-profit">••••</strong></div>
         </div>
       </section>
 
-      <!-- TAB 2: ORDER -->
-      <section id="order-tab" class="tab-panel">
-        <div class="card">
-          <div class="card-head"><h3>Order Products</h3><span class="badge role-buyer" id="order-seller-badge">Seller: Taliq-tech</span></div>
-          <div id="order-seller-results" class="chips"></div>
-          <div class="form-row" style="margin-bottom:10px;">
-            <div><label for="order-product-select">Product</label><select id="order-product-select"></select></div>
-            <div><label for="order-qty">Qty</label><div class="actions"><input type="number" id="order-qty" min="1" value="1" style="flex:1;" /><button type="button" class="btn-secondary" id="add-to-order-btn">+ Add</button></div></div>
-          </div>
-          <div id="order-cart-list" class="list" style="margin-bottom:10px;"></div>
-
-          <form id="place-order-form" class="form-grid">
-            <div class="form-row">
-              <div><label for="order-buyer-email">Buyer Email</label><input id="order-buyer-email" type="email" placeholder="buyer@example.com" required /></div>
-              <div><label for="order-seller-email">Seller Email</label><input id="order-seller-email" type="email" placeholder="seller@example.com" required /></div>
-            </div>
-            <div class="form-row">
-              <div><label for="order-delivery-phone">Delivery Phone</label><input id="order-delivery-phone" type="tel" placeholder="25677..." required /></div>
-              <div><label for="order-delivery-address">Delivery Address</label><input id="order-delivery-address" placeholder="e.g. Kyazanga Town" required /></div>
-            </div>
-            <div>
-              <label>Order Payment Option</label>
-              <div class="chips" id="order-pay-chips" style="margin-bottom:0;">
-                <button type="button" class="chip active" data-opay="ONLINE_PAY">💳 Online Pay (MoMo / Link)</button>
-                <button type="button" class="chip" data-opay="CASH_ON_DOOR">🚪 Cash on Door</button>
-              </div>
-            </div>
-            <div class="card-head" style="margin-bottom:0;">
-              <strong>Total: <span id="order-total-text" style="color:var(--accent);">UGX 0</span></strong>
-              <button type="submit" class="btn-primary">Place Order</button>
-            </div>
-          </form>
-
-          <div class="actions" style="margin-top:10px;" id="order-email-links"></div>
-          <div class="order-banner-footer">Quick Duka Online order — fast delivery & active seller/buyer links</div>
+      <!-- TAB 1: CHATS & ACCOUNTS -->
+      <section id="chats-tab" class="tab-panel active">
+        <div class="chips" style="margin-bottom:10px;">
+          <button class="chip active" id="filter-chats-all" type="button">All</button>
+          <button class="chip" id="filter-chats-sellers" type="button">Sellers</button>
+          <button class="chip" id="filter-chats-buyers" type="button">Buyers</button>
+          <button class="chip" id="filter-chats-viewers" type="button">Viewers</button>
+          <button class="chip" id="open-groups-chip" type="button">Groups</button>
         </div>
-        <div class="card"><h3>Placed Orders</h3><div id="orders-history-list" class="list"></div></div>
+
+        <div id="accounts-list" class="list" style="margin-bottom:12px;"></div>
+
+        <form id="feed-form" class="wa-composer" style="margin-bottom:10px;">
+          <label class="btn-secondary" style="margin:0;cursor:pointer;border-radius:50%;width:38px;height:38px;padding:0;" title="Photo/Video">
+            📎<input type="file" id="feed-media-file" accept="image/*,video/*" style="display:none;" />
+          </label>
+          <textarea id="feed-input" rows="1" placeholder="Post a status or product update..."></textarea>
+          <button class="wa-send" type="submit" aria-label="Post">➤</button>
+        </form>
+        <div id="feed-media-note" class="meta" style="display:none;margin-bottom:8px;"></div>
+
+        <div id="feed-list" class="list"></div>
       </section>
 
-      <!-- TAB 3: STOCK -->
-      <section id="products-tab" class="tab-panel">
-        <div id="seller-stock-gate" class="card" style="display:none;">
-          <h3>Seller / Developer Access Required</h3>
-          <p class="meta" style="margin:6px 0 10px;">Only <strong>Seller</strong> and <strong>Developer</strong> accounts can add or edit stock.</p>
-          <button type="button" class="btn-primary" onclick="switchTab('order-tab')">Browse Order Page</button>
+      <!-- TAB 2: STOCK (with product comments for everyone) -->
+      <section id="stock-tab" class="tab-panel">
+        <div id="stock-gate" class="card" style="display:none;">
+          <h3>Browse Seller Products</h3>
+          <p class="meta" style="margin:6px 0 10px;">Switch to a Seller account to add stock, or open any Seller account to comment, add to cart, or pay.</p>
+          <button class="btn-primary" type="button" onclick="switchTab('chats-tab')">Open Accounts</button>
         </div>
-        <div id="seller-stock-panel">
+        <div id="stock-panel">
           <div class="card">
             <h3>Add Product</h3>
             <form id="product-form" class="form-grid">
               <div class="prod-upload-row">
-                <img id="prod-img-preview" class="prod-thumb" src="./logo.png" alt="Product preview" />
-                <div style="flex:1;">
-                  <label for="prod-image-file">Product Photo</label>
-                  <input type="file" id="prod-image-file" accept="image/*" capture="environment" />
-                </div>
+                <img id="prod-img-preview" class="prod-thumb" src="./logo.png" alt="Preview" />
+                <div style="flex:1;"><label for="prod-image-file">Product Photo</label><input type="file" id="prod-image-file" accept="image/*" capture="environment" /></div>
                 <button type="button" class="btn-secondary" id="clear-prod-img-btn" style="display:none;">Clear</button>
               </div>
               <div class="form-row">
-                <div><label for="prod-name">Name</label><input type="text" id="prod-name" placeholder="e.g. Sugar 1kg" required /></div>
-                <div><label for="prod-code">Barcode</label><input type="text" id="prod-code" placeholder="Optional" /></div>
+                <div><label for="prod-name">Name</label><input id="prod-name" placeholder="e.g. Sugar 1kg" required /></div>
+                <div><label for="prod-code">Barcode</label><input id="prod-code" placeholder="Optional" /></div>
               </div>
               <div class="form-row">
                 <div><label for="prod-cost">Cost (UGX)</label><input type="number" id="prod-cost" min="0" value="0" /></div>
@@ -479,572 +381,664 @@
                 <div><label for="prod-stock">Stock Qty</label><input type="number" id="prod-stock" min="0" required /></div>
                 <div><label for="prod-alert">Low Alert</label><input type="number" id="prod-alert" min="1" value="5" /></div>
               </div>
-              <button type="submit" class="btn-primary">Save Product</button>
+              <button class="btn-primary" type="submit">Save Product</button>
             </form>
           </div>
           <div class="card">
-            <div class="card-head"><h3>Inventory</h3><div class="chips" style="margin-bottom:0;"><button class="chip active" id="filter-all" type="button">All</button><button class="chip" id="filter-low" type="button">Low</button></div></div>
+            <div class="card-head"><h3>Inventory</h3><div class="chips" style="margin-bottom:0;"><button class="chip active" id="stock-all" type="button">All</button><button class="chip" id="stock-low" type="button">Low</button></div></div>
             <div id="product-list" class="list"></div>
           </div>
         </div>
       </section>
 
-      <!-- TAB 4: MADENI -->
-      <section id="madeni-tab" class="tab-panel">
-        <div class="card"><h3>Unpaid Madeni</h3><div id="madeni-list" class="list"></div></div>
-      </section>
-
-      <!-- TAB 5: LIVE TUBE -->
-      <section id="hub-tab" class="tab-panel">
+      <!-- TAB 3: SALE -->
+      <section id="sale-tab" class="tab-panel">
         <div class="card">
-          <div class="card-head">
-            <h3>Live Tube</h3>
-            <div class="actions">
-              <button type="button" class="btn-dev" id="open-groups-btn">👥 Group Rooms</button>
-              <button type="button" class="btn-secondary" id="open-status-gen-btn">✨ Status</button>
-            </div>
-          </div>
-          <input id="live-account-lookup" type="search" placeholder="🔎 Find an account..." style="margin-bottom:10px;" />
-          <div id="live-tube-stage" class="live-tube-stage"></div>
-          <div class="card-head" style="margin-bottom:6px;"><strong style="font-size:0.84rem;">Stories</strong><button type="button" class="btn-primary" id="add-story-btn" style="padding:5px 10px;font-size:0.76rem;">+ Story</button></div>
-          <div id="stories-row" class="stories-row"></div>
-        </div>
-
-        <div class="card">
-          <form id="chat-form" class="fb-composer">
-            <img id="composer-avatar" class="avatar" src="./logo.png" alt="Me" onclick="if(currentUser)openAccountProfile(currentUser.id)" />
-            <div class="fb-composer-input">
-              <textarea id="chat-input" rows="2" placeholder="Share a post, photo, voice clip, or video..."></textarea>
-              <div class="attach-bar">
-                <label class="btn-secondary" style="margin:0;cursor:pointer;">📁 Media<input type="file" id="post-local-media" accept="image/*,video/*,audio/*" style="display:none;" /></label>
-                <input id="post-video-url" type="url" placeholder="Video/audio URL" style="flex:1;min-width:120px;padding:7px 10px;font-size:0.82rem;" />
-                <button class="btn-fb" type="submit">Post</button>
+          <div class="card-head"><h3>Quick Sale</h3><button class="btn-secondary" id="scan-btn" type="button">Scan</button></div>
+          <form id="sale-form" class="form-grid">
+            <div><label for="sale-product">Product</label><select id="sale-product" required></select></div>
+            <div>
+              <label>Payment</label>
+              <div class="chips" id="sale-pay-chips" style="margin-bottom:0;">
+                <button type="button" class="chip active" data-pay="Cash">Cash</button>
+                <button type="button" class="chip mtn" data-pay="MTN_MOMO">MTN MoMo</button>
+                <button type="button" class="chip airtel" data-pay="AIRTEL_MONEY">Airtel Money</button>
               </div>
-              <div id="attach-preview" class="attach-preview"><div id="attach-preview-media" style="flex:1;"></div><button type="button" class="btn-danger" id="clear-attach-btn">✕</button></div>
             </div>
+            <div class="form-row">
+              <div><label for="sale-qty">Qty</label><input type="number" id="sale-qty" min="1" value="1" required /></div>
+              <div><label for="sale-total">Total</label><input type="text" id="sale-total" readonly value="UGX 0" /></div>
+            </div>
+            <label class="list-item" style="cursor:pointer;"><span>Record as Madeni (Credit)</span><input type="checkbox" id="sale-credit" style="width:auto;" /></label>
+            <div id="credit-customer-wrap" style="display:none;"><label for="sale-customer">Customer Name & Phone</label><input id="sale-customer" placeholder="e.g. Musa - 077..." /></div>
+            <button class="btn-primary" type="submit">Complete Sale</button>
           </form>
         </div>
-
-        <div id="chat-box" class="fb-feed"></div>
-      </section>
-
-      <!-- TAB 6: COMMUNITY -->
-      <section id="users-tab" class="tab-panel">
         <div class="card">
-          <div class="card-head"><h3>Community Accounts</h3><button class="btn-secondary" id="refresh-users-btn" type="button">Sync</button></div>
-          <input id="user-search-input" type="search" placeholder="🔍 Search accounts..." style="margin-bottom:10px;" />
-          <div class="chips" id="role-filter-chips">
-            <button type="button" class="chip active" data-role="all">All</button>
-            <button type="button" class="chip" data-role="developer">Developer</button>
-            <button type="button" class="chip" data-role="seller">Sellers</button>
-            <button type="button" class="chip" data-role="buyer">Buyers</button>
-            <button type="button" class="chip" data-role="viewer">Viewers</button>
-          </div>
-          <div id="users-list" class="list"></div>
+          <div class="card-head"><h3>Recent Sales</h3><button class="btn-secondary" id="print-sales-btn" type="button">Print</button></div>
+          <div id="sales-list" class="list"></div>
         </div>
       </section>
 
-      <!-- TAB 7: BACKUP -->
-      <section id="tools-tab" class="tab-panel">
+      <!-- TAB 4: MADENI -->
+      <section id="madeni-tab" class="tab-panel">
         <div class="card">
-          <h3>Owner Profit PIN</h3>
-          <div class="form-row" style="margin-top:8px;"><input type="password" id="pin-input" maxlength="4" placeholder="4-digit PIN" /><button class="btn-primary" id="pin-toggle-btn" type="button">Unlock / Set</button></div>
-        </div>
-        <div class="card">
-          <h3>Backup & Restore</h3>
-          <div class="actions" style="margin-top:8px;">
-            <button class="btn-primary" id="export-btn" type="button">Download JSON</button>
-            <label class="btn-secondary" style="margin:0;cursor:pointer;">Restore JSON<input type="file" id="import-file" accept=".json" style="display:none;" /></label>
-          </div>
+          <div class="card-head"><h3>Credit Accounts (Madeni)</h3><span class="pill-role buyer" id="madeni-badge">0 unpaid</span></div>
+          <div id="madeni-list" class="list"></div>
         </div>
       </section>
 
-      <section id="home-dev-slot" class="home-dev-card">
-        <div style="display:flex;align-items:center;gap:10px;">
-          <img src="./logo.png" class="avatar dev-ring" alt="Taliq-tech" onclick="openAccountProfile('DEV-TALIQ-TECH')" />
-          <div>
-            <strong>Taliq-tech (AkramTaliq)</strong> <span class="badge red-tick">🔴✓ VERIFIED DEV</span>
-            <span class="meta">Official developer · Sellers auto-verify at 1,000k following</span>
-          </div>
+      <!-- TAB 5: ORDERS & CART -->
+      <section id="orders-tab" class="tab-panel">
+        <div class="card">
+          <div class="card-head"><h3>Cart</h3><button class="btn-primary" id="checkout-cart-btn" type="button">Checkout Cart</button></div>
+          <div id="cart-list" class="list"></div>
         </div>
-        <div class="actions">
-          <button class="btn-dev" id="home-msg-dev-btn" type="button">Message Dev</button>
-          <a class="btn-secondary btn-link" href="mailto:akramtaliq20@gmail.com?subject=QuickDuka%20Support">Email Dev</a>
+        <div class="card">
+          <h3>Orders</h3>
+          <div id="orders-list" class="list"></div>
+        </div>
+      </section>
+
+      <!-- About Developer -->
+      <section style="padding:0 12px 12px;">
+        <div class="card" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+          <img src="./developer.png" alt="Developer" class="dev-photo" onerror="this.src='./logo.png'" />
+          <div style="flex:1;min-width:190px;">
+            <small style="color:var(--dev);font-weight:800;">ABOUT DEVELOPER</small>
+            <h3 style="margin:2px 0;">Taliq-tech (AkramTaliq)</h3>
+            <span class="meta">akramtaliq20@gmail.com · Uganda</span>
+            <div class="actions" style="margin-top:8px;">
+              <a class="btn-whatsapp btn-link" href="https://wa.me/?text=Hello%20Taliq-tech" target="_blank" rel="noopener">WhatsApp</a>
+              <a class="btn-secondary btn-link" href="mailto:akramtaliq20@gmail.com">Email</a>
+            </div>
+          </div>
         </div>
       </section>
     </div>
   </main>
 
-  <footer class="taliq-footer">
-    <strong>⚡ Taliq-tech</strong> · QuickDuka
-    <div class="footer-links">
-      <a class="btn-whatsapp btn-link" href="https://wa.me/?text=Hello%20Taliq-tech%2C%20I%20am%20using%20QuickDuka." target="_blank" rel="noopener">WhatsApp</a>
-      <a class="btn-secondary btn-link" href="mailto:akramtaliq20@gmail.com">akramtaliq20@gmail.com</a>
-      <a class="btn-secondary btn-link" href="https://akramtaliq20-bot.github.io/QuickDuka/" target="_blank" rel="noopener">Live PWA</a>
+  <!-- TRUE FULL-SCREEN 1-ON-1 INBOX -->
+  <section id="dm-screen" aria-label="Direct Inbox">
+    <div class="dm-header">
+      <button class="btn-secondary" type="button" onclick="closeDM()">←</button>
+      <img id="dm-avatar" class="avatar" style="width:38px;height:38px;" src="./logo.png" alt="" />
+      <div style="flex:1;min-width:0;">
+        <strong id="dm-name" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Chat</strong>
+        <small id="dm-meta" class="meta" style="margin:0;"></small>
+      </div>
     </div>
-  </footer>
 
-  <div id="undo-bar"><span id="undo-text">Sale recorded</span><button class="btn-warn" id="undo-btn" type="button">Undo</button></div>
+    <div id="dm-thread" class="dm-thread"></div>
+
+    <div class="dm-footer">
+      <div class="quick-replies">
+        <button type="button" class="chip" onclick="sendQuickReply('Hey!')">Hey!</button>
+        <button type="button" class="chip" onclick="sendQuickReply('Is this product still in stock?')">In stock?</button>
+        <button type="button" class="chip" onclick="sendQuickReply('Send MoMo details please.')">MoMo details</button>
+        <button type="button" class="chip" onclick="sendQuickReply('Cash on delivery ready.')">Cash ready</button>
+      </div>
+
+      <div id="dm-draft-bar" class="dm-draft-bar">
+        <span id="dm-draft-label">Attachment ready</span>
+        <button type="button" class="btn-danger" style="padding:4px 8px;" onclick="clearDmDraft()">✕</button>
+      </div>
+
+      <form id="dm-form" class="wa-composer">
+        <label class="btn-secondary" style="margin:0;cursor:pointer;border-radius:50%;width:38px;height:38px;padding:0;" title="Photo or Video">
+          📷<input type="file" id="dm-media-file" accept="image/*,video/*" style="display:none;" />
+        </label>
+        <button type="button" id="dm-mic-btn" class="btn-secondary wa-mic" style="border-radius:50%;width:38px;height:38px;padding:0;" title="Record voice note">🎤</button>
+        <textarea id="dm-input" rows="1" placeholder="Message..."></textarea>
+        <button class="wa-send" type="submit" aria-label="Send">➤</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FULL-SCREEN ACCOUNT / SHOP VIEW -->
+  <section id="fullscreen-account" aria-label="Account View">
+    <div class="fs-top">
+      <button class="btn-secondary" id="close-fs-account-btn" type="button">← Back</button>
+      <img id="fs-avatar" class="avatar" style="width:36px;height:36px;" src="./logo.png" alt="" />
+      <div style="min-width:0;flex:1;">
+        <strong id="fs-name" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Account</strong>
+        <small id="fs-meta" class="meta" style="margin:0;"></small>
+      </div>
+    </div>
+    <div class="fs-body" id="fs-content"></div>
+  </section>
+
+  <div id="undo-bar"><span id="undo-text">Sale saved</span><button class="btn-warn" id="undo-btn" type="button">Undo</button></div>
   <div id="toast"></div>
 
   <!-- Dialogs -->
-  <dialog id="notifications-dialog"><div class="card-head"><h3>Notifications</h3><div class="actions"><button class="btn-secondary" id="clear-notifs-btn" type="button">Clear</button><button class="btn-secondary" onclick="this.closest('dialog').close()" type="button">Close</button></div></div><div id="notifications-list" class="list"></div></dialog>
-  <dialog id="saved-posts-dialog"><div class="card-head"><h3>Saved Posts</h3><button class="btn-secondary" onclick="this.closest('dialog').close()" type="button">Close</button></div><div id="saved-posts-list" class="list"></div></dialog>
-  <dialog id="comments-room-dialog"><div class="card-head"><h3 id="comments-room-title">Comments Room</h3><button class="btn-secondary" onclick="this.closest('dialog').close()" type="button">Close</button></div><div id="comments-room-post" class="fb-post" style="margin-bottom:10px;"></div><div id="comments-room-list" class="list" style="margin-bottom:10px;"></div><form id="comments-room-form" class="form-row" style="grid-template-columns:1fr auto;"><input id="comments-room-input" placeholder="Write a comment..." required /><button class="btn-primary" type="submit">Send</button></form></dialog>
-  <dialog id="account-profile-dialog"><div class="card-head"><h3>Account Profile</h3><button class="btn-secondary" onclick="this.closest('dialog').close()" type="button">Close</button></div><div id="account-profile-content"></div></dialog>
-  <dialog id="groups-dialog"><div class="card-head"><h3>Group Chat Rooms</h3><button class="btn-secondary" onclick="this.closest('dialog').close()" type="button">Close</button></div><form id="create-group-form" class="form-row" style="margin-bottom:10px;"><input id="group-name-input" placeholder="New group room name" required /><button class="btn-primary" type="submit">Create</button></form><div id="groups-list" class="chips"></div><div id="active-group-panel" class="group-room-box" style="display:none;"><div class="card-head"><strong id="active-group-title">Room</strong><span class="badge dev" id="active-group-members-count">0</span></div><div class="form-row" style="margin-bottom:8px;"><select id="group-invite-select"></select><button type="button" class="btn-dev" id="group-invite-btn">+ Invite</button></div><div id="group-messages-box" class="group-msgs"></div><form id="group-msg-form" class="form-row" style="grid-template-columns:1fr auto;"><input id="group-msg-input" placeholder="Message group..." required /><button class="btn-fb" type="submit">Send</button></form></div></dialog>
-  <dialog id="share-post-dialog"><div class="card-head"><h3>Share Post</h3><button class="btn-secondary" onclick="this.closest('dialog').close()" type="button">Close</button></div><p class="meta" id="share-post-preview" style="margin-bottom:10px;"></p><div class="share-grid"><button type="button" class="btn-whatsapp" id="share-wa-btn">WhatsApp</button><button type="button" class="btn-fb" id="share-fb-btn">Facebook</button><button type="button" class="btn-primary" id="share-native-btn">Device Share</button><button type="button" class="btn-secondary" id="share-copy-btn">Copy Text</button></div></dialog>
-  <dialog id="print-sales-dialog"><div class="card-head"><h3>Sales Printout</h3><button class="btn-secondary" onclick="this.closest('dialog').close()" type="button">Close</button></div><div id="print-preview-sheet" style="background:#fff;color:#0f172a;border-radius:12px;padding:12px;font-family:ui-monospace,monospace;font-size:0.8rem;max-height:300px;overflow:auto;"></div><div class="actions" style="margin-top:10px;"><button class="btn-primary" id="confirm-print-btn" type="button" style="flex:1;">🖨️ Print</button></div></dialog>
-  <dialog id="status-gen-dialog"><div class="card-head"><h3>Status Generator</h3><button class="btn-secondary" onclick="this.closest('dialog').close()" type="button">Close</button></div><div class="form-grid"><textarea id="status-gen-text" rows="3" placeholder="Write status..."></textarea><button type="button" class="btn-primary" id="publish-status-gen-btn">Publish</button></div></dialog>
-  <dialog id="story-creator-dialog"><div class="card-head"><h3>New Story</h3><button class="btn-secondary" onclick="this.closest('dialog').close()" type="button">Close</button></div><form id="story-creator-form" class="form-grid"><input id="story-caption-input" placeholder="Caption (optional)" /><button type="submit" class="btn-primary">Publish Story</button></form></dialog>
-  <dialog id="story-view-dialog"><div class="card-head"><strong id="story-view-author">Story</strong><button class="btn-secondary" onclick="this.closest('dialog').close()" type="button">Close</button></div><div id="story-view-body" style="padding:16px;border-radius:12px;background:#1877f2;color:#fff;text-align:center;font-weight:700;"></div></dialog>
-  <dialog id="dev-dialog"><div class="card-head"><h3>Developer — Taliq-tech <span class="badge red-tick">🔴✓</span></h3><button class="btn-secondary" onclick="this.closest('dialog').close()" type="button">Close</button></div><p class="meta" style="margin-bottom:12px;">akramtaliq20@gmail.com · ID: DEV-TALIQ-TECH</p><div class="actions"><button class="btn-primary" id="modal-msg-dev-btn" type="button" style="flex:1;">Message</button><a class="btn-secondary btn-link" href="mailto:akramtaliq20@gmail.com">Email</a></div></dialog>
-  <dialog id="scan-dialog"><div class="card-head"><h3>Scan Barcode</h3><button class="btn-secondary" id="close-scan-btn" type="button">Close</button></div><video id="scan-video" class="scanner-video" playsinline muted></video><p class="meta" id="scan-status">Point camera at barcode.</p></dialog>
+  <dialog id="groups-dialog">
+    <div class="card-head"><h3>Group Rooms</h3><button class="btn-secondary" onclick="this.closest('dialog').close()" type="button">Close</button></div>
+    <form id="create-group-form" class="form-row" style="margin-bottom:10px;">
+      <input id="group-name-input" placeholder="Group name" required />
+      <button class="btn-primary" type="submit">Create</button>
+    </form>
+    <div id="groups-chips" class="chips"></div>
+    <div id="group-room-panel" style="display:none;">
+      <div id="group-msgs" class="list" style="max-height:220px;overflow-y:auto;margin-bottom:8px;"></div>
+      <form id="group-msg-form" class="wa-composer" style="margin:0;">
+        <textarea id="group-msg-input" rows="1" placeholder="Message group..."></textarea>
+        <button class="wa-send" type="submit">➤</button>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="backup-dialog">
+    <div class="card-head"><h3>Backup & Profit PIN</h3><button class="btn-secondary" onclick="this.closest('dialog').close()" type="button">Close</button></div>
+    <div class="form-grid">
+      <div class="form-row">
+        <input type="password" id="pin-input" maxlength="4" placeholder="4-digit PIN" />
+        <button class="btn-primary" id="pin-btn" type="button">Unlock / Set</button>
+      </div>
+      <div class="actions">
+        <button class="btn-secondary" id="export-btn" type="button">Export JSON</button>
+        <label class="btn-secondary" style="margin:0;cursor:pointer;">Import JSON<input type="file" id="import-file" accept=".json" style="display:none;" /></label>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="about-dev-dialog">
+    <div class="card-head"><h3>About Developer</h3><button class="btn-secondary" onclick="this.closest('dialog').close()" type="button">Close</button></div>
+    <div style="display:flex;gap:14px;align-items:center;margin-bottom:12px;">
+      <img src="./developer.png" alt="Developer" class="dev-photo" onerror="this.src='./logo.png'" />
+      <div><strong>Taliq-tech (AkramTaliq)</strong><span class="meta">akramtaliq20@gmail.com · Uganda</span></div>
+    </div>
+    <p class="meta">QuickDuka stores accounts, product photos & comments, voice notes, sales, Madeni, orders & groups locally with JSON backup.</p>
+  </dialog>
+
+  <dialog id="alerts-dialog">
+    <div class="card-head"><h3>Alerts</h3><button class="btn-secondary" onclick="this.closest('dialog').close()" type="button">Close</button></div>
+    <div id="alerts-list" class="list"></div>
+  </dialog>
+
+  <dialog id="print-dialog">
+    <div class="card-head"><h3>Sales Summary</h3><button class="btn-secondary" onclick="this.closest('dialog').close()" type="button">Close</button></div>
+    <pre id="print-pre" style="background:#fff;color:#0f172a;padding:12px;border-radius:12px;font-size:0.78rem;overflow:auto;"></pre>
+    <button class="btn-primary" style="width:100%;margin-top:10px;" onclick="window.print()">Print</button>
+  </dialog>
 
   <script>
     const DEV_EMAIL = "akramtaliq20@gmail.com";
-    const LIVE_BUS_NAME = "quickduka_live_hub_v1";
-    const SELLER_RED_TICK_THRESHOLD = 1000000;
-    const DEV_ACCOUNT = { id: "DEV-TALIQ-TECH", name: "Taliq-tech (AkramTaliq)", role: "developer", phone: DEV_EMAIL, email: DEV_EMAIL, subaccount: "DEV-CORE", region: "Uganda · Global", bio: "Official QuickDuka developer account.", avatar: "./logo.png", isDeveloper: true };
-
     const KEYS = {
-      accounts: "qd_accounts_v1", activeId: "qd_active_account_id_v1", users: "qd_users_cache_v2",
-      messages: "qd_messages_cache_v3", stories: "qd_stories_v1", savedPosts: "qd_saved_posts_v1",
-      notifications: "qd_notifications_v1", groups: "qd_group_rooms_v1", socialGraph: "qd_social_graph_v1",
+      accounts: "qd_accounts_v1", activeId: "qd_active_account_id_v1",
       products: "qd_products_v3", sales: "qd_sales_v3", orders: "qd_orders_v1",
-      pin: "qd_owner_pin_v1", sound: "qd_sound_v1", theme: "qd_theme_v1"
+      cart: "qd_cart_v1", posts: "qd_messages_cache_v3", groups: "qd_group_rooms_v1",
+      dms: "qd_direct_messages_v1", alerts: "qd_notifications_v1",
+      pin: "qd_owner_pin_v1", theme: "qd_theme_v1"
     };
+    const read = (k, fb) => { try { return JSON.parse(localStorage.getItem(k) || JSON.stringify(fb)); } catch (_) { return fb; } };
 
-    let accounts = JSON.parse(localStorage.getItem(KEYS.accounts) || "[]");
-    let activeAccountId = localStorage.getItem(KEYS.activeId) || (accounts[0]?.id || null);
-    let currentUser = accounts.find((a) => a.id === activeAccountId) || null;
-    let usersDir = JSON.parse(localStorage.getItem(KEYS.users) || "[]");
-    let messages = JSON.parse(localStorage.getItem(KEYS.messages) || "[]");
-    let stories = JSON.parse(localStorage.getItem(KEYS.stories) || "[]");
-    let savedPosts = JSON.parse(localStorage.getItem(KEYS.savedPosts) || "[]");
-    let notifications = JSON.parse(localStorage.getItem(KEYS.notifications) || "[]");
-    let groupRooms = JSON.parse(localStorage.getItem(KEYS.groups) || "[]");
-    let socialGraph = JSON.parse(localStorage.getItem(KEYS.socialGraph) || '{"following":{},"followers":{},"accountLikes":{},"likedBy":{}}');
-    let products = JSON.parse(localStorage.getItem(KEYS.products) || "[]");
-    let sales = JSON.parse(localStorage.getItem(KEYS.sales) || "[]");
-    let orders = JSON.parse(localStorage.getItem(KEYS.orders) || "[]");
+    let accounts = read(KEYS.accounts, []);
+    let activeId = localStorage.getItem(KEYS.activeId) || accounts[0]?.id || null;
+    let currentUser = accounts.find((a) => a.id === activeId) || null;
+    let products = read(KEYS.products, []); // each: { ..., comments: [{ by, role, text, at }] }
+    let sales = read(KEYS.sales, []);
+    let orders = read(KEYS.orders, []);
+    let cart = read(KEYS.cart, []);
+    let posts = read(KEYS.posts, []);
+    let groups = read(KEYS.groups, []);
+    let directMessages = read(KEYS.dms, []);
+    let alerts = read(KEYS.alerts, []);
     let ownerPin = localStorage.getItem(KEYS.pin) || "";
-    let profitUnlocked = !ownerPin, soundEnabled = localStorage.getItem(KEYS.sound) !== "off", themeMode = localStorage.getItem(KEYS.theme) || "dark";
+    let profitUnlocked = !ownerPin;
+    let theme = localStorage.getItem(KEYS.theme) || "dark";
 
-    let editingAccountId = null, pendingAvatarData = "./logo.png", pendingProductImage = "./logo.png", pendingPostMedia = null;
-    let activeCommentsPostId = null, activeSharePost = null, activeGroupId = groupRooms[0]?.id || null;
-    let selectedPayment = "Cash", orderPaymentMode = "ONLINE_PAY", stockFilter = "all", roleFilter = "all";
-    let userQuery = "", liveLookupQuery = "", selectedOrderSeller = DEV_ACCOUNT;
-    let orderCart = [], lastSaleSnapshot = null, undoTimer = null, popTimer = null;
+    let editingId = null, pendingAvatar = "./logo.png", pendingProdImg = "./logo.png", pendingFeedMedia = null;
+    let pendingDmMedia = null; // { type: 'image'|'video'|'audio', src, name }
+    let chatFilter = "all", stockFilter = "all", salePay = "Cash", activeGroupId = groups[0]?.id || null;
+    let lastSaleSnap = null, undoTimer = null, popTimer = null, fsAccountId = null, activeDmPartnerId = null;
 
-    const liveBus = ("BroadcastChannel" in window) ? new BroadcastChannel(LIVE_BUS_NAME) : null;
+    let mediaRecorder = null, audioChunks = [], isRecording = false;
+    const bus = ("BroadcastChannel" in window) ? new BroadcastChannel("quickduka_bus_v2") : null;
+    const threadId = (a, b) => [a, b].sort().join("::");
     const fmt = (n) => "UGX " + Number(n || 0).toLocaleString();
-    const fmtCompact = (n) => { const v = Number(n || 0); return v >= 1000000 ? (v / 1000000).toFixed(1) + "M" : v >= 1000 ? (v / 1000).toFixed(1) + "k" : String(v); };
     const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
-    const makeId = () => "QD-" + Math.random().toString(36).slice(2, 6).toUpperCase() + "-" + Date.now().toString().slice(-4);
-    const canSellOrStock = () => Boolean(currentUser && (currentUser.role === "seller" || currentUser.role === "developer" || currentUser.isDeveloper));
+    const isSeller = () => Boolean(currentUser && currentUser.role === "seller");
 
-    function getAllKnownAccounts() {
-      const map = new Map();
-      [DEV_ACCOUNT, ...accounts, ...usersDir].forEach((u) => { if (u?.id) map.set(u.id, u); });
-      return Array.from(map.values());
-    }
-
-    function getAccountStats(userId) {
-      return {
-        followingCount: (socialGraph.following?.[userId] || []).length,
-        followerCount: (socialGraph.followers?.[userId] || []).length,
-        likes: Number(socialGraph.accountLikes?.[userId] || 0),
-        likedBy: socialGraph.likedBy?.[userId] || []
-      };
-    }
-
-    function hasRedVerifiedTick(acc) {
-      if (!acc) return false;
-      if (acc.isDeveloper || acc.id === DEV_ACCOUNT.id || acc.role === "developer") return true;
-      return acc.role === "seller" && getAccountStats(acc.id).followingCount >= SELLER_RED_TICK_THRESHOLD;
-    }
-    const renderRedTick = (acc) => hasRedVerifiedTick(acc) ? `<span class="badge red-tick">🔴✓</span>` : "";
-    const isFollowing = (id) => Boolean(currentUser && (socialGraph.following?.[currentUser.id] || []).includes(id));
-
-    function popNotification(title, body, type = "alert") {
-      notifications.unshift({ id: "N-" + Date.now().toString(36), text: `${title}: ${body}`, type, read: false, at: new Date().toISOString() });
-      notifications = notifications.slice(0, 60);
-      saveAll(); renderBadges();
-      const el = document.getElementById("pop-banner");
-      document.getElementById("pop-banner-title").textContent = title;
-      document.getElementById("pop-banner-body").textContent = body;
-      el.classList.add("show");
-      clearTimeout(popTimer);
-      popTimer = setTimeout(() => el.classList.remove("show"), 4500);
-    }
-    document.getElementById("pop-banner").addEventListener("click", () => { document.getElementById("pop-banner").classList.remove("show"); openNotifications(); });
-
-    function saveAll() {
+    function save() {
       try {
         localStorage.setItem(KEYS.accounts, JSON.stringify(accounts));
         if (currentUser) localStorage.setItem(KEYS.activeId, currentUser.id);
         localStorage.setItem(KEYS.products, JSON.stringify(products));
         localStorage.setItem(KEYS.sales, JSON.stringify(sales));
         localStorage.setItem(KEYS.orders, JSON.stringify(orders));
-        localStorage.setItem(KEYS.users, JSON.stringify(usersDir));
-        localStorage.setItem(KEYS.notifications, JSON.stringify(notifications));
-        localStorage.setItem(KEYS.groups, JSON.stringify(groupRooms));
-        localStorage.setItem(KEYS.socialGraph, JSON.stringify(socialGraph));
-        localStorage.setItem(KEYS.messages, JSON.stringify(messages));
-        localStorage.setItem(KEYS.stories, JSON.stringify(stories));
-        localStorage.setItem(KEYS.savedPosts, JSON.stringify(savedPosts));
+        localStorage.setItem(KEYS.cart, JSON.stringify(cart));
+        localStorage.setItem(KEYS.posts, JSON.stringify(posts));
+        localStorage.setItem(KEYS.groups, JSON.stringify(groups));
+        localStorage.setItem(KEYS.dms, JSON.stringify(directMessages));
+        localStorage.setItem(KEYS.alerts, JSON.stringify(alerts));
       } catch (_) { toast("Storage full"); }
     }
 
-    function renderBadges() {
-      const unread = notifications.filter((n) => !n.read).length;
-      document.getElementById("header-notif-count").textContent = unread;
-      document.getElementById("drawer-notif-count").textContent = unread;
-      document.getElementById("header-saved-count").textContent = savedPosts.length;
-      document.getElementById("drawer-saved-count").textContent = savedPosts.length;
+    function toast(msg) { const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 2000); }
+
+    function pushAlert(title, body, targetRole = null) {
+      if (targetRole && currentUser && currentUser.role !== targetRole) return;
+      alerts.unshift({ text: `${title}: ${body}`, at: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) });
+      alerts = alerts.slice(0, 50);
+      save(); renderAlertsBadge();
+      const b = document.getElementById("pop-banner");
+      document.getElementById("pop-title").textContent = title;
+      document.getElementById("pop-body").textContent = body;
+      b.classList.add("show");
+      clearTimeout(popTimer);
+      popTimer = setTimeout(() => b.classList.remove("show"), 4000);
     }
+    function renderAlertsBadge() { document.getElementById("notif-count").textContent = alerts.length; }
 
-    function toast(msg) { const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 2200); }
-    function feedback() { if (soundEnabled && navigator.vibrate) navigator.vibrate(16); }
-    const broadcastEvent = (p) => { if (liveBus) liveBus.postMessage(p); };
-    const toEmbedUrl = (u) => { const m = u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/); return m ? `https://www.youtube.com/embed/${m[1]}` : null; };
-
-    function applyTheme() { document.body.classList.toggle("light-mode", themeMode === "light"); document.getElementById("theme-label").textContent = themeMode === "light" ? "Light" : "Dark"; }
+    function applyTheme() { document.body.classList.toggle("light-mode", theme === "light"); document.getElementById("theme-label").textContent = theme === "light" ? "Light" : "Dark"; }
     applyTheme();
-    document.getElementById("theme-toggle-btn").addEventListener("click", () => { themeMode = themeMode === "light" ? "dark" : "light"; localStorage.setItem(KEYS.theme, themeMode); applyTheme(); });
+    document.getElementById("theme-toggle-btn").addEventListener("click", () => { theme = theme === "light" ? "dark" : "light"; localStorage.setItem(KEYS.theme, theme); applyTheme(); });
 
     const drawer = document.getElementById("menu-drawer"), backdrop = document.getElementById("drawer-backdrop");
-    const toggleDrawer = (o) => { drawer.classList.toggle("open", o); backdrop.classList.toggle("open", o); };
-    document.getElementById("open-menu-btn").addEventListener("click", () => toggleDrawer(true));
-    document.getElementById("close-menu-btn").addEventListener("click", () => toggleDrawer(false));
-    backdrop.addEventListener("click", () => toggleDrawer(false));
+    const openDrawer = (o) => { drawer.classList.toggle("open", o); backdrop.classList.toggle("open", o); };
+    document.getElementById("menu-btn").addEventListener("click", () => openDrawer(true));
+    document.getElementById("close-menu-btn").addEventListener("click", () => openDrawer(false));
+    backdrop.addEventListener("click", () => openDrawer(false));
 
     function switchTab(tabId) {
-      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabId));
-      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === tabId));
-      document.querySelectorAll(".live-link-chip[data-nav-tab]").forEach((c) => c.classList.toggle("active", c.dataset.navTab === tabId));
-      if (tabId === "hub-tab") initWanderingAccounts();
+      document.querySelectorAll(".wa-tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabId));
+      document.querySelectorAll("#main-workspace > .tab-panel:not(#kpi-host)").forEach((p) => p.classList.toggle("active", p.id === tabId));
     }
-    document.querySelectorAll("[data-nav-tab]").forEach((btn) => btn.addEventListener("click", () => { toggleDrawer(false); switchTab(btn.dataset.navTab); }));
-    document.getElementById("live-link-groups").addEventListener("click", () => openGroupsModal());
+    document.querySelectorAll(".wa-tab").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
 
-    // Product image compression
-    function compressProductImage(file, maxSize = 640, quality = 0.78) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onerror = reject;
-        reader.onload = () => {
-          const img = new Image();
-          img.onerror = reject;
+    function compressImage(file, max = 640, q = 0.78) {
+      return new Promise((res, rej) => {
+        const r = new FileReader(); r.onerror = rej;
+        r.onload = () => {
+          const img = new Image(); img.onerror = rej;
           img.onload = () => {
-            const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
-            const canvas = document.createElement("canvas");
-            canvas.width = Math.max(1, Math.round(img.width * scale));
-            canvas.height = Math.max(1, Math.round(img.height * scale));
-            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL("image/jpeg", quality));
+            const s = Math.min(1, max / Math.max(img.width, img.height));
+            const c = document.createElement("canvas");
+            c.width = Math.max(1, Math.round(img.width * s)); c.height = Math.max(1, Math.round(img.height * s));
+            c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+            res(c.toDataURL("image/jpeg", q));
           };
-          img.src = reader.result;
+          img.src = r.result;
         };
-        reader.readAsDataURL(file);
+        r.readAsDataURL(file);
       });
     }
 
-    document.getElementById("prod-image-file").addEventListener("change", async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      try {
-        pendingProductImage = await compressProductImage(file);
-        document.getElementById("prod-img-preview").src = pendingProductImage;
-        document.getElementById("clear-prod-img-btn").style.display = "inline-flex";
-      } catch (_) {
-        toast("Could not read image");
-      }
-    });
-
-    document.getElementById("clear-prod-img-btn").addEventListener("click", () => {
-      pendingProductImage = "./logo.png";
-      document.getElementById("prod-image-file").value = "";
-      document.getElementById("prod-img-preview").src = "./logo.png";
-      document.getElementById("clear-prod-img-btn").style.display = "none";
-    });
-
-    // Social follow / like
-    window.toggleFollowUser = (targetId) => {
-      if (!currentUser || targetId === currentUser.id) return;
-      socialGraph.following[currentUser.id] = socialGraph.following[currentUser.id] || [];
-      socialGraph.followers[targetId] = socialGraph.followers[targetId] || [];
-      const i = socialGraph.following[currentUser.id].indexOf(targetId);
-      const target = getAllKnownAccounts().find((u) => u.id === targetId);
-      if (i >= 0) { socialGraph.following[currentUser.id].splice(i, 1); socialGraph.followers[targetId] = socialGraph.followers[targetId].filter((x) => x !== currentUser.id); toast("Unfollowed"); }
-      else { socialGraph.following[currentUser.id].push(targetId); if (!socialGraph.followers[targetId].includes(currentUser.id)) socialGraph.followers[targetId].push(currentUser.id); popNotification("Follow", `You followed ${target?.name || targetId}`, "follow"); }
-      saveAll(); syncAuthView(); broadcastEvent({ type: "sync_social", socialGraph });
-    };
-    window.toggleLikeAccount = (targetId) => {
-      if (!currentUser) return;
-      socialGraph.likedBy[targetId] = socialGraph.likedBy[targetId] || [];
-      socialGraph.accountLikes[targetId] = Number(socialGraph.accountLikes[targetId] || 0);
-      const i = socialGraph.likedBy[targetId].indexOf(currentUser.id);
-      if (i >= 0) { socialGraph.likedBy[targetId].splice(i, 1); socialGraph.accountLikes[targetId] = Math.max(0, socialGraph.accountLikes[targetId] - 1); }
-      else { socialGraph.likedBy[targetId].push(currentUser.id); socialGraph.accountLikes[targetId] += 1; }
-      saveAll(); render(); broadcastEvent({ type: "sync_social", socialGraph });
-    };
-
-    // Modals
-    const notifDlg = document.getElementById("notifications-dialog");
-    function openNotifications() {
-      toggleDrawer(false);
-      notifications = notifications.map((n) => ({ ...n, read: true })); saveAll(); renderBadges();
-      document.getElementById("notifications-list").innerHTML = notifications.length ? notifications.map((n) => `<div class="list-item"><div><strong>${esc(n.text)}</strong><span class="meta">${new Date(n.at).toLocaleString()}</span></div><span class="badge dev">${esc(n.type)}</span></div>`).join("") : `<p class="empty">No notifications.</p>`;
-      notifDlg.showModal();
+    function readDataUrl(file) {
+      return new Promise((res, rej) => { const r = new FileReader(); r.onerror = rej; r.onload = () => res(r.result); r.readAsDataURL(file); });
     }
-    document.getElementById("header-notif-btn").addEventListener("click", openNotifications);
-    document.getElementById("drawer-notif-btn").addEventListener("click", openNotifications);
-    document.getElementById("clear-notifs-btn").addEventListener("click", () => { notifications = []; saveAll(); renderBadges(); openNotifications(); });
 
-    const savedDlg = document.getElementById("saved-posts-dialog");
-    function openSavedPosts() {
-      toggleDrawer(false);
-      document.getElementById("saved-posts-list").innerHTML = savedPosts.length ? savedPosts.map((p) => `<div class="list-item"><div><strong>${esc(p.sender_name)}</strong><span class="meta">${esc(p.text)}</span></div><div class="actions"><button class="btn-secondary" onclick="openShareModal('${esc(p.id)}')">Share</button><button class="btn-danger" onclick="removeSavedPost('${esc(p.id)}')">Remove</button></div></div>`).join("") : `<p class="empty">No saved posts.</p>`;
-      savedDlg.showModal();
-    }
-    document.getElementById("header-saved-btn").addEventListener("click", openSavedPosts);
-    document.getElementById("drawer-saved-btn").addEventListener("click", openSavedPosts);
-    window.removeSavedPost = (id) => { savedPosts = savedPosts.filter((p) => p.id !== id); saveAll(); renderBadges(); render(); openSavedPosts(); };
-
-    window.openAccountProfile = (userId) => {
-      const u = getAllKnownAccounts().find((x) => x.id === userId) || { id: userId, name: userId, role: "viewer", avatar: "./logo.png" };
-      const st = getAccountStats(u.id), following = isFollowing(u.id), liked = st.likedBy.includes(currentUser?.id);
-      const userPosts = messages.filter((m) => m.sender_id === u.id);
-      document.getElementById("account-profile-content").innerHTML = `
-        <div style="display:flex;gap:12px;align-items:center;margin-bottom:10px;">
-          <img class="avatar lg ${u.isDeveloper ? "dev-ring" : "role-" + esc(u.role)}" src="${esc(u.avatar || "./logo.png")}" />
-          <div><strong>${esc(u.name)}</strong> ${renderRedTick(u)} <span class="badge role-${esc(u.role)}">${esc(u.role)}</span><span class="meta">${esc(u.region || "Global")} · ${esc(u.email || u.phone || "")}</span><div class="social-metrics"><span>${fmtCompact(st.followingCount)} Following</span><span>${fmtCompact(st.followerCount)} Followers</span><span>${fmtCompact(st.likes)} Likes</span></div></div>
-        </div>
-        <p style="background:var(--bg);padding:10px;border-radius:10px;font-size:0.86rem;margin-bottom:10px;">${esc(u.bio || "No bio.")}</p>
-        <div class="actions" style="margin-bottom:10px;">
-          ${currentUser && currentUser.id !== u.id ? `<button class="${following ? "btn-secondary" : "btn-primary"}" onclick="toggleFollowUser('${esc(u.id)}');openAccountProfile('${esc(u.id)}')">${following ? "Unfollow" : "Follow"}</button>` : ""}
-          <button class="${liked ? "btn-danger" : "btn-secondary"}" onclick="toggleLikeAccount('${esc(u.id)}');openAccountProfile('${esc(u.id)}')">${liked ? "♥ Liked" : "♡ Like"}</button>
-          <button class="btn-dev" onclick="document.getElementById('account-profile-dialog').close();openGroupsModal('${esc(u.id)}')">Invite to Group</button>
-        </div>
-        <div class="list">${userPosts.length ? userPosts.slice().reverse().map((p) => `<div class="list-item"><strong>${esc(p.text)}</strong></div>`).join("") : `<p class="empty">No posts.</p>`}</div>`;
-      document.getElementById("account-profile-dialog").showModal();
-    };
-
-    window.openCommentsRoom = (postId) => {
-      const m = messages.find((x) => x.id === postId); if (!m) return;
-      activeCommentsPostId = postId;
-      document.getElementById("comments-room-title").textContent = `Comments · ${m.sender_name}`;
-      document.getElementById("comments-room-post").innerHTML = `<strong>${esc(m.sender_name)}</strong><p style="margin-top:4px;">${esc(m.text)}</p>`;
-      document.getElementById("comments-room-list").innerHTML = (m.comments || []).length ? m.comments.map((c) => `<div class="fb-comment"><strong>${esc(c.name)}</strong>: ${esc(c.text)}</div>`).join("") : `<p class="empty">No comments yet.</p>`;
-      document.getElementById("comments-room-dialog").showModal();
-    };
-    document.getElementById("comments-room-form").addEventListener("submit", (e) => {
-      e.preventDefault(); const m = messages.find((x) => x.id === activeCommentsPostId), input = document.getElementById("comments-room-input"), text = input.value.trim();
-      if (!m || !text) return; m.comments = m.comments || []; m.comments.push({ name: currentUser.name, text }); input.value = "";
-      saveAll(); render(); broadcastEvent({ type: "sync_messages", messages }); openCommentsRoom(m.id);
-    });
-
-    window.toggleSavePost = (postId) => {
-      const m = messages.find((x) => x.id === postId); if (!m) return;
-      const i = savedPosts.findIndex((x) => x.id === postId);
-      if (i >= 0) savedPosts.splice(i, 1); else savedPosts.unshift(JSON.parse(JSON.stringify(m)));
-      saveAll(); renderBadges(); render(); toast(i >= 0 ? "Removed" : "Saved locally");
-    };
-
-    // Group Chat Rooms
-    window.openGroupsModal = (inviteId = null) => {
-      toggleDrawer(false);
-      if (!groupRooms.length) { groupRooms.push({ id: "GRP-1", name: "QuickDuka Traders", members: [currentUser.id, DEV_ACCOUNT.id], messages: [{ sender: "Taliq-tech", text: "Group room ready." }] }); saveAll(); }
-      if (!activeGroupId) activeGroupId = groupRooms[0].id;
-      renderGroupsUI(inviteId); document.getElementById("groups-dialog").showModal();
-    };
-    document.getElementById("open-groups-btn").addEventListener("click", () => openGroupsModal());
-    document.getElementById("drawer-groups-btn").addEventListener("click", () => openGroupsModal());
-    function renderGroupsUI(inviteId = null) {
-      document.getElementById("groups-list").innerHTML = groupRooms.map((g) => `<button type="button" class="chip ${g.id === activeGroupId ? "active" : ""}" onclick="activeGroupId='${esc(g.id)}';renderGroupsUI()">${esc(g.name)} (${g.members.length})</button>`).join("");
-      const g = groupRooms.find((x) => x.id === activeGroupId); if (!g) return;
-      document.getElementById("active-group-panel").style.display = "block";
-      document.getElementById("active-group-title").textContent = g.name;
-      document.getElementById("active-group-members-count").textContent = `${g.members.length} members`;
-      const cand = getAllKnownAccounts().filter((u) => !g.members.includes(u.id));
-      document.getElementById("group-invite-select").innerHTML = cand.length ? cand.map((u) => `<option value="${esc(u.id)}" ${u.id === inviteId ? "selected" : ""}>${esc(u.name)}</option>`).join("") : `<option value="">All members added</option>`;
-      document.getElementById("group-messages-box").innerHTML = g.messages.map((m) => `<div class="group-msg"><strong>${esc(m.sender)}</strong>: ${esc(m.text)}</div>`).join("");
-    }
-    document.getElementById("create-group-form").addEventListener("submit", (e) => { e.preventDefault(); const name = document.getElementById("group-name-input").value.trim(); if (!name) return; const g = { id: "GRP-" + Date.now().toString(36), name, members: [currentUser.id], messages: [] }; groupRooms.unshift(g); activeGroupId = g.id; document.getElementById("group-name-input").value = ""; saveAll(); renderGroupsUI(); });
-    document.getElementById("group-invite-btn").addEventListener("click", () => { const g = groupRooms.find((x) => x.id === activeGroupId), uid = document.getElementById("group-invite-select").value; if (!g || !uid || g.members.includes(uid)) return; g.members.push(uid); g.messages.push({ sender: "System", text: `${currentUser.name} added ${uid}.` }); saveAll(); renderGroupsUI(); });
-    document.getElementById("group-msg-form").addEventListener("submit", (e) => { e.preventDefault(); const g = groupRooms.find((x) => x.id === activeGroupId), i = document.getElementById("group-msg-input"), t = i.value.trim(); if (!g || !t) return; g.messages.push({ sender: currentUser.name, text: t }); i.value = ""; saveAll(); renderGroupsUI(); });
-
-    // Share
-    window.openShareModal = (id) => { activeSharePost = messages.find((x) => x.id === id) || savedPosts.find((x) => x.id === id); if (!activeSharePost) return; document.getElementById("share-post-preview").textContent = `${activeSharePost.sender_name}: ${activeSharePost.text}`; document.getElementById("share-post-dialog").showModal(); };
-    const shareText = () => activeSharePost ? `QuickDuka — ${activeSharePost.sender_name}: ${activeSharePost.text}` : "";
-    const shareUrl = encodeURIComponent(location.href);
-    document.getElementById("share-wa-btn").addEventListener("click", () => window.open(`https://wa.me/?text=${encodeURIComponent(shareText())}`, "_blank"));
-    document.getElementById("share-fb-btn").addEventListener("click", () => window.open(`https://www.facebook.com/sharer/sharer.php?u=${shareUrl}&quote=${encodeURIComponent(shareText())}`, "_blank"));
-    document.getElementById("share-native-btn").addEventListener("click", async () => { if (navigator.share) { try { await navigator.share({ title: "QuickDuka", text: shareText(), url: location.href }); return; } catch (_) {} } try { await navigator.clipboard.writeText(shareText()); toast("Copied"); } catch (_) {} });
-    document.getElementById("share-copy-btn").addEventListener("click", async () => { try { await navigator.clipboard.writeText(shareText()); toast("Copied"); } catch (_) {} });
-
-    // Auth & Role UI
-    function openAccountForm(acc) {
-      editingAccountId = acc?.id || null;
-      document.getElementById("auth-card-title").textContent = acc ? "Edit Account" : "Create Account";
+    // Accounts
+    function showAccountForm(acc) {
+      editingId = acc?.id || null;
+      document.getElementById("auth-title").textContent = acc ? "Edit Account" : "Create Account";
       document.getElementById("p-name").value = acc?.name || ""; document.getElementById("p-role").value = acc?.role || "seller";
       document.getElementById("p-phone").value = acc?.phone || ""; document.getElementById("p-email").value = acc?.email || "";
-      document.getElementById("p-subaccount").value = acc?.subaccount || ""; document.getElementById("p-region").value = acc?.region || "";
-      document.getElementById("p-bio").value = acc?.bio || ""; pendingAvatarData = acc?.avatar || "./logo.png";
-      document.getElementById("p-avatar-preview").src = pendingAvatarData;
+      document.getElementById("p-region").value = acc?.region || ""; document.getElementById("p-bio").value = acc?.bio || "";
+      pendingAvatar = acc?.avatar || "./logo.png"; document.getElementById("p-avatar-preview").src = pendingAvatar;
       document.getElementById("cancel-auth-btn").style.display = accounts.length ? "inline-flex" : "none";
-      document.getElementById("auth-card").style.display = "block"; document.getElementById("main-app").style.display = "none";
+      document.getElementById("auth-card").classList.add("active"); document.getElementById("main-workspace").style.display = "none";
     }
-    document.getElementById("p-avatar-file").addEventListener("change", (e) => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { pendingAvatarData = r.result; document.getElementById("p-avatar-preview").src = pendingAvatarData; }; r.readAsDataURL(f); });
-    document.getElementById("new-account-btn").addEventListener("click", () => openAccountForm(null));
-    document.getElementById("drawer-new-account-btn").addEventListener("click", () => { toggleDrawer(false); openAccountForm(null); });
-    document.getElementById("edit-profile-btn").addEventListener("click", () => openAccountForm(currentUser));
-    document.getElementById("drawer-profile-btn").addEventListener("click", () => { toggleDrawer(false); if (currentUser) openAccountForm(currentUser); });
-    document.getElementById("cancel-auth-btn").addEventListener("click", () => syncAuthView());
-    document.getElementById("account-switcher").addEventListener("change", (e) => { currentUser = accounts.find((a) => a.id === e.target.value) || currentUser; localStorage.setItem(KEYS.activeId, currentUser.id); syncAuthView(); });
+    document.getElementById("p-avatar-file").addEventListener("change", async (e) => { const f = e.target.files?.[0]; if (!f) return; pendingAvatar = await compressImage(f, 360, 0.8); document.getElementById("p-avatar-preview").src = pendingAvatar; });
+    document.getElementById("cancel-auth-btn").addEventListener("click", () => syncWorkspace());
+    document.getElementById("drawer-switch-account-btn").addEventListener("click", () => { openDrawer(false); showAccountForm(null); });
+    document.getElementById("drawer-edit-account-btn").addEventListener("click", () => { openDrawer(false); if (currentUser) showAccountForm(currentUser); });
 
     document.getElementById("profile-form").addEventListener("submit", (e) => {
       e.preventDefault();
-      const acc = { id: editingAccountId || makeId(), name: document.getElementById("p-name").value.trim(), role: document.getElementById("p-role").value, phone: document.getElementById("p-phone").value.trim(), email: document.getElementById("p-email").value.trim(), subaccount: document.getElementById("p-subaccount").value.trim(), region: document.getElementById("p-region").value.trim() || "Global", bio: document.getElementById("p-bio").value.trim(), avatar: pendingAvatarData || "./logo.png" };
+      const acc = {
+        id: editingId || ("ACC-" + Date.now().toString(36).toUpperCase()),
+        name: document.getElementById("p-name").value.trim(),
+        role: document.getElementById("p-role").value,
+        phone: document.getElementById("p-phone").value.trim(),
+        email: document.getElementById("p-email").value.trim(),
+        region: document.getElementById("p-region").value.trim() || "Uganda",
+        bio: document.getElementById("p-bio").value.trim(),
+        avatar: pendingAvatar || "./logo.png"
+      };
       accounts = accounts.some((a) => a.id === acc.id) ? accounts.map((a) => (a.id === acc.id ? acc : a)) : [acc, ...accounts];
-      currentUser = acc; editingAccountId = null; usersDir = [acc, ...usersDir.filter((u) => u.id !== acc.id)];
-      saveAll(); syncAuthView(); toast("Account saved");
+      currentUser = acc; editingId = null; save(); syncWorkspace(); toast("Account saved");
     });
 
-    function syncAuthView() {
+    function syncWorkspace() {
       if (!currentUser && accounts.length) currentUser = accounts[0];
-      if (!currentUser) { openAccountForm(null); return; }
-      document.getElementById("auth-card").style.display = "none"; document.getElementById("main-app").style.display = "block";
-      document.body.classList.remove("role-seller", "role-buyer", "role-viewer");
-      document.body.classList.add(`role-${["seller","buyer","viewer"].includes(currentUser.role) ? currentUser.role : "seller"}`);
-      const av = currentUser.avatar || "./logo.png";
-      document.getElementById("active-user-avatar").src = av; document.getElementById("composer-avatar").src = av;
-      document.getElementById("active-user-title").innerHTML = `${esc(currentUser.name)} ${renderRedTick(currentUser)} <span class="badge role-${esc(currentUser.role)}">${esc(currentUser.role)}</span>`;
-      document.getElementById("active-user-meta").textContent = `${currentUser.id} · ${currentUser.region}`;
-      const st = getAccountStats(currentUser.id);
-      document.getElementById("active-user-social").innerHTML = `<span>${fmtCompact(st.followingCount)} Following</span><span>${fmtCompact(st.followerCount)} Followers</span><span>${fmtCompact(st.likes)} Likes</span>`;
-      document.getElementById("account-switcher").innerHTML = accounts.map((a) => `<option value="${esc(a.id)}" ${a.id === currentUser.id ? "selected" : ""}>${esc(a.name)} (${esc(a.role)})</option>`).join("");
-      if (!document.getElementById("order-buyer-email").value && currentUser.email) document.getElementById("order-buyer-email").value = currentUser.email;
-      if (!document.getElementById("order-delivery-phone").value) document.getElementById("order-delivery-phone").value = currentUser.phone;
+      if (!currentUser) { showAccountForm(null); return; }
+      document.getElementById("auth-card").classList.remove("active");
+      document.getElementById("main-workspace").style.display = "block";
+      document.body.className = (theme === "light" ? "light-mode " : "") + `role-${currentUser.role}`;
+      document.getElementById("top-avatar").src = currentUser.avatar || "./logo.png";
+      document.getElementById("top-title").textContent = currentUser.name;
+      document.getElementById("top-sub").textContent = `${currentUser.role.toUpperCase()} · ${currentUser.region}`;
 
-      const allowed = canSellOrStock();
-      document.getElementById("seller-sale-gate").style.display = allowed ? "none" : "block";
-      document.getElementById("seller-sale-panel").style.display = allowed ? "block" : "none";
-      document.getElementById("seller-stock-gate").style.display = allowed ? "none" : "block";
-      document.getElementById("seller-stock-panel").style.display = allowed ? "block" : "none";
-      document.querySelectorAll('.tab-btn[data-tab="sell-tab"], .tab-btn[data-tab="products-tab"]').forEach((b) => b.classList.toggle("locked-role", !allowed));
-      renderBadges(); render();
+      const seller = isSeller();
+      document.getElementById("stock-gate").style.display = seller ? "none" : "block";
+      document.getElementById("stock-panel").style.display = seller ? "block" : "none";
+      document.querySelectorAll('.wa-tab[data-tab="stock-tab"], .wa-tab[data-tab="sale-tab"]').forEach((t) => t.classList.toggle("locked", !seller));
+      render();
     }
 
-    // Order payment & email links
-    document.querySelectorAll("#order-pay-chips .chip").forEach((c) => c.addEventListener("click", () => {
-      document.querySelectorAll("#order-pay-chips .chip").forEach((x) => x.classList.remove("active")); c.classList.add("active");
-      orderPaymentMode = c.dataset.opay;
-    }));
-    document.getElementById("add-to-order-btn").addEventListener("click", () => {
-      const p = products.find((x) => x.id === document.getElementById("order-product-select").value);
-      const qty = Math.max(1, parseInt(document.getElementById("order-qty").value, 10) || 1);
-      if (!p) return toast("Select product");
-      const ex = orderCart.find((i) => i.productId === p.id);
-      if (ex) ex.qty += qty; else orderCart.push({ productId: p.id, name: p.name, price: p.price, qty });
-      renderOrderSection();
-    });
-    document.getElementById("place-order-form").addEventListener("submit", (e) => {
-      e.preventDefault(); if (!orderCart.length) return toast("Add items");
-      const buyerEmail = document.getElementById("order-buyer-email").value.trim();
-      const sellerEmail = document.getElementById("order-seller-email").value.trim();
-      const total = orderCart.reduce((s, i) => s + i.price * i.qty, 0);
-      const ord = { id: "ORD-" + Date.now().toString(36).toUpperCase(), buyerName: currentUser.name, buyerEmail, sellerName: selectedOrderSeller.name, sellerEmail, payMode: orderPaymentMode, phone: document.getElementById("order-delivery-phone").value.trim(), address: document.getElementById("order-delivery-address").value.trim(), items: JSON.parse(JSON.stringify(orderCart)), total, status: orderPaymentMode === "CASH_ON_DOOR" ? "Cash on Door" : "Online Pay Pending" };
-      orders.unshift(ord); orderCart = []; saveAll(); renderOrderSection();
-      popNotification("New Order", `${ord.buyerName} ordered ${fmt(total)} (${ord.status})`, "order");
-      document.getElementById("order-email-links").innerHTML = `
-        <a class="btn-secondary btn-link" href="mailto:${encodeURIComponent(sellerEmail)}?subject=${encodeURIComponent("QuickDuka Order " + ord.id)}">Email Seller</a>
-        <a class="btn-secondary btn-link" href="mailto:${encodeURIComponent(buyerEmail)}?subject=${encodeURIComponent("QuickDuka Receipt " + ord.id)}">Email Buyer</a>`;
-    });
-
-    function renderOrderSection() {
-      const sellers = getAllKnownAccounts().filter((s) => s.role === "seller" || s.isDeveloper);
-      document.getElementById("order-seller-badge").innerHTML = `Seller: ${esc(selectedOrderSeller.name)} ${renderRedTick(selectedOrderSeller)}`;
-      document.getElementById("order-seller-results").innerHTML = sellers.map((s) => `<button type="button" class="chip ${selectedOrderSeller.id === s.id ? "active" : ""}" onclick="selectedOrderSeller=getAllKnownAccounts().find(x=>x.id==='${esc(s.id)}')||DEV_ACCOUNT;renderOrderSection()">${esc(s.name)}</button>`).join("");
-      if (!document.getElementById("order-seller-email").value) document.getElementById("order-seller-email").value = selectedOrderSeller.email || DEV_EMAIL;
-      document.getElementById("order-product-select").innerHTML = `<option value="">-- Choose product --</option>` + products.map((p) => `<option value="${p.id}">${esc(p.name)} — ${fmt(p.price)}</option>`).join("");
-      document.getElementById("order-total-text").textContent = fmt(orderCart.reduce((s, i) => s + i.price * i.qty, 0));
-      document.getElementById("order-cart-list").innerHTML = orderCart.length ? orderCart.map((item, i) => {
-        const prod = products.find((p) => p.id === item.productId);
-        return `<div class="list-item"><div style="display:flex;align-items:center;gap:10px;"><img class="prod-thumb" src="${esc(prod?.image || "./logo.png")}" alt="${esc(item.name)}" /><strong>${esc(item.name)} × ${item.qty}</strong></div><button type="button" class="btn-danger" onclick="orderCart.splice(${i},1);renderOrderSection()">✕</button></div>`;
-      }).join("") : `<p class="empty">Cart empty.</p>`;
-      document.getElementById("orders-history-list").innerHTML = orders.length ? orders.slice(0, 15).map((o) => `<div class="list-item"><div><strong>${esc(o.id)} · ${esc(o.sellerName)}</strong><span class="meta">${esc(o.payMode || "ONLINE_PAY")} · <a href="mailto:${esc(o.sellerEmail || DEV_EMAIL)}" style="color:var(--dev);">Seller</a> / <a href="mailto:${esc(o.buyerEmail || "")}" style="color:var(--dev);">Buyer</a></span></div><strong>${fmt(o.total)}</strong></div>`).join("") : `<p class="empty">No orders.</p>`;
+    // FULL-SCREEN 1-ON-1 INBOX (Text, Hey, Photo, Video, Voice Note)
+    function unreadFrom(senderId) {
+      if (!currentUser) return 0;
+      return directMessages.filter((m) => m.toId === currentUser.id && m.fromId === senderId && !m.read).length;
     }
 
-    // Sales & Stock (gated)
-    document.getElementById("product-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (!canSellOrStock()) return toast("Sellers/Developer only");
-      products.push({
-        id: Date.now().toString(36),
-        name: document.getElementById("prod-name").value.trim(),
-        code: document.getElementById("prod-code").value.trim(),
-        cost: +document.getElementById("prod-cost").value || 0,
-        price: +document.getElementById("prod-price").value || 0,
-        stock: +document.getElementById("prod-stock").value || 0,
-        alertAt: +document.getElementById("prod-alert").value || 5,
-        image: pendingProductImage || "./logo.png"
-      });
-      pendingProductImage = "./logo.png";
-      document.getElementById("prod-img-preview").src = "./logo.png";
-      document.getElementById("clear-prod-img-btn").style.display = "none";
-      saveAll(); render(); e.target.reset(); toast("Saved");
-    });
-
-    document.getElementById("sale-form").addEventListener("submit", (e) => { e.preventDefault(); if (!canSellOrStock()) return toast("Sellers/Developer only"); const p = products.find((x) => x.id === document.getElementById("sale-product").value); const qty = +document.getElementById("sale-qty").value || 1, isCredit = document.getElementById("sale-credit").checked; if (!p || qty > p.stock) return toast("Check stock"); lastSaleSnapshot = { products: JSON.parse(JSON.stringify(products)), sales: JSON.parse(JSON.stringify(sales)) }; p.stock -= qty; const total = p.price * qty; sales.push({ id: Date.now().toString(36), productId: p.id, productName: p.name, qty, total, profit: (p.price - p.cost) * qty, payment: isCredit ? "Credit" : selectedPayment, isCredit, customer: document.getElementById("customer-name").value.trim(), settled: !isCredit, timestamp: new Date().toISOString() }); saveAll(); feedback(); render(); const bar = document.getElementById("undo-bar"); document.getElementById("undo-text").textContent = `Sold ${qty}× ${p.name}`; bar.classList.add("show"); clearTimeout(undoTimer); undoTimer = setTimeout(() => bar.classList.remove("show"), 5000); });
-    document.getElementById("undo-btn").addEventListener("click", () => { if (!lastSaleSnapshot) return; products = lastSaleSnapshot.products; sales = lastSaleSnapshot.sales; lastSaleSnapshot = null; saveAll(); render(); document.getElementById("undo-bar").classList.remove("show"); });
-    document.getElementById("clear-sales-btn").addEventListener("click", () => { if (!canSellOrStock()) return toast("Sellers/Developer only"); if (confirm("Reset sales?")) { sales = []; saveAll(); render(); } });
-
-    // Live Tube & Feed
-    let wanderers = [], wanderRaf = null;
-    function initWanderingAccounts() {
-      const stage = document.getElementById("live-tube-stage"); if (!stage) return;
-      const list = getAllKnownAccounts().filter((u) => !liveLookupQuery || `${u.name} ${u.role}`.toLowerCase().includes(liveLookupQuery)).slice(0, 7);
-      stage.innerHTML = "";
-      const rect = stage.getBoundingClientRect(), mx = Math.max(60, (rect.width || 600) - 140), my = Math.max(30, (rect.height || 128) - 40);
-      wanderers = list.map((u, i) => {
-        const el = document.createElement("button"); el.type = "button"; el.className = "wandering-account";
-        el.innerHTML = `<span class="live-dot"></span><img src="${esc(u.avatar || "./logo.png")}" /><span>${esc(u.name.split(" ")[0])}${hasRedVerifiedTick(u) ? " 🔴✓" : ""}</span>`;
-        el.addEventListener("click", () => openAccountProfile(u.id)); stage.appendChild(el);
-        return { el, x: Math.random() * mx, y: Math.random() * my, vx: Math.cos(i) * 0.5, vy: Math.sin(i) * 0.4 };
-      });
-      if (wanderRaf) cancelAnimationFrame(wanderRaf);
-      const step = () => { const r = stage.getBoundingClientRect(), maxX = Math.max(60, r.width - 135), maxY = Math.max(30, r.height - 38); wanderers.forEach((w) => { w.x += w.vx; w.y += w.vy; if (w.x <= 4 || w.x >= maxX) w.vx *= -1; if (w.y <= 4 || w.y >= maxY) w.vy *= -1; w.el.style.transform = `translate3d(${w.x.toFixed(1)}px,${w.y.toFixed(1)}px,0)`; }); wanderRaf = requestAnimationFrame(step); };
-      wanderRaf = requestAnimationFrame(step);
-    }
-    document.getElementById("live-account-lookup").addEventListener("input", (e) => { liveLookupQuery = e.target.value.trim().toLowerCase(); initWanderingAccounts(); });
-
-    document.getElementById("chat-form").addEventListener("submit", (e) => {
-      e.preventDefault(); const text = document.getElementById("chat-input").value.trim(), url = document.getElementById("post-video-url").value.trim();
-      let media = pendingPostMedia; if (!media && url) { const emb = toEmbedUrl(url); media = emb ? { type: "embed", src: emb } : { type: "video", src: url }; }
-      if (!text && !media) return toast("Write a post or attach media");
-      const msg = { id: "POST-" + Date.now().toString(36), sender_id: currentUser.id, sender_name: currentUser.name, sender_role: currentUser.role, avatar: currentUser.avatar || "./logo.png", text: text || "Shared media", media, reactions: { "👍": 0 }, comments: [], created_at: new Date().toISOString() };
-      messages.push(msg); document.getElementById("chat-input").value = ""; document.getElementById("post-video-url").value = ""; pendingPostMedia = null; document.getElementById("attach-preview").classList.remove("show");
-      saveAll(); render(); broadcastEvent({ type: "new_post", post: msg });
-    });
-
-    if (liveBus) liveBus.onmessage = (ev) => {
-      if (ev.data?.type === "new_post" && ev.data.post && !messages.some((m) => m.id === ev.data.post.id)) {
-        messages.push(ev.data.post); saveAll(); render();
-        const p = ev.data.post;
-        if (isFollowing(p.sender_id) || p.sender_role === "buyer") popNotification(`New ${p.sender_role} post`, `${p.sender_name}: ${p.text}`, "feed");
-      } else if (ev.data?.type === "sync_messages") { messages = ev.data.messages; saveAll(); render(); }
-      else if (ev.data?.type === "sync_social") { socialGraph = ev.data.socialGraph; saveAll(); syncAuthView(); }
+    window.openDM = (partnerId) => {
+      if (!currentUser) return toast("Create an account first");
+      const partner = accounts.find((a) => a.id === partnerId);
+      if (!partner || partner.id === currentUser.id) return toast("Pick another account");
+      activeDmPartnerId = partner.id;
+      document.getElementById("dm-avatar").src = partner.avatar || "./logo.png";
+      document.getElementById("dm-name").textContent = partner.name;
+      document.getElementById("dm-meta").textContent = `${partner.role.toUpperCase()} · ${partner.phone || partner.region}`;
+      let changed = false;
+      directMessages.forEach((m) => { if (m.toId === currentUser.id && m.fromId === partner.id && !m.read) { m.read = true; changed = true; } });
+      if (changed) { save(); render(); }
+      clearDmDraft();
+      renderDMThread();
+      document.getElementById("dm-screen").classList.add("open");
     };
 
+    window.closeDM = () => {
+      if (isRecording && mediaRecorder) mediaRecorder.stop();
+      activeDmPartnerId = null;
+      document.getElementById("dm-screen").classList.remove("open");
+    };
+
+    function setDmDraft(obj) {
+      pendingDmMedia = obj;
+      const bar = document.getElementById("dm-draft-bar");
+      if (obj) { document.getElementById("dm-draft-label").textContent = obj.name; bar.classList.add("show"); }
+      else bar.classList.remove("show");
+    }
+    window.clearDmDraft = () => { pendingDmMedia = null; document.getElementById("dm-media-file").value = ""; document.getElementById("dm-draft-bar").classList.remove("show"); };
+
+    document.getElementById("dm-media-file").addEventListener("change", async (e) => {
+      const f = e.target.files?.[0]; if (!f) return;
+      const isImg = f.type.startsWith("image/");
+      const src = isImg ? await compressImage(f, 800, 0.78) : await readDataUrl(f);
+      setDmDraft({ type: isImg ? "image" : "video", src, name: `${isImg ? "Photo" : "Video"}: ${f.name}` });
+    });
+
+    // Voice Note Recorder
+    document.getElementById("dm-mic-btn").addEventListener("click", async () => {
+      const btn = document.getElementById("dm-mic-btn");
+      if (isRecording && mediaRecorder) { mediaRecorder.stop(); return; }
+      if (!navigator.mediaDevices?.getUserMedia) return toast("Mic not supported");
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioChunks = [];
+        mediaRecorder = new MediaRecorder(stream);
+        mediaRecorder.ondataavailable = (ev) => { if (ev.data.size) audioChunks.push(ev.data); };
+        mediaRecorder.onstop = () => {
+          stream.getTracks().forEach((t) => t.stop());
+          isRecording = false; btn.classList.remove("recording"); btn.textContent = "🎤";
+          const blob = new Blob(audioChunks, { type: "audio/webm" });
+          const reader = new FileReader();
+          reader.onload = () => setDmDraft({ type: "audio", src: reader.result, name: "Voice note ready" });
+          reader.readAsDataURL(blob);
+        };
+        mediaRecorder.start();
+        isRecording = true; btn.classList.add("recording"); btn.textContent = "⏹";
+        toast("Recording voice note...");
+      } catch (_) { toast("Mic permission denied"); }
+    });
+
+    function appendDM(text, media = null) {
+      if (!currentUser || !activeDmPartnerId) return;
+      const msg = {
+        id: "DM-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+        threadId: threadId(currentUser.id, activeDmPartnerId),
+        fromId: currentUser.id, fromName: currentUser.name, toId: activeDmPartnerId,
+        text, media, read: false, at: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+      };
+      directMessages.push(msg); save(); renderDMThread(); render();
+      if (bus) bus.postMessage({ type: "dm", msg });
+    }
+
+    window.sendQuickReply = (phrase) => appendDM(phrase);
+
+    document.getElementById("dm-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const inp = document.getElementById("dm-input");
+      const text = inp.value.trim();
+      if (!text && !pendingDmMedia) return;
+      appendDM(text, pendingDmMedia);
+      inp.value = ""; clearDmDraft();
+    });
+
+    function renderDMThread() {
+      if (!currentUser || !activeDmPartnerId) return;
+      const thread = directMessages.filter((m) => m.threadId === threadId(currentUser.id, activeDmPartnerId));
+      const box = document.getElementById("dm-thread");
+      box.innerHTML = thread.length ? thread.map((m) => {
+        const mine = m.fromId === currentUser.id;
+        let mediaHtml = "";
+        if (m.media?.type === "image") mediaHtml = `<img src="${esc(m.media.src)}" alt="" />`;
+        else if (m.media?.type === "video") mediaHtml = `<video src="${esc(m.media.src)}" controls playsinline></video>`;
+        else if (m.media?.type === "audio") mediaHtml = `<audio src="${esc(m.media.src)}" controls></audio>`;
+        return `<div class="dm-bubble ${mine ? "mine" : ""}">${mediaHtml}${m.text ? `<div>${esc(m.text)}</div>` : ""}<span class="dm-time">${esc(m.at)}${mine ? (m.read ? " ✓✓" : " ✓") : ""}</span></div>`;
+      }).join("") : `<p class="empty">Say Hey, send a photo, video, or voice note.</p>`;
+      box.scrollTop = box.scrollHeight;
+    }
+
+    // FULL-SCREEN ACCOUNT / SHOP + PRODUCT COMMENTS (buyers, viewers & sellers)
+    window.openFullScreenAccount = (id) => {
+      const acc = accounts.find((a) => a.id === id) || currentUser;
+      if (!acc) return;
+      fsAccountId = acc.id;
+      document.getElementById("fs-avatar").src = acc.avatar || "./logo.png";
+      document.getElementById("fs-name").textContent = acc.name;
+      document.getElementById("fs-meta").textContent = `${acc.role.toUpperCase()} · ${acc.phone} · ${acc.region}`;
+
+      const dmBtn = acc.id !== currentUser?.id
+        ? `<button class="btn-primary" style="width:100%;" onclick="openDM('${esc(acc.id)}')">Message Inbox</button>`
+        : "";
+
+      const shopHtml = acc.role === "seller" ? `
+        <div class="card">
+          <h3>Products (Comment, Add to Cart or Pay)</h3>
+          <div class="product-grid" style="margin-top:8px;">
+            ${products.length ? products.map((p) => {
+              const cmts = p.comments || [];
+              return `
+                <div class="shop-card">
+                  <img src="${esc(p.image || "./logo.png")}" alt="${esc(p.name)}" />
+                  <strong>${esc(p.name)}</strong>
+                  <span class="meta">${fmt(p.price)} · ${p.stock} in stock</span>
+                  <div class="actions">
+                    <button class="btn-secondary" style="flex:1;padding:7px;" onclick="addToCart('${p.id}','${esc(acc.id)}')">+ Cart</button>
+                    <button class="btn-primary" style="padding:7px;" onclick="checkoutProduct('${p.id}','${esc(acc.id)}','CASH')">Cash</button>
+                    <button class="btn-mtn" onclick="checkoutProduct('${p.id}','${esc(acc.id)}','MTN_MOMO')">MTN</button>
+                    <button class="btn-airtel" onclick="checkoutProduct('${p.id}','${esc(acc.id)}','AIRTEL_MONEY')">Airtel</button>
+                  </div>
+                  <div class="comment-box">
+                    ${cmts.slice(-3).map((c) => `<div class="comment-item"><strong>${esc(c.by)}</strong> (${esc(c.role)}): ${esc(c.text)}</div>`).join("") || `<span class="meta">No comments yet.</span>`}
+                    <form class="form-row" style="grid-template-columns:1fr auto;gap:5px;" onsubmit="event.preventDefault();addProductComment('${p.id}','${esc(acc.id)}',this.c.value);this.reset();">
+                      <input name="c" placeholder="Comment on product..." required style="padding:7px 9px;font-size:0.8rem;" />
+                      <button class="btn-secondary" style="padding:7px 10px;font-size:0.78rem;" type="submit">Post</button>
+                    </form>
+                  </div>
+                </div>
+              `;
+            }).join("") : `<p class="empty">No products yet.</p>`}
+          </div>
+        </div>
+      ` : "";
+
+      const accPosts = posts.filter((p) => p.authorId === acc.id).slice().reverse();
+      const postsHtml = `
+        <div class="card">
+          <h3>Posts</h3>
+          <div class="list" style="margin-top:8px;">
+            ${accPosts.length ? accPosts.map((m) => `<div class="wa-bubble ${m.authorId === currentUser?.id ? "mine" : ""}"><div>${esc(m.text)}</div>${m.media ? `<img class="wa-media" src="${esc(m.media)}" alt="" />` : ""}<small class="meta">${esc(m.at)}</small></div>`).join("") : `<p class="empty">No posts yet.</p>`}
+          </div>
+        </div>
+      `;
+
+      const switchBtn = acc.id !== currentUser?.id
+        ? `<button class="btn-secondary" style="width:100%;" onclick="currentUser=accounts.find(a=>a.id==='${esc(acc.id)}');save();syncWorkspace();closeFullScreenAccount();toast('Switched account')">Switch to This Account</button>`
+        : `<p class="meta" style="text-align:center;">${esc(acc.bio || "")}</p>`;
+
+      document.getElementById("fs-content").innerHTML = dmBtn + shopHtml + postsHtml + switchBtn;
+      document.getElementById("fullscreen-account").classList.add("open");
+    };
+    function closeFullScreenAccount() { document.getElementById("fullscreen-account").classList.remove("open"); }
+    document.getElementById("close-fs-account-btn").addEventListener("click", closeFullScreenAccount);
+
+    window.addProductComment = (prodId, sellerId, text) => {
+      const t = (text || "").trim(); if (!t) return;
+      const p = products.find((x) => x.id === prodId); if (!p) return;
+      p.comments = p.comments || [];
+      const who = currentUser?.name || "Guest", role = currentUser?.role || "viewer";
+      p.comments.push({ by: who, role, text: t, at: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) });
+      save();
+      pushAlert("Product Comment", `${who} (${role}) commented on ${p.name}: "${t}"`, "seller");
+      if (bus) bus.postMessage({ type: "alert", title: "Product Comment", body: `${who} commented on ${p.name}` });
+      if (fsAccountId) openFullScreenAccount(fsAccountId);
+      toast("Comment posted");
+    };
+
+    window.addToCart = (prodId, sellerId) => {
+      const p = products.find((x) => x.id === prodId); if (!p || p.stock <= 0) return toast("Out of stock");
+      const ex = cart.find((c) => c.prodId === prodId);
+      if (ex) ex.qty += 1; else cart.push({ prodId, sellerId, name: p.name, price: p.price, qty: 1 });
+      save(); render();
+      pushAlert("Added to Cart", `${currentUser?.name || "User"} added ${p.name}`, "seller");
+      toast("Added to cart");
+    };
+
+    window.checkoutProduct = (prodId, sellerId, method) => {
+      const p = products.find((x) => x.id === prodId);
+      const seller = accounts.find((a) => a.id === sellerId);
+      if (!p || p.stock <= 0) return toast("Out of stock");
+      const total = p.price;
+      orders.unshift({ id: "ORD-" + Date.now().toString(36).toUpperCase(), product: p.name, qty: 1, total, method, buyer: currentUser?.name || "Buyer", buyerEmail: currentUser?.email || "", seller: seller?.name || "Seller", sellerEmail: seller?.email || DEV_EMAIL, at: new Date().toISOString() });
+      if (method === "CASH") {
+        lastSaleSnap = { products: JSON.parse(JSON.stringify(products)), sales: JSON.parse(JSON.stringify(sales)) };
+        p.stock -= 1;
+        sales.push({ id: Date.now().toString(36), productName: p.name, qty: 1, total, profit: (p.price - p.cost), payment: "Cash", isCredit: false, settled: true, timestamp: new Date().toISOString() });
+        showUndo(`Cash sale: ${p.name}`);
+      }
+      save(); render();
+      pushAlert(`${method.replace("_"," ")} Order`, `${currentUser?.name || "Buyer"} ordered ${p.name} (${fmt(total)})`, "seller");
+      toast(method === "CASH" ? "Cash sale recorded" : `${method.replace("_"," ")} order created`);
+    };
+
+    document.getElementById("checkout-cart-btn").addEventListener("click", () => {
+      if (!cart.length) return toast("Cart is empty");
+      cart.forEach((c) => checkoutProduct(c.prodId, c.sellerId, "ONLINE_PAY"));
+      cart = []; save(); render();
+    });
+
+    if (bus) bus.onmessage = (ev) => {
+      const d = ev.data;
+      if (d?.type === "dm" && d.msg && !directMessages.some((m) => m.id === d.msg.id)) {
+        directMessages.push(d.msg);
+        if (activeDmPartnerId === d.msg.fromId && currentUser?.id === d.msg.toId) { d.msg.read = true; renderDMThread(); }
+        else if (currentUser?.id === d.msg.toId) pushAlert("New Inbox Message", `${d.msg.fromName}: ${d.msg.text || "Media"}`);
+        save(); render();
+      } else if (d?.type === "alert") {
+        pushAlert(d.title, d.body, "seller");
+      }
+    };
+
+    function showUndo(text) {
+      const bar = document.getElementById("undo-bar");
+      document.getElementById("undo-text").textContent = text;
+      bar.classList.add("show"); clearTimeout(undoTimer);
+      undoTimer = setTimeout(() => bar.classList.remove("show"), 4500);
+    }
+    document.getElementById("undo-btn").addEventListener("click", () => {
+      if (!lastSaleSnap) return;
+      products = lastSaleSnap.products; sales = lastSaleSnap.sales; lastSaleSnap = null;
+      save(); render(); document.getElementById("undo-bar").classList.remove("show");
+    });
+
+    // Stock, Sale & Feed
+    document.getElementById("prod-image-file").addEventListener("change", async (e) => { const f = e.target.files?.[0]; if (!f) return; pendingProdImg = await compressImage(f); document.getElementById("prod-img-preview").src = pendingProdImg; document.getElementById("clear-prod-img-btn").style.display = "inline-flex"; });
+    document.getElementById("clear-prod-img-btn").addEventListener("click", () => { pendingProdImg = "./logo.png"; document.getElementById("prod-image-file").value = ""; document.getElementById("prod-img-preview").src = "./logo.png"; document.getElementById("clear-prod-img-btn").style.display = "none"; });
+
+    document.getElementById("product-form").addEventListener("submit", (e) => {
+      e.preventDefault(); if (!isSeller()) return toast("Sellers only");
+      products.push({ id: Date.now().toString(36), name: document.getElementById("prod-name").value.trim(), code: document.getElementById("prod-code").value.trim(), cost: +document.getElementById("prod-cost").value || 0, price: +document.getElementById("prod-price").value || 0, stock: +document.getElementById("prod-stock").value || 0, alertAt: +document.getElementById("prod-alert").value || 5, image: pendingProdImg || "./logo.png", comments: [] });
+      pendingProdImg = "./logo.png"; document.getElementById("prod-img-preview").src = "./logo.png"; document.getElementById("clear-prod-img-btn").style.display = "none";
+      save(); render(); e.target.reset(); toast("Product saved");
+    });
+
+    document.getElementById("sale-form").addEventListener("submit", (e) => {
+      e.preventDefault(); if (!isSeller()) return toast("Sellers only");
+      const p = products.find((x) => x.id === document.getElementById("sale-product").value);
+      const qty = +document.getElementById("sale-qty").value || 1;
+      const credit = document.getElementById("sale-credit").checked;
+      if (!p || qty > p.stock) return toast("Check stock");
+      lastSaleSnap = { products: JSON.parse(JSON.stringify(products)), sales: JSON.parse(JSON.stringify(sales)) };
+      p.stock -= qty;
+      const total = p.price * qty;
+      sales.push({ id: Date.now().toString(36), productName: p.name, qty, total, profit: (p.price - p.cost) * qty, payment: credit ? "Credit" : salePay, isCredit: credit, customer: document.getElementById("sale-customer").value.trim(), settled: !credit, timestamp: new Date().toISOString() });
+      save(); render(); showUndo(`Sold ${qty}× ${p.name}`);
+    });
+
+    document.getElementById("feed-media-file").addEventListener("change", async (e) => { const f = e.target.files?.[0]; if (!f) return; pendingFeedMedia = f.type.startsWith("image/") ? await compressImage(f, 720, 0.75) : await readDataUrl(f); document.getElementById("feed-media-note").style.display = "block"; document.getElementById("feed-media-note").textContent = `Attached: ${f.name}`; });
+    document.getElementById("feed-form").addEventListener("submit", (e) => {
+      e.preventDefault(); if (!currentUser) return;
+      const text = document.getElementById("feed-input").value.trim();
+      if (!text && !pendingFeedMedia) return;
+      posts.push({ id: Date.now().toString(36), authorId: currentUser.id, authorName: currentUser.name, role: currentUser.role, avatar: currentUser.avatar || "./logo.png", text: text || "Media update", media: pendingFeedMedia, at: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) });
+      document.getElementById("feed-input").value = ""; pendingFeedMedia = null; document.getElementById("feed-media-note").style.display = "none";
+      save(); render();
+    });
+
+    // Groups
+    function openGroups() { openDrawer(false); if (!groups.length && currentUser) groups.push({ id: "GRP-1", name: "Traders Room", msgs: [] }); if (!activeGroupId && groups[0]) activeGroupId = groups[0].id; renderGroups(); document.getElementById("groups-dialog").showModal(); }
+    document.getElementById("open-groups-chip").addEventListener("click", openGroups);
+    document.getElementById("drawer-groups-btn").addEventListener("click", openGroups);
+    function renderGroups() {
+      document.getElementById("groups-chips").innerHTML = groups.map((g) => `<button class="chip ${g.id === activeGroupId ? "active" : ""}" onclick="activeGroupId='${esc(g.id)}';renderGroups()">${esc(g.name)}</button>`).join("");
+      const g = groups.find((x) => x.id === activeGroupId);
+      document.getElementById("group-room-panel").style.display = g ? "block" : "none";
+      if (!g) return;
+      document.getElementById("group-msgs").innerHTML = g.msgs.map((m) => `<div class="wa-bubble ${m.authorId === currentUser?.id ? "mine" : ""}"><strong>${esc(m.author)}</strong><p style="margin-top:2px;">${esc(m.text)}</p></div>`).join("") || `<p class="empty">No messages.</p>`;
+    }
+    document.getElementById("create-group-form").addEventListener("submit", (e) => { e.preventDefault(); const n = document.getElementById("group-name-input").value.trim(); if (!n) return; const g = { id: "GRP-" + Date.now().toString(36), name: n, msgs: [] }; groups.unshift(g); activeGroupId = g.id; document.getElementById("group-name-input").value = ""; save(); renderGroups(); });
+    document.getElementById("group-msg-form").addEventListener("submit", (e) => { e.preventDefault(); const g = groups.find((x) => x.id === activeGroupId); const t = document.getElementById("group-msg-input").value.trim(); if (!g || !t) return; g.msgs.push({ authorId: currentUser.id, author: currentUser.name, text: t }); document.getElementById("group-msg-input").value = ""; save(); renderGroups(); });
+
     function render() {
-      const today = new Date().toLocaleDateString(), ts = sales.filter((s) => new Date(s.timestamp).toLocaleDateString() === today);
-      document.getElementById("stat-paid").textContent = fmt(ts.filter((s) => !s.isCredit).reduce((a, b) => a + b.total, 0));
-      document.getElementById("stat-credit").textContent = fmt(sales.filter((s) => s.isCredit && !s.settled).reduce((a, b) => a + b.total, 0));
-      document.getElementById("stat-momo").textContent = fmt(ts.filter((s) => !s.isCredit && s.payment !== "Cash").reduce((a, b) => a + b.total, 0));
-      document.getElementById("stat-profit").textContent = profitUnlocked ? fmt(ts.filter((s) => !s.isCredit).reduce((a, b) => a + (b.profit || 0), 0)) : "••••";
+      const today = new Date().toLocaleDateString();
+      const ts = sales.filter((s) => new Date(s.timestamp).toLocaleDateString() === today);
+      const unpaid = sales.filter((s) => s.isCredit && !s.settled);
+      document.getElementById("kpi-paid").textContent = fmt(ts.filter((s) => !s.isCredit).reduce((a, b) => a + b.total, 0));
+      document.getElementById("kpi-credit").textContent = fmt(unpaid.reduce((a, b) => a + b.total, 0));
+      document.getElementById("kpi-momo").textContent = fmt(ts.filter((s) => !s.isCredit && s.payment !== "Cash").reduce((a, b) => a + b.total, 0));
+      document.getElementById("kpi-profit").textContent = profitUnlocked ? fmt(ts.filter((s) => !s.isCredit).reduce((a, b) => a + (b.profit || 0), 0)) : "••••";
+      document.getElementById("madeni-badge").textContent = `${unpaid.length} unpaid`;
+
+      const filteredAccs = accounts.filter((a) => chatFilter === "all" || a.role === chatFilter);
+      document.getElementById("accounts-list").innerHTML = filteredAccs.length ? filteredAccs.map((a) => {
+        const unread = unreadFrom(a.id);
+        return `
+          <div class="wa-row" onclick="openFullScreenAccount('${esc(a.id)}')">
+            <img class="avatar ${esc(a.role)}" src="${esc(a.avatar || "./logo.png")}" alt="" />
+            <div class="wa-row-body">
+              <div class="wa-row-top"><span class="wa-row-title">${esc(a.name)}</span><span class="pill-role ${esc(a.role)}">${esc(a.role)}</span></div>
+              <div class="wa-row-sub">${esc(a.bio || a.region || a.phone)}</div>
+            </div>
+            <div class="actions" onclick="event.stopPropagation()">
+              ${unread ? `<span class="unread-pill">${unread}</span>` : ""}
+              ${a.id !== currentUser?.id ? `<button class="btn-primary" style="padding:6px 10px;font-size:0.76rem;" onclick="openDM('${esc(a.id)}')">Inbox</button>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("") : `<p class="empty">No accounts yet.</p>`;
+
+      document.getElementById("feed-list").innerHTML = posts.slice().reverse().map((m) => `
+        <div class="wa-bubble ${m.authorId === currentUser?.id ? "mine" : ""}" onclick="openFullScreenAccount('${esc(m.authorId)}')" style="cursor:pointer;">
+          <div class="card-head" style="margin-bottom:4px;"><strong>${esc(m.authorName)}</strong><span class="meta">${esc(m.at)}</span></div>
+          <div>${esc(m.text)}</div>
+          ${m.media ? `<img class="wa-media" src="${esc(m.media)}" alt="" />` : ""}
+        </div>
+      `).join("") || `<p class="empty">No updates yet.</p>`;
 
       const sel = document.getElementById("sale-product"), prev = sel.value;
       sel.innerHTML = `<option value="">-- Product --</option>` + products.map((p) => `<option value="${p.id}" ${p.stock <= 0 ? "disabled" : ""}>${esc(p.name)} — ${fmt(p.price)} (${p.stock})</option>`).join("");
@@ -1053,57 +1047,56 @@
       document.getElementById("sale-total").value = fmt(p ? p.price * q : 0);
 
       const fp = stockFilter === "low" ? products.filter((x) => x.stock <= x.alertAt) : products;
-      document.getElementById("product-list").innerHTML = fp.length ? fp.map((x) => `<div class="list-item"><div style="display:flex;align-items:center;gap:10px;"><img class="prod-thumb" src="${esc(x.image || "./logo.png")}" alt="${esc(x.name)}" /><div><strong>${esc(x.name)}</strong><span class="meta">${fmt(x.price)} · Stock: ${x.stock}</span></div></div><div class="actions"><button class="btn-secondary" onclick="const i=products.find(z=>z.id==='${x.id}');if(i){i.stock++;saveAll();render();}">+1</button><button class="btn-danger" onclick="products=products.filter(z=>z.id!=='${x.id}');saveAll();render()">Del</button></div></div>`).join("") : `<p class="empty">No stock.</p>`;
+      document.getElementById("product-list").innerHTML = fp.length ? fp.map((x) => `
+        <div class="list-item">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <img class="prod-thumb" src="${esc(x.image || "./logo.png")}" alt="${esc(x.name)}" />
+            <div><strong>${esc(x.name)}</strong><span class="meta">${fmt(x.price)} · Stock: ${x.stock} · ${(x.comments||[]).length} comments</span></div>
+          </div>
+          <div class="actions">
+            <button class="btn-secondary" onclick="const i=products.find(z=>z.id==='${x.id}');if(i){i.stock++;save();render();}">+1</button>
+            <button class="btn-danger" onclick="products=products.filter(z=>z.id!=='${x.id}');save();render()">Del</button>
+          </div>
+        </div>
+      `).join("") : `<p class="empty">No products.</p>`;
 
-      document.getElementById("sales-list").innerHTML = sales.length ? sales.slice().reverse().slice(0, 15).map((s) => `<div class="list-item"><div><strong>${esc(s.productName)} × ${s.qty}</strong><span class="meta">${s.payment}</span></div><strong>${fmt(s.total)}</strong></div>`).join("") : `<p class="empty">No sales.</p>`;
-      document.getElementById("madeni-list").innerHTML = sales.filter((s) => s.isCredit && !s.settled).map((s) => `<div class="list-item"><div><strong>${esc(s.customer || "Customer")}</strong><span class="meta">${esc(s.productName)}</span></div><button class="btn-primary" onclick="const x=sales.find(z=>z.id==='${s.id}');if(x){x.settled=true;saveAll();render();}">Paid</button></div>`).join("") || `<p class="empty">No Madeni.</p>`;
+      document.getElementById("sales-list").innerHTML = sales.slice().reverse().slice(0, 12).map((s) => `<div class="list-item"><div><strong>${esc(s.productName)} × ${s.qty}</strong><span class="meta">${s.payment}</span></div><strong>${fmt(s.total)}</strong></div>`).join("") || `<p class="empty">No sales.</p>`;
+      document.getElementById("madeni-list").innerHTML = unpaid.length ? unpaid.map((s) => `<div class="list-item"><div><strong>${esc(s.customer || "Customer")}</strong><span class="meta">${esc(s.productName)} · ${fmt(s.total)}</span></div><button class="btn-primary" onclick="const x=sales.find(z=>z.id==='${s.id}');if(x){x.settled=true;save();render();}">Paid</button></div>`).join("") : `<p class="empty">No unpaid Madeni.</p>`;
 
-      const users = getAllKnownAccounts().filter((u) => (roleFilter === "all" || u.role === roleFilter) && (!userQuery || `${u.name} ${u.role}`.toLowerCase().includes(userQuery)));
-      document.getElementById("users-list").innerHTML = users.map((u) => {
-        const st = getAccountStats(u.id), f = isFollowing(u.id), l = st.likedBy.includes(currentUser?.id);
-        return `<div class="list-item"><div style="display:flex;gap:10px;align-items:center;"><img class="avatar ${u.isDeveloper ? "dev-ring" : "role-" + esc(u.role)}" src="${esc(u.avatar || "./logo.png")}" onclick="openAccountProfile('${esc(u.id)}')" /><div><strong>${esc(u.name)}</strong> ${renderRedTick(u)}<div class="social-metrics"><span>${fmtCompact(st.followingCount)} Following</span><span>${fmtCompact(st.followerCount)} Followers</span><span>${fmtCompact(st.likes)} Likes</span></div></div></div><div class="actions">${currentUser && currentUser.id !== u.id ? `<button class="${f ? "btn-secondary" : "btn-primary"}" onclick="toggleFollowUser('${esc(u.id)}')">${f ? "Unfollow" : "Follow"}</button>` : ""}<button class="${l ? "btn-danger" : "btn-secondary"}" onclick="toggleLikeAccount('${esc(u.id)}')">${l ? "♥" : "♡"}</button><button class="btn-dev" onclick="openAccountProfile('${esc(u.id)}')">Profile</button></div></div>`;
-      }).join("");
+      document.getElementById("cart-list").innerHTML = cart.length ? cart.map((c, i) => `<div class="list-item"><strong>${esc(c.name)} × ${c.qty}</strong><div class="actions"><strong>${fmt(c.price*c.qty)}</strong><button class="btn-danger" onclick="cart.splice(${i},1);save();render()">✕</button></div></div>`).join("") : `<p class="empty">Cart empty.</p>`;
+      document.getElementById("orders-list").innerHTML = orders.length ? orders.map((o) => `<div class="list-item"><div><strong>${esc(o.id)} · ${esc(o.product)} × ${o.qty}</strong><span class="meta">${esc(o.buyer)} → ${esc(o.seller)} · ${esc(o.method)}</span></div><strong>${fmt(o.total)}</strong></div>`).join("") : `<p class="empty">No orders yet.</p>`;
 
-      document.getElementById("stories-row").innerHTML = [`<div class="story-card add-story" onclick="document.getElementById('story-creator-dialog').showModal()"><strong>+</strong><span class="meta">Story</span></div>`, ...stories.slice(0, 10).map((st, i) => `<div class="story-card" onclick="activeStory=stories[${i}];document.getElementById('story-view-author').textContent=activeStory.authorName;document.getElementById('story-view-body').textContent=activeStory.text;document.getElementById('story-view-dialog').showModal()"><span class="story-pill">STORY</span><span class="st-text">${esc(st.text)}</span></div>`)].join("");
-
-      document.getElementById("chat-box").innerHTML = messages.slice().reverse().map((m) => {
-        const isSaved = savedPosts.some((s) => s.id === m.id), author = getAllKnownAccounts().find((u) => u.id === m.sender_id) || { id: m.sender_id, role: m.sender_role };
-        const media = m.media?.type === "image" && m.media.src ? `<img class="fb-media-img" src="${esc(m.media.src)}" />` : m.media?.type === "video" && m.media.src ? `<video class="fb-media-video" controls playsinline src="${esc(m.media.src)}"></video>` : "";
-        return `<article class="fb-post"><div class="fb-post-head" style="justify-content:space-between;"><div style="display:flex;gap:10px;align-items:center;"><img class="avatar ${m.sender_id === DEV_ACCOUNT.id ? "dev-ring" : "role-" + esc(m.sender_role)}" src="${esc(m.avatar || "./logo.png")}" onclick="openAccountProfile('${esc(m.sender_id)}')" /><div><strong>${esc(m.sender_name)}</strong> ${renderRedTick(author)}<span class="badge role-${esc(m.sender_role)}">${esc(m.sender_role)}</span></div></div><button class="btn-dev" onclick="openAccountProfile('${esc(m.sender_id)}')">Profile</button></div><div class="fb-post-body">${esc(m.text)}</div>${media}<div class="fb-stats"><span>👍 ${m.reactions?.["👍"] || 0}</span><span>💬 ${(m.comments || []).length}</span></div><div class="fb-actions"><button class="fb-action-btn" onclick="m.reactions['👍']=(m.reactions['👍']||0)+1;saveAll();render()">👍</button><button class="fb-action-btn" onclick="openCommentsRoom('${esc(m.id)}')">💬 Room</button><button class="fb-action-btn ${isSaved ? "saved" : ""}" onclick="toggleSavePost('${esc(m.id)}')">${isSaved ? "✓ Saved" : "💾 Save"}</button><button class="fb-action-btn" onclick="openShareModal('${esc(m.id)}')">↗ Share</button></div></article>`;
-      }).join("") || `<p class="empty">No posts yet.</p>`;
-
-      renderOrderSection(); renderBadges();
-      if (document.getElementById("hub-tab").classList.contains("active")) initWanderingAccounts();
+      renderAlertsBadge();
     }
 
-    // Wiring misc controls
+    // Wiring
     document.getElementById("enter-app-btn").addEventListener("click", () => document.getElementById("intro-screen").classList.add("hidden"));
-    document.getElementById("drawer-dev-hub-btn").addEventListener("click", () => { toggleDrawer(false); document.getElementById("dev-dialog").showModal(); });
-    document.getElementById("home-msg-dev-btn").addEventListener("click", () => { switchTab("hub-tab"); document.getElementById("chat-input").value = "@Taliq-tech "; document.getElementById("chat-input").focus(); });
-    document.getElementById("modal-msg-dev-btn").addEventListener("click", () => { document.getElementById("dev-dialog").close(); switchTab("hub-tab"); });
-    document.getElementById("drawer-clear-cache-btn").addEventListener("click", async () => { if ("caches" in window) { const ks = await caches.keys(); await Promise.all(ks.map((k) => caches.delete(k))); } location.reload(); });
-    document.getElementById("sound-toggle-btn").addEventListener("click", () => { soundEnabled = !soundEnabled; localStorage.setItem(KEYS.sound, soundEnabled ? "on" : "off"); document.getElementById("sound-toggle-btn").textContent = `Sound: ${soundEnabled ? "ON" : "OFF"}`; document.getElementById("drawer-sound-label").textContent = soundEnabled ? "ON" : "OFF"; });
-    document.getElementById("drawer-sound-btn").addEventListener("click", () => document.getElementById("sound-toggle-btn").click());
-    document.getElementById("sale-credit").addEventListener("change", (e) => { document.getElementById("credit-fields").style.display = e.target.checked ? "block" : "none"; });
-    document.querySelectorAll("#pay-chips .chip").forEach((c) => c.addEventListener("click", () => { document.querySelectorAll("#pay-chips .chip").forEach((x) => x.classList.remove("active")); c.classList.add("active"); selectedPayment = c.dataset.pay; document.getElementById("momo-checkout-box").style.display = selectedPayment === "Cash" ? "none" : "grid"; }));
-    document.getElementById("pin-toggle-btn").addEventListener("click", () => { const v = document.getElementById("pin-input").value.trim(); if (!ownerPin) { if (v.length < 4) return toast("4-digit PIN"); ownerPin = v; localStorage.setItem(KEYS.pin, v); profitUnlocked = true; } else if (v === ownerPin) profitUnlocked = !profitUnlocked; else return toast("Wrong PIN"); render(); });
-    document.getElementById("export-btn").addEventListener("click", () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ accounts, products, sales, orders, usersDir, messages, stories, savedPosts, notifications, groupRooms, socialGraph }, null, 2)], { type: "application/json" })); a.download = `quickduka-${Date.now()}.json`; a.click(); });
-    document.getElementById("import-file").addEventListener("change", (e) => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { const d = JSON.parse(r.result); accounts = d.accounts || accounts; products = d.products || products; sales = d.sales || sales; orders = d.orders || orders; messages = d.messages || messages; socialGraph = d.socialGraph || socialGraph; saveAll(); syncAuthView(); }; r.readAsText(f); });
-    document.getElementById("post-local-media").addEventListener("change", (e) => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { pendingPostMedia = { type: f.type.startsWith("image/") ? "image" : "video", src: r.result }; document.getElementById("attach-preview").classList.add("show"); document.getElementById("attach-preview-media").innerHTML = `<span class="meta">${esc(f.name)}</span>`; }; r.readAsDataURL(f); });
-    document.getElementById("clear-attach-btn").addEventListener("click", () => { pendingPostMedia = null; document.getElementById("attach-preview").classList.remove("show"); });
-    document.getElementById("open-status-gen-btn").addEventListener("click", () => document.getElementById("status-gen-dialog").showModal());
-    document.getElementById("publish-status-gen-btn").addEventListener("click", () => { const t = document.getElementById("status-gen-text").value.trim(); if (!t) return; messages.push({ id: "POST-" + Date.now().toString(36), sender_id: currentUser.id, sender_name: currentUser.name, sender_role: currentUser.role, avatar: currentUser.avatar || "./logo.png", text: `✨ ${t}`, reactions: { "👍": 0 }, comments: [], created_at: new Date().toISOString() }); saveAll(); document.getElementById("status-gen-dialog").close(); render(); });
-    document.getElementById("add-story-btn").addEventListener("click", () => document.getElementById("story-creator-dialog").showModal());
-    document.getElementById("story-creator-form").addEventListener("submit", (e) => { e.preventDefault(); const cap = document.getElementById("story-caption-input").value.trim() || "Story"; stories.unshift({ authorId: currentUser.id, authorName: currentUser.name, text: cap }); saveAll(); document.getElementById("story-creator-dialog").close(); render(); });
-    document.getElementById("print-sales-btn").addEventListener("click", () => { document.getElementById("print-preview-sheet").innerHTML = `<pre>${esc(JSON.stringify(sales.slice(-10), null, 2))}</pre>`; document.getElementById("print-sales-dialog").showModal(); });
-    document.getElementById("confirm-print-btn").addEventListener("click", () => window.print());
-    document.getElementById("share-report-btn").addEventListener("click", () => window.open(`https://wa.me/?text=${encodeURIComponent("QuickDuka sales report")}`, "_blank"));
-    document.getElementById("filter-all").addEventListener("click", () => { stockFilter = "all"; render(); });
-    document.getElementById("filter-low").addEventListener("click", () => { stockFilter = "low"; render(); });
-    document.getElementById("user-search-input").addEventListener("input", (e) => { userQuery = e.target.value.trim().toLowerCase(); render(); });
-    document.querySelectorAll("#role-filter-chips .chip").forEach((c) => c.addEventListener("click", () => { document.querySelectorAll("#role-filter-chips .chip").forEach((x) => x.classList.remove("active")); c.classList.add("active"); roleFilter = c.dataset.role; render(); }));
+    document.querySelectorAll("#chats-tab .chip[id^='filter-chats-']").forEach((btn) => btn.addEventListener("click", () => {
+      chatFilter = btn.id.replace("filter-chats-", "");
+      document.querySelectorAll("#chats-tab .chip").forEach((c) => c.classList.remove("active"));
+      btn.classList.add("active"); render();
+    }));
+    document.getElementById("stock-all").addEventListener("click", () => { stockFilter = "all"; render(); });
+    document.getElementById("stock-low").addEventListener("click", () => { stockFilter = "low"; render(); });
+    document.getElementById("sale-credit").addEventListener("change", (e) => { document.getElementById("credit-customer-wrap").style.display = e.target.checked ? "block" : "none"; });
+    document.querySelectorAll("#sale-pay-chips .chip").forEach((c) => c.addEventListener("click", () => { document.querySelectorAll("#sale-pay-chips .chip").forEach((x) => x.classList.remove("active")); c.classList.add("active"); salePay = c.dataset.pay; }));
+    document.getElementById("sale-product").addEventListener("change", render);
+    document.getElementById("sale-qty").addEventListener("input", render);
 
-    syncAuthView(); render();
+    document.getElementById("drawer-backup-btn").addEventListener("click", () => { openDrawer(false); document.getElementById("backup-dialog").showModal(); });
+    document.getElementById("drawer-about-dev-btn").addEventListener("click", () => { openDrawer(false); document.getElementById("about-dev-dialog").showModal(); });
+    document.getElementById("drawer-refresh-btn").addEventListener("click", async () => { if ("caches" in window) { const ks = await caches.keys(); await Promise.all(ks.map((k) => caches.delete(k))); } location.reload(); });
+    document.getElementById("notif-btn").addEventListener("click", () => { document.getElementById("alerts-list").innerHTML = alerts.map((a) => `<div class="list-item"><strong>${esc(a.text)}</strong><span class="meta">${esc(a.at)}</span></div>`).join("") || `<p class="empty">No alerts.</p>`; document.getElementById("alerts-dialog").showModal(); });
+    document.getElementById("pin-btn").addEventListener("click", () => { const v = document.getElementById("pin-input").value.trim(); if (!ownerPin) { if (v.length < 4) return toast("4-digit PIN"); ownerPin = v; localStorage.setItem(KEYS.pin, v); profitUnlocked = true; } else if (v === ownerPin) profitUnlocked = !profitUnlocked; else return toast("Wrong PIN"); render(); });
+    document.getElementById("export-btn").addEventListener("click", () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ accounts, products, sales, orders, cart, posts, groups, directMessages }, null, 2)], { type: "application/json" })); a.download = `quickduka-${Date.now()}.json`; a.click(); });
+    document.getElementById("import-file").addEventListener("change", (e) => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => { const d = JSON.parse(r.result); accounts = d.accounts || accounts; products = d.products || products; sales = d.sales || sales; orders = d.orders || orders; cart = d.cart || cart; posts = d.posts || posts; groups = d.groups || groups; directMessages = d.directMessages || directMessages; save(); syncWorkspace(); }; r.readAsText(f); });
+    document.getElementById("print-sales-btn").addEventListener("click", () => { document.getElementById("print-pre").textContent = JSON.stringify(sales.slice(-12), null, 2); document.getElementById("print-dialog").showModal(); });
+
+    let deferredInstall = null;
+    window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredInstall = e; document.getElementById("install-btn").style.display = "inline-flex"; });
+    document.getElementById("install-btn").addEventListener("click", async () => { if (!deferredInstall) return; deferredInstall.prompt(); await deferredInstall.userChoice; deferredInstall = null; document.getElementById("install-btn").style.display = "none"; });
+
+    syncWorkspace(); render();
     if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
   </script>
 </body>
