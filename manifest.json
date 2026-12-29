@@ -1,25 +1,49 @@
-{
-  "name": "QuickDuka — Taliq-tech",
+ {
+  "name": "QuickDuka — POS & Live Tube",
   "short_name": "QuickDuka",
-  "description": "Fast retail, MTN MoMo, Airtel Money, Madeni & Facebook-style Live Hub by Taliq-tech.",
-  "start_url": "./index.html",
+  "description": "POS, orders, customer receipts, MoMo, Madeni, 58/80mm/A4 printing, local media uploads, Live Tube stories & status generator by Taliq-tech.",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#0f172a",
-  "theme_color": "#0f172a",
+  "orientation": "portrait-primary",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
+  "categories": ["business", "finance", "shopping", "social"],
   "icons": [
     {
-      "src": "./logo-192.png",
+      "src": "./logo.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "./logo.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "New Sale & Receipt",
+      "short_name": "Sale",
+      "description": "Open QuickDuka counter and customer receipt printer",
+      "url": "./#sell-tab",
+      "icons": [{ "src": "./logo.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Order Products",
+      "short_name": "Order",
+      "description": "Search sellers and place a QuickDuka order",
+      "url": "./#order-tab",
+      "icons": [{ "src": "./logo.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Live Tube & Stories",
+      "short_name": "Live Tube",
+      "description": "View active accounts, stories, and status generator",
+      "url": "./#hub-tab",
+      "icons": [{ "src": "./logo.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }
